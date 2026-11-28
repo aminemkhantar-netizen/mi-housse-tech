@@ -24,6 +24,10 @@ var CONFIG = {
   FRAIS: null,
   DELAI: 'Livraison à Kénitra. Nous vous contactons pour fixer le jour et les frais de livraison (selon le produit).',
   ANNULATION_HEURES: 48,          // commandes non confirmées annulées après N heures (0 = jamais)
+  // Envoi des e-mails par Brevo (adresse signée par votre domaine, moins de spam).
+  // La clé API Brevo se met dans Paramètres du projet > Propriétés du script : BREVO_API_KEY
+  // (jamais dans ce fichier). Sans clé, les e-mails partent de votre Gmail comme avant.
+  EXPEDITEUR: 'commandes@mihoussetech.com',
   MAX_COMMANDES_PAR_HEURE: 5      // par numéro de téléphone, contre les abus
 };
 
@@ -245,7 +249,26 @@ function versTexte(html) {
 }
 function envoyer(a, objet, html) {
   if (!a) return;
-  MailApp.sendEmail({ to: a, subject: objet, body: versTexte(html), htmlBody: html, name: CONFIG.BOUTIQUE, replyTo: Session.getEffectiveUser().getEmail() });
+  var texte = versTexte(html), repondre = Session.getEffectiveUser().getEmail();
+  var cle = PropertiesService.getScriptProperties().getProperty('BREVO_API_KEY');
+  if (cle) {
+    try {
+      var res = UrlFetchApp.fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        headers: { 'api-key': cle, accept: 'application/json' },
+        payload: JSON.stringify({ sender: { name: CONFIG.BOUTIQUE, email: CONFIG.EXPEDITEUR }, to: [{ email: a }],
+          replyTo: { email: repondre, name: CONFIG.BOUTIQUE }, subject: objet, htmlContent: html, textContent: texte })
+      });
+      if (res.getResponseCode() < 300) return;
+      console.warn('Brevo a refusé l’envoi (' + res.getResponseCode() + ') : ' + res.getContentText().slice(0, 300));
+    } catch (err) { console.warn('Brevo injoignable : ' + err); }
+  }
+  MailApp.sendEmail({ to: a, subject: objet, body: texte, htmlBody: html, name: CONFIG.BOUTIQUE, replyTo: repondre });
+}
+
+// Pour vérifier Brevo : choisissez testerEnvoi puis Exécuter (un e-mail de test part vers la boutique).
+function testerEnvoi() {
+  envoyer(Session.getEffectiveUser().getEmail(), 'Test d’envoi · Mi Housse Tech', cadre('<p style="font-size:15px">Si vous lisez ceci, l’envoi des e-mails fonctionne.</p>'));
 }
 
 // ===================== E-MAILS =====================
@@ -281,6 +304,7 @@ function emailClient(c) {
     '<p style="font-size:15px;line-height:1.55;margin:0 0 14px">Nous avons bien reçu votre commande. Pour que nous la préparions, merci de la confirmer en cliquant sur le bouton ci-dessous.</p>' +
     '<p style="background:#fff;border:1px solid #e2ddd4;border-radius:10px;padding:10px 14px;font-size:14px;margin:0">Numéro de commande : <b style="font-size:17px">' + c.code + '</b></p>' +
     bouton(confirmer, 'Je confirme ma commande') +
+    '<p style="text-align:center;font-size:12px;color:#7a746b;margin:-10px 0 16px;word-break:break-all">Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :<br>' + confirmer + '</p>' +
     (CONFIG.ANNULATION_HEURES ? '<p style="text-align:center;font-size:12.5px;color:#7a746b;margin:-8px 0 20px">Sans confirmation sous ' + CONFIG.ANNULATION_HEURES + ' h, la commande est annulée automatiquement.</p>' : '') +
     bloc('Votre commande', tableArticles(c)) +
     bloc(c.retrait ? 'Retrait' : 'Livraison', '<div style="font-size:14px;line-height:1.8"><span style="color:#7a746b">Nom :</span> ' + esc(c.prenom + ' ' + c.nom) + '<br><span style="color:#7a746b">Téléphone :</span> ' + esc(c.tel) +

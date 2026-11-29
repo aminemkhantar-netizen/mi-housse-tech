@@ -112,6 +112,7 @@ ${(o.ld || []).map(x => '<script type="application/ld+json">' + json(x) + '</scr
   <a class="brand" href="/"><img src="/logo.png" alt="" width="36" height="36"><span>Mi Housse Tech</span></a>
   <div class="top-r">
     <a class="pill hide-s" href="/produits/">Tous nos produits</a>
+    <a class="pill icon-btn" href="/compte.html" aria-label="Mon compte" title="Mon compte"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
     <a class="pill dark icon-btn cart-btn" href="/#panier" aria-label="Panier" title="Panier">${ICO_PANIER}<span class="count" id="cartCount" hidden>0</span></a>
   </div>
 </div></header>
@@ -120,7 +121,7 @@ ${(o.ld || []).map(x => '<script type="application/ld+json">' + json(x) + '</scr
 function pied() {
   return `<footer><div class="wrap">
   <p><b>Mi Housse Tech</b> · Revendeur agréé Xiaomi<br>Avenue Mohammed V, Centre commercial City Center, Kénitra<br>Téléphone et WhatsApp : <a href="tel:+${TEL}">06 43 74 58 42</a></p>
-  <p><a href="/">Accueil</a> · <a href="/produits/">Tous nos produits</a> · <a href="/suivi.html">Suivre ma commande</a> · <a href="/confidentialite.html">Mentions légales</a></p>
+  <p><a href="/">Accueil</a> · <a href="/produits/">Tous nos produits</a> · <a href="/compte.html">Mon compte</a> · <a href="/fidelite.html">Programme fidélité</a> · <a href="/suivi.html">Suivre ma commande</a> · <a href="/confidentialite.html">Mentions légales</a></p>
   <p class="fine">Xiaomi et Redmi sont des marques de leurs propriétaires respectifs. © ${new Date().getFullYear()} Mi Housse Tech</p>
 </div></footer>
 <a class="wa" id="wa-float" href="https://wa.me/${TEL}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${ICO_WA}<span>WhatsApp</span></a>
@@ -181,6 +182,7 @@ function pageProduit(p) {
       <p class="fi-kind">${esc(p.type)}</p>
       <h1>${esc(p.nom)}</h1>
       <p class="fi-price" id="fi-price">${v0 ? dh(v0) : 'Prix sur demande'}</p>
+      ${v0 && !out ? `<p class="fi-pts" id="fi-pts">🎁 Gagnez <b>${Math.floor(v0 / 10)} points</b> fidélité avec cet achat · <a href="/fidelite.html">En savoir plus</a></p>` : ''}
       ${coul.length ? `<div><p class="lbl">Couleur : <span id="fi-cn">${esc(coul[0].nom)}</span></p><div class="sw" id="fi-sw">${coul.map((c, i) => `<button type="button" data-i="${i}" style="--c:${esc(c.hex || '#ddd')}" title="${esc(c.nom)}" aria-label="${esc(c.nom)}"${i ? '' : ' class="on"'}></button>`).join('')}</div></div>` : ''}
       ${vers.length ? `<div><p class="lbl">Version</p><div class="vers" id="fi-vers">${vers.map((v, i) => `<button type="button" data-i="${i}"${i ? '' : ' class="on"'}>${esc(v.nom)}${num(v.prix) ? '<small>' + dh(num(v.prix)) + '</small>' : ''}</button>`).join('')}</div></div>` : ''}
       ${pmin && !out ? '<div><p class="lbl">Quantité</p><div class="qty"><button type="button" id="fi-m" aria-label="Diminuer">−</button><output id="fi-q">1</output><button type="button" id="fi-p" aria-label="Augmenter">+</button></div></div>' : ''}
@@ -230,7 +232,7 @@ fs.writeFileSync(path.join(DOSSIER, 'index.html'), pageListe());
 
 const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.9']]
   .concat(TOUS.map(p => [`${SITE}/produits/${p._s}.html`, 'weekly', '0.8']))
-  .concat([[SITE + '/confidentialite.html', 'yearly', '0.3']]);
+  .concat([[SITE + '/fidelite.html', 'monthly', '0.5'], [SITE + '/confidentialite.html', 'yearly', '0.3']]);
 fs.writeFileSync(path.join(RACINE, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `  <url><loc>${u[0]}</loc><changefreq>${u[1]}</changefreq><priority>${u[2]}</priority></url>`).join('\n') + '\n</urlset>\n');
 

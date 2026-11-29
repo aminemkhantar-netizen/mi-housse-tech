@@ -20,6 +20,7 @@
     [].forEach.call(document.querySelectorAll('#fi-sw button'), function (b, i) { b.classList.toggle('on', i === S.c); });
     [].forEach.call(document.querySelectorAll('#fi-vers button'), function (b, i) { b.classList.toggle('on', i === S.v); });
     var p = prix(); $('fi-price').textContent = p ? dh(p) : 'Prix sur demande';
+    var pt = $('fi-pts'); if (pt && p) pt.querySelector('b').textContent = Math.floor(p * S.q / 10) + ' points';
     if ($('fi-q')) $('fi-q').textContent = S.q;
     var w = $('b-wa');
     if (w) w.href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent('Bonjour Mi Housse Tech, je voudrais commander : ' + D.nom + [c && c.nom, v && v.nom].filter(Boolean).map(function (x) { return ' · ' + x; }).join('') + (p ? ' (' + dh(p) + ')' : '') + (S.q > 1 ? ' × ' + S.q : '') + '.\n' + D.url);

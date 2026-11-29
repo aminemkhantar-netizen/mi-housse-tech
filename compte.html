@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte · Mi Housse Tech</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3efe8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/produits/produit.css">
+<style>
+.compte { max-width: 760px; padding-top: 34px; }
+.compte h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 7vw, 64px); line-height: 1; }
+.compte h1 em { color: var(--accent); }
+.lead { color: #2c2925; font-size: 16.5px; line-height: 1.6; margin: 14px 0 22px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; margin-bottom: 16px; }
+.box h2 { font-size: 30px; margin-bottom: 12px; }
+label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+input { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 16px; font-weight: 400; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
+input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.code-in { font-size: 30px; letter-spacing: .4em; text-align: center; font-weight: 600; padding: 14px 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.err { color: #c0392b; font-size: 14px; min-height: 20px; margin: 2px 0 8px; }
+.ok-msg { color: var(--green); font-size: 14px; font-weight: 600; min-height: 20px; margin: 2px 0 8px; }
+.btn { width: 100%; }
+.btn:disabled { opacity: .6; }
+.links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; }
+.links button, .links a { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.links button:disabled { color: var(--muted); text-decoration: none; }
+.small { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-top: 14px; }
+.small a { color: var(--ink); text-decoration: underline; }
+/* Points */
+.pts { background: var(--ink); color: #fff; border-color: var(--ink); position: relative; overflow: hidden; }
+.pts::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,105,0,.55), transparent 70%); }
+.pts .lbl2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #c8c3bb; }
+.pts .big { font-family: var(--serif); font-size: 64px; line-height: 1; margin: 8px 0 4px; }
+.pts .big small { font-family: var(--sans); font-size: 18px; color: #c8c3bb; }
+.pts .val { font-size: 17px; }
+.pts .val b { color: #ff9a4d; }
+.bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.15); margin: 16px 0 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.pts .hint { font-size: 13.5px; color: #d8d3cb; line-height: 1.5; position: relative; z-index: 1; }
+.pts .hint a { color: #fff; text-decoration: underline; }
+/* Listes */
+.cmd { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.cmd:first-of-type { border-top: 0; }
+.cmd b { display: block; }
+.cmd small { color: var(--muted); font-size: 13px; }
+.cmd .r { text-align: end; flex: none; }
+.st { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 3px 9px; background: #ece7df; margin-bottom: 4px; }
+.st.Livrée { background: #dff3e6; color: #137a3c; } .st.Annulée { background: #f6dedb; color: #a1281b; } .st.Expédiée, .st.Préparée, .st.Confirmée { background: #fff0e3; color: #b0480b; }
+.cmd a { font-size: 13.5px; text-decoration: underline; }
+.mv { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.mv:first-of-type { border-top: 0; }
+.mv small { display: block; color: var(--muted); font-size: 12.5px; }
+.mv .p { font-weight: 700; white-space: nowrap; }
+.mv .p.plus { color: var(--green); } .mv .p.moins { color: #a1281b; }
+.empty { color: var(--muted); font-size: 14.5px; }
+.hello { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.hello p { color: var(--muted); font-size: 14px; }
+.out { border: 1px solid var(--line); background: transparent; border-radius: 99px; padding: 8px 14px; font-size: 14px; }
+.out:hover { border-color: var(--ink); }
+[hidden] { display: none !important; }
+.err:empty, .ok-msg:empty { display: none; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } .box { padding: 20px 16px; border-radius: 20px; } .pts .big { font-size: 54px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.png" alt="" width="36" height="36"><span>Mi Housse Tech</span></a>
+  <div class="top-r">
+    <a class="pill hide-s" href="/produits/">Tous nos produits</a>
+    <a class="pill dark icon-btn cart-btn" href="/#panier" aria-label="Panier" title="Panier"><svg class="ico" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg><span class="count" id="cartCount" hidden>0</span></a>
+  </div>
+</div></header>
+
+<main class="wrap compte">
+  <!-- 1. E-mail -->
+  <section id="v-email">
+    <h1>Mon <em>compte</em></h1>
+    <p class="lead">Retrouvez vos commandes et vos <b>points fidélité</b>. Pas de mot de passe : nous vous envoyons un code par e-mail.</p>
+    <form class="box" id="f-email" novalidate>
+      <label>Votre e-mail<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="exemple@gmail.com" required></label>
+      <p class="err" id="e-email" role="alert"></p>
+      <button class="btn btn-ink" type="submit" id="b-email">Recevoir mon code</button>
+      <p class="small">Première fois ? Votre compte est créé automatiquement. Utilisez le même e-mail que pour vos commandes pour les retrouver. <a href="/fidelite.html">Comment marchent les points ?</a></p>
+    </form>
+  </section>
+
+  <!-- 2. Code -->
+  <section id="v-code" hidden>
+    <h1>Votre <em>code</em></h1>
+    <p class="lead">Nous avons envoyé un code à 6 chiffres à <b id="c-email"></b>. Pensez à regarder dans « Spam » ou « Promotions ».</p>
+    <form class="box" id="f-code" novalidate>
+      <label>Code reçu par e-mail<input class="code-in" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="••••••" required></label>
+      <p class="err" id="e-code" role="alert"></p>
+      <button class="btn btn-ink" type="submit" id="b-code">Me connecter</button>
+      <div class="links"><button type="button" id="b-renvoi">Renvoyer le code</button><button type="button" id="b-autre">Changer d'e-mail</button></div>
+    </form>
+  </section>
+
+  <!-- 3. Compte -->
+  <section id="v-compte" hidden>
+    <div class="hello"><div><h1>Bonjour <em id="h-prenom"></em></h1><p id="h-email"></p></div><button class="out" type="button" id="b-out">Se déconnecter</button></div>
+
+    <div class="box pts">
+      <p class="lbl2">Mes points fidélité</p>
+      <p class="big"><span id="p-pts">0</span> <small>points</small></p>
+      <p class="val">= <b id="p-val">0 DH</b> de réduction</p>
+      <div class="bar"><i id="p-bar" style="width:0"></i></div>
+      <p class="hint" id="p-hint"></p>
+    </div>
+
+    <div class="box">
+      <h2>Mes commandes</h2>
+      <div id="l-cmd"></div>
+    </div>
+
+    <div class="box">
+      <h2>Historique des points</h2>
+      <div id="l-pts"></div>
+    </div>
+
+    <form class="box" id="f-coord" novalidate>
+      <h2>Mes coordonnées</h2>
+      <p class="small" style="margin:-4px 0 14px">Elles sont remplies automatiquement dans le panier pour vos prochaines commandes.</p>
+      <div class="two"><label>Prénom<input name="prenom" autocomplete="given-name"></label><label>Nom<input name="nom" autocomplete="family-name"></label></div>
+      <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <div class="two"><label>Ville<input name="ville" autocomplete="address-level2"></label><label>Adresse<input name="adresse" autocomplete="street-address"></label></div>
+      <p class="err" id="e-coord" role="alert"></p><p class="ok-msg" id="o-coord" role="status"></p>
+      <button class="btn btn-ghost" type="submit" id="b-coord">Enregistrer</button>
+    </form>
+  </section>
+
+  <section id="v-load" hidden><p class="lead">Chargement de votre compte…</p></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Mi Housse Tech</b> · Revendeur agréé Xiaomi<br>Avenue Mohammed V, Centre commercial City Center, Kénitra<br>Téléphone et WhatsApp : <a href="tel:+212643745842">06 43 74 58 42</a></p>
+  <p><a href="/">Accueil</a> · <a href="/produits/">Tous nos produits</a> · <a href="/fidelite.html">Programme fidélité</a> · <a href="/suivi.html">Suivre ma commande</a> · <a href="/confidentialite.html">Mentions légales</a></p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/commande-config.js"></script>
+<script>
+(function () {
+  var API = window.MHT_COMMANDES || '', CLE = 'mht-compte';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function dh(n) { return String(Number(n) || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' DH'; }
+  function nb(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function date(d) { try { return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+  function vue(v) { ['email', 'code', 'compte', 'load'].forEach(function (x) { $('v-' + x).hidden = x !== v; }); window.scrollTo(0, 0); }
+  function appel(corps) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json(); });
+  }
+  function occupe(b, oui, txt) { b.disabled = oui; if (txt) { b.dataset.t = b.dataset.t || b.textContent; b.textContent = oui ? txt : b.dataset.t; } }
+  var S = null; try { S = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+  var email = '';
+
+  // Panier (compteur)
+  try { var cart = JSON.parse(localStorage.getItem('mht2-panier')) || [], n = cart.reduce(function (s, x) { return s + (x.q || 0); }, 0); if (n) { $('cartCount').textContent = n; $('cartCount').hidden = false; } } catch (e) {}
+
+  // 1. E-mail
+  function envoyerCode(b) {
+    $('e-email').textContent = ''; $('e-code').textContent = '';
+    return appel({ action: 'code', email: email }).then(function (r) {
+      if (!r.ok) throw new Error(r.erreur || 'Erreur');
+      $('c-email').textContent = email; vue('code'); $('f-code').code.value = ''; $('f-code').code.focus();
+      var s = 60, br = $('b-renvoi'); br.disabled = true;
+      var it = setInterval(function () { s--; br.textContent = 'Renvoyer le code (' + s + ' s)'; if (s <= 0) { clearInterval(it); br.disabled = false; br.textContent = 'Renvoyer le code'; } }, 1000);
+    });
+  }
+  $('f-email').addEventListener('submit', function (e) {
+    e.preventDefault(); email = this.email.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('e-email').textContent = 'Vérifiez votre adresse e-mail.'; return; }
+    var b = $('b-email'); occupe(b, true, 'Envoi du code…');
+    envoyerCode(b).catch(function (x) { $('e-email').textContent = x.message === 'Failed to fetch' ? 'Connexion impossible. Réessayez.' : x.message; }).then(function () { occupe(b, false); });
+  });
+  $('b-renvoi').onclick = function () { var b = this; b.disabled = true; envoyerCode(b).catch(function (x) { $('e-code').textContent = x.message; b.disabled = false; }); };
+  $('b-autre').onclick = function () { vue('email'); $('f-email').email.focus(); };
+
+  // 2. Code
+  $('f-code').code.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 6); if (this.value.length === 6) $('f-code').requestSubmit ? $('f-code').requestSubmit() : null; });
+  $('f-code').addEventListener('submit', function (e) {
+    e.preventDefault(); var code = this.code.value.replace(/\D/g, '');
+    if (code.length !== 6) { $('e-code').textContent = 'Le code contient 6 chiffres.'; return; }
+    var b = $('b-code'); occupe(b, true, 'Connexion…'); $('e-code').textContent = '';
+    appel({ action: 'connexion', email: email, code: code }).then(function (r) {
+      if (!r.ok) { $('e-code').textContent = r.erreur; return; }
+      S = { t: r.t, email: r.email }; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (x) {}
+      afficher(r);
+    }).catch(function () { $('e-code').textContent = 'Connexion impossible. Réessayez.'; }).then(function () { occupe(b, false); });
+  });
+
+  // 3. Compte
+  function retenirCoord(c, mail) {
+    try { var cl = JSON.parse(localStorage.getItem('mht-client')) || {}; ['prenom', 'nom', 'tel', 'ville', 'adresse'].forEach(function (k) { if (c[k]) cl[k] = String(c[k]); }); cl.email = mail; localStorage.setItem('mht-client', JSON.stringify(cl)); } catch (x) {}
+  }
+  function afficher(r) {
+    var c = r.client || {}, g = r.regles || {};
+    $('h-prenom').textContent = c.prenom || ''; $('h-email').textContent = r.email;
+    $('p-pts').textContent = nb(r.points); $('p-val').textContent = dh(r.valeur);
+    var min = g.minimum || 100;
+    $('p-bar').style.width = Math.min(100, Math.round(r.points / min * 100)) + '%';
+    $('p-hint').innerHTML = (r.points < min
+      ? 'Encore <b>' + nb(min - r.points) + ' points</b> pour votre première réduction. '
+      : 'Utilisez vos points <b>en boutique</b> : montrez cette page à la caisse. ') +
+      '1 point pour chaque ' + (g.parDh || 10) + ' DH d’achat. <a href="/fidelite.html">Voir les règles</a>';
+    var lc = $('l-cmd');
+    lc.innerHTML = (r.commandes || []).length ? r.commandes.map(function (x) {
+      return '<div class="cmd"><div><b>' + esc(x.code) + '</b><small>' + date(x.date) + ' · ' + esc(x.resume) + (x.articles > 1 ? ' + ' + (x.articles - 1) + ' autre' + (x.articles > 2 ? 's' : '') : '') + '</small></div>' +
+        '<div class="r"><span class="st ' + esc(x.statut).split(' ')[0] + '">' + esc(x.statut) + '</span><br><b>' + dh(x.total) + '</b>' + (x.jeton ? '<a href="/suivi.html?t=' + encodeURIComponent(x.jeton) + '">Suivre</a>' : '') + '</div></div>';
+    }).join('') : '<p class="empty">Aucune commande en ligne avec cet e-mail pour l’instant. <a href="/" style="text-decoration:underline">Voir nos produits</a></p>';
+    var lp = $('l-pts');
+    lp.innerHTML = (r.historique || []).length ? r.historique.map(function (x) {
+      return '<div class="mv"><div>' + esc(x.raison) + '<small>' + date(x.date) + (x.commande ? ' · ' + esc(x.commande) : '') + '</small></div><span class="p ' + (x.points >= 0 ? 'plus' : 'moins') + '">' + (x.points >= 0 ? '+' : '−') + nb(Math.abs(x.points)) + '</span></div>';
+    }).join('') : '<p class="empty">Vos points apparaîtront ici après votre premier achat livré.</p>';
+    var f = $('f-coord'); ['prenom', 'nom', 'tel', 'ville', 'adresse'].forEach(function (k) { f[k].value = c[k] || ''; });
+    retenirCoord(c, r.email);
+    vue('compte');
+  }
+  $('f-coord').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = this, b = $('b-coord'); $('e-coord').textContent = ''; $('o-coord').textContent = '';
+    occupe(b, true, 'Enregistrement…');
+    appel({ action: 'compte_maj', t: S && S.t, prenom: f.prenom.value, nom: f.nom.value, tel: f.tel.value, ville: f.ville.value, adresse: f.adresse.value }).then(function (r) {
+      if (r.deconnecte) return sortir(r.erreur);
+      if (!r.ok) { $('e-coord').textContent = r.erreur; return; }
+      afficher(r); $('o-coord').textContent = 'Coordonnées enregistrées ✓';
+      setTimeout(function () { $('f-coord').scrollIntoView({ block: 'center' }); }, 50);
+    }).catch(function () { $('e-coord').textContent = 'Connexion impossible. Réessayez.'; }).then(function () { occupe(b, false); });
+  });
+  function sortir(msg) {
+    S = null; try { localStorage.removeItem(CLE); } catch (x) {}
+    vue('email'); if (msg) $('e-email').textContent = msg;
+  }
+  $('b-out').onclick = function () { sortir(); };
+
+  // Démarrage
+  if (!API) { vue('email'); $('e-email').textContent = 'Service momentanément indisponible.'; return; }
+  if (S && S.t) {
+    vue('load');
+    appel({ action: 'compte', t: S.t }).then(function (r) { if (!r.ok) return sortir(r.erreur); afficher(r); })
+      .catch(function () { vue('email'); $('e-email').textContent = 'Connexion impossible. Réessayez dans un instant.'; });
+  } else vue('email');
+})();
+</script>
+</body>
+</html>

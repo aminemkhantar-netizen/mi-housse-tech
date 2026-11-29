@@ -7,7 +7,8 @@
  *   - envoie au client un e-mail avec le bouton « Je confirme ma commande » ;
  *   - vous envoie un e-mail à chaque nouvelle commande ;
  *   - répond à la page « Suivre ma commande » du site ;
- *   - envoie un e-mail au client quand vous changez le statut (Expédiée, Livrée…).
+ *   - envoie un e-mail au client quand vous changez le statut (Expédiée, Livrée…) ;
+ *   - gère l'espace client (connexion par code e-mail) et les points fidélité.
  *
  * Mise en place : voir commandes/LISEZ-MOI.txt
  */
@@ -28,7 +29,13 @@ var CONFIG = {
   // La clé API Brevo se met dans Paramètres du projet > Propriétés du script : BREVO_API_KEY
   // (jamais dans ce fichier). Sans clé, les e-mails partent de votre Gmail comme avant.
   EXPEDITEUR: 'commandes@mihoussetech.com',
-  MAX_COMMANDES_PAR_HEURE: 5      // par numéro de téléphone, contre les abus
+  MAX_COMMANDES_PAR_HEURE: 5,     // par numéro de téléphone, contre les abus
+  // Programme fidélité
+  POINTS_PAR_DH: 10,              // 1 point pour chaque tranche de 10 DH achetés
+  DH_POUR_100_POINTS: 10,         // 100 points = 10 DH de réduction
+  POINTS_MINIMUM: 100,            // points utilisables à partir de ce solde
+  POINTS_EXPIRATION_MOIS: 12,     // points perdus après N mois sans achat (0 = jamais)
+  CONNEXION_JOURS: 90             // durée pendant laquelle le client reste connecté
 };
 
 var STATUTS = ['En attente de confirmation', 'Confirmée', 'Préparée', 'Expédiée', 'Livrée', 'Annulée'];
@@ -57,6 +64,7 @@ function installer() {
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents || '{}');
+    if (d.action) return json(actionCompte(d));                                    // espace client
     if (d.site) return json({ ok: false, erreur: 'Requête refusée.' });            // champ piège anti-robot
     var c = nettoyer(d);
     if (c.erreur) return json({ ok: false, erreur: c.erreur });
@@ -141,7 +149,9 @@ function suivi(p) {
 // ===================== CHANGEMENT DE STATUT (vous, dans le tableau) =====================
 function quandStatutChange(e) {
   var rg = e && e.range; if (!rg) return;
-  var sh = rg.getSheet(); if (sh.getName() !== FEUILLE || rg.getColumn() !== C['Statut'] || rg.getRow() < 2) return;
+  var sh = rg.getSheet();
+  if (sh.getName() === MOUVEMENTS && rg.getRow() >= 2) { for (var j = 0; j < rg.getNumRows(); j++) saisieManuellePoints(sh, rg.getRow() + j); return; }
+  if (sh.getName() !== FEUILLE || rg.getColumn() !== C['Statut'] || rg.getRow() < 2) return;
   for (var i = 0; i < rg.getNumRows(); i++) changerStatut(sh, rg.getRow() + i, sh.getRange(rg.getRow() + i, C['Statut']).getValue(), false);
 }
 
@@ -159,7 +169,12 @@ function changerStatut(sh, r, statut, ecrire) {
     'Livrée': ['Merci pour votre achat · ' + g('Code'), 'Votre commande est livrée. Merci de votre confiance ! Une question sur votre produit ? Notre SAV est en boutique.'],
     'Annulée': ['Commande ' + g('Code') + ' annulée', 'Votre commande a été annulée. Pour toute question, appelez-nous au ' + CONFIG.TELEPHONE + '.']
   }[statut];
-  if (msg && g('E-mail')) envoyer(g('E-mail'), msg[0], emailStatut(g('Prénom'), msg[1], g('Code'), g('Jeton'), statut, g('Note')));
+  var bonus = null;
+  try {
+    if (statut === 'Livrée' && g('E-mail')) bonus = crediterCommande(g('E-mail'), g('Code'), Number(g('Sous-total (DH)')) || 0);
+    if (statut === 'Annulée' && g('E-mail')) annulerPointsCommande(g('E-mail'), g('Code'));
+  } catch (err) { console.warn('Points : ' + err); }
+  if (msg && g('E-mail')) envoyer(g('E-mail'), msg[0], emailStatut(g('Prénom'), msg[1], g('Code'), g('Jeton'), statut, g('Note'), bonus));
 }
 
 function annulerNonConfirmees() {
@@ -167,6 +182,235 @@ function annulerNonConfirmees() {
   var sh = feuille(), last = sh.getLastRow(); if (last < 2) return;
   var v = sh.getRange(2, 1, last - 1, COLS.length).getValues(), limite = Date.now() - CONFIG.ANNULATION_HEURES * 3600000;
   v.forEach(function (row, i) { if (row[C['Statut'] - 1] === STATUTS[0] && new Date(row[C['Date'] - 1]).getTime() < limite) changerStatut(sh, i + 2, 'Annulée', true); });
+}
+
+// ===================== ESPACE CLIENT ET POINTS FIDÉLITÉ =====================
+// Onglets créés automatiquement : « Clients » (un client par ligne, avec son solde)
+// et « Points » (chaque point gagné ou utilisé).
+// Pour ajouter ou retirer des points à la main : nouvelle ligne dans « Points »,
+// remplissez E-mail, Points (ex. 50 ou -100) et Raison. Date et Solde se remplissent seuls.
+var CLIENTS = 'Clients', MOUVEMENTS = 'Points';
+var CCOLS = ['E-mail', 'Prénom', 'Nom', 'Téléphone', 'Ville', 'Adresse', 'Points', 'Inscrit le', 'Dernier achat', 'Dernière connexion'];
+var PCOLS = ['Date', 'E-mail', 'Points', 'Raison', 'Commande', 'Solde'];
+var CC = {}, PC = {}; CCOLS.forEach(function (n, i) { CC[n] = i + 1; }); PCOLS.forEach(function (n, i) { PC[n] = i + 1; });
+
+function actionCompte(d) {
+  try {
+    if (d.action === 'code') return demanderCode(d.email);
+    if (d.action === 'connexion') return connexion(d.email, d.code);
+    if (d.action === 'compte') return lireCompte(d.t);
+    if (d.action === 'compte_maj') return majCompte(d.t, d);
+    return { ok: false, erreur: 'Action inconnue.' };
+  } catch (err) {
+    console.warn('Compte : ' + err);
+    return { ok: false, erreur: 'Erreur technique. Réessayez ou appelez le ' + CONFIG.TELEPHONE + '.' };
+  }
+}
+
+// 1. Le client tape son e-mail : on lui envoie un code à 6 chiffres (valable 10 minutes)
+function demanderCode(email) {
+  email = String(email || '').trim().toLowerCase().slice(0, 120);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, erreur: 'Vérifiez votre adresse e-mail.' };
+  var cache = CacheService.getScriptCache(), cle = 'codes_' + email, n = Number(cache.get(cle) || 0);
+  if (n >= 5) return { ok: false, erreur: 'Trop de codes demandés. Réessayez dans une heure.' };
+  cache.put(cle, String(n + 1), 3600);
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Math.random() + Date.now());
+  var code = String((((b[0] & 255) << 16) | ((b[1] & 255) << 8) | (b[2] & 255)) % 1000000);
+  while (code.length < 6) code = '0' + code;
+  cache.put('code_' + email, JSON.stringify({ c: code, n: 0 }), 600);
+  envoyer(email, 'Votre code de connexion : ' + code, emailCode(code));
+  return { ok: true };
+}
+
+// 2. Le client tape le code : il est connecté (et son compte est créé la première fois)
+function connexion(email, code) {
+  email = String(email || '').trim().toLowerCase();
+  var cache = CacheService.getScriptCache(), cle = 'code_' + email, o = null;
+  try { o = JSON.parse(cache.get(cle) || 'null'); } catch (x) {}
+  if (!o) return { ok: false, erreur: 'Ce code a expiré. Demandez un nouveau code.' };
+  if (chiffres(code) !== o.c) {
+    o.n++;
+    if (o.n >= 5) { cache.remove(cle); return { ok: false, erreur: 'Trop d’essais. Demandez un nouveau code.' }; }
+    cache.put(cle, JSON.stringify(o), 600);
+    return { ok: false, erreur: 'Code incorrect. Vérifiez les 6 chiffres reçus par e-mail.' };
+  }
+  cache.remove(cle);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { var sh = onglet(CLIENTS, CCOLS), r = ligneClient(email, true); sh.getRange(r, CC['Dernière connexion']).setValue(new Date()); }
+  finally { lock.releaseLock(); }
+  var t = creerJeton(email), res = lireCompte(t);
+  res.t = t;
+  return res;
+}
+
+// 3. Page « Mon compte » : points, historique, commandes, coordonnées
+function lireCompte(t) {
+  var email = verifierJeton(t);
+  if (!email) return { ok: false, deconnecte: true, erreur: 'Votre session a expiré. Reconnectez-vous.' };
+  var sh = onglet(CLIENTS, CCOLS), lock = LockService.getScriptLock(), r;
+  lock.waitLock(20000);
+  try { r = ligneClient(email, true); } finally { lock.releaseLock(); }
+  expirerPoints(email, sh, r);
+  var v = sh.getRange(r, 1, 1, CCOLS.length).getValues()[0], g = function (n) { return v[CC[n] - 1]; };
+  var points = Number(g('Points')) || 0;
+
+  var hist = [], ps = onglet(MOUVEMENTS, PCOLS), pl = ps.getLastRow();
+  if (pl >= 2) ps.getRange(2, 1, pl - 1, PCOLS.length).getValues().forEach(function (x) {
+    if (String(x[PC['E-mail'] - 1]).trim().toLowerCase() === email && x[PC['Solde'] - 1] !== '')
+      hist.push({ date: dateIso(x[PC['Date'] - 1]), points: Number(x[PC['Points'] - 1]) || 0, raison: String(x[PC['Raison'] - 1] || ''), commande: String(x[PC['Commande'] - 1] || '') });
+  });
+
+  var cmds = [], cs = feuille(), cl = cs.getLastRow();
+  if (cl >= 2) cs.getRange(2, 1, cl - 1, COLS.length).getValues().forEach(function (x) {
+    if (String(x[C['E-mail'] - 1]).trim().toLowerCase() !== email) return;
+    var art = String(x[C['Articles'] - 1] || '').split('\n').filter(String);
+    cmds.push({ code: x[C['Code'] - 1], date: dateIso(x[C['Date'] - 1]), statut: x[C['Statut'] - 1], total: x[C['Total (DH)'] - 1],
+      articles: art.length, resume: art[0] ? art[0].replace(/ — .*$/, '') : '', jeton: x[C['Jeton'] - 1],
+      points: x[C['Statut'] - 1] === 'Annulée' ? 0 : pointsPour(Number(x[C['Sous-total (DH)'] - 1]) || 0) });
+  });
+
+  return { ok: true, email: email,
+    client: { prenom: g('Prénom'), nom: g('Nom'), tel: String(g('Téléphone') || ''), ville: g('Ville'), adresse: g('Adresse') },
+    points: points, valeur: valeurPoints(points),
+    regles: { parDh: CONFIG.POINTS_PAR_DH, dhPour100: CONFIG.DH_POUR_100_POINTS, minimum: CONFIG.POINTS_MINIMUM, expirationMois: CONFIG.POINTS_EXPIRATION_MOIS },
+    historique: hist.reverse().slice(0, 50), commandes: cmds.reverse().slice(0, 50) };
+}
+
+function majCompte(t, d) {
+  var email = verifierJeton(t);
+  if (!email) return { ok: false, deconnecte: true, erreur: 'Votre session a expiré. Reconnectez-vous.' };
+  var s = function (x, m) { return String(x == null ? '' : x).replace(/[<>]/g, '').trim().slice(0, m || 120); };
+  var tel = s(d.tel, 30);
+  if (tel && chiffres(tel).length < 9) return { ok: false, erreur: 'Vérifiez votre numéro de téléphone.' };
+  var sh = onglet(CLIENTS, CCOLS), lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var r = ligneClient(email, true);
+    sh.getRange(r, CC['Prénom'], 1, 5).setValues([[s(d.prenom, 60), s(d.nom, 60), tel ? "'" + tel : '', s(d.ville, 60), s(d.adresse, 200)]]);
+  } finally { lock.releaseLock(); }
+  var res = lireCompte(t); res.enregistre = true; return res;
+}
+
+// ---------- Points ----------
+function pointsPour(montant) { return Math.max(0, Math.floor((Number(montant) || 0) / CONFIG.POINTS_PAR_DH)); }
+function valeurPoints(points) { return Math.floor((Number(points) || 0) * CONFIG.DH_POUR_100_POINTS / 100); }
+
+// Ajoute (ou retire) des points à un client et l'écrit dans l'onglet « Points ». Renvoie le nouveau solde.
+function mouvement(email, points, raison, commande) {
+  email = String(email).trim().toLowerCase();
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = onglet(CLIENTS, CCOLS), r = ligneClient(email, true), cell = sh.getRange(r, CC['Points']);
+    var avant = Number(cell.getValue()) || 0, apres = Math.max(0, avant + points);
+    cell.setValue(apres);
+    if (points > 0 && commande) sh.getRange(r, CC['Dernier achat']).setValue(new Date());
+    onglet(MOUVEMENTS, PCOLS).appendRow([new Date(), email, apres - avant, raison, commande || '', apres]);
+    return apres;
+  } finally { lock.releaseLock(); }
+}
+
+function dejaFait(code, raison) {
+  var ps = onglet(MOUVEMENTS, PCOLS), pl = ps.getLastRow(); if (pl < 2) return null;
+  var v = ps.getRange(2, 1, pl - 1, PCOLS.length).getValues();
+  for (var i = v.length - 1; i >= 0; i--) if (String(v[i][PC['Commande'] - 1]) === String(code) && v[i][PC['Raison'] - 1] === raison) return v[i];
+  return null;
+}
+
+function crediterCommande(email, code, sousTotal) {
+  if (dejaFait(code, 'Commande livrée')) return null;
+  var pts = pointsPour(sousTotal); if (!pts) return null;
+  return { points: pts, solde: mouvement(email, pts, 'Commande livrée', code) };
+}
+
+function annulerPointsCommande(email, code) {
+  var gagne = dejaFait(code, 'Commande livrée');
+  if (!gagne || dejaFait(code, 'Commande annulée')) return;
+  mouvement(email, -Math.abs(Number(gagne[PC['Points'] - 1]) || 0), 'Commande annulée', code);
+}
+
+function expirerPoints(email, sh, r) {
+  if (!CONFIG.POINTS_EXPIRATION_MOIS) return;
+  var v = sh.getRange(r, 1, 1, CCOLS.length).getValues()[0], pts = Number(v[CC['Points'] - 1]) || 0; if (!pts) return;
+  var ref = v[CC['Dernier achat'] - 1] || v[CC['Inscrit le'] - 1]; if (!ref) return;
+  if (Date.now() - new Date(ref).getTime() > CONFIG.POINTS_EXPIRATION_MOIS * 30.44 * 864e5) mouvement(email, -pts, 'Points expirés (' + CONFIG.POINTS_EXPIRATION_MOIS + ' mois sans achat)', '');
+}
+
+// Ligne ajoutée à la main dans l'onglet « Points » (achat en boutique, geste commercial, réduction utilisée…)
+function saisieManuellePoints(ps, r) {
+  var v = ps.getRange(r, 1, 1, PCOLS.length).getValues()[0];
+  var email = String(v[PC['E-mail'] - 1] || '').trim().toLowerCase(), pts = Math.round(Number(v[PC['Points'] - 1]) || 0);
+  if (!email || !pts || v[PC['Solde'] - 1] !== '') return;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = onglet(CLIENTS, CCOLS), rc = ligneClient(email, true), cell = sh.getRange(rc, CC['Points']);
+    var avant = Number(cell.getValue()) || 0, apres = Math.max(0, avant + pts);
+    cell.setValue(apres);
+    if (pts > 0) sh.getRange(rc, CC['Dernier achat']).setValue(new Date());
+    ps.getRange(r, PC['Date']).setValue(new Date());
+    ps.getRange(r, PC['E-mail']).setValue(email);
+    ps.getRange(r, PC['Points']).setValue(apres - avant);
+    if (!v[PC['Raison'] - 1]) ps.getRange(r, PC['Raison']).setValue(pts > 0 ? 'Achat en boutique' : 'Réduction utilisée');
+    ps.getRange(r, PC['Solde']).setValue(apres);
+  } finally { lock.releaseLock(); }
+}
+
+// ---------- Clients ----------
+function onglet(nom, cols) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(nom);
+  if (!sh) {
+    sh = ss.insertSheet(nom);
+    sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold').setBackground('#121418').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+// Renvoie la ligne du client (la crée si besoin, avec les coordonnées de sa dernière commande)
+function ligneClient(email, creer) {
+  var sh = onglet(CLIENTS, CCOLS), last = sh.getLastRow();
+  if (last >= 2) {
+    var v = sh.getRange(2, CC['E-mail'], last - 1, 1).getValues();
+    for (var i = 0; i < v.length; i++) if (String(v[i][0]).trim().toLowerCase() === email) return i + 2;
+  }
+  if (!creer) return null;
+  var p = { prenom: '', nom: '', tel: '', ville: '', adresse: '' }, cs = feuille(), cl = cs.getLastRow();
+  if (cl >= 2) {
+    var rows = cs.getRange(2, 1, cl - 1, COLS.length).getValues();
+    for (var j = rows.length - 1; j >= 0; j--) if (String(rows[j][C['E-mail'] - 1]).trim().toLowerCase() === email) {
+      p = { prenom: rows[j][C['Prénom'] - 1], nom: rows[j][C['Nom'] - 1], tel: String(rows[j][C['Téléphone'] - 1] || ''), ville: rows[j][C['Ville'] - 1], adresse: rows[j][C['Adresse'] - 1] }; break;
+    }
+  }
+  sh.appendRow([email, p.prenom, p.nom, p.tel ? "'" + p.tel : '', p.ville, p.adresse, 0, new Date(), '', '']);
+  return sh.getLastRow();
+}
+
+// ---------- Jeton de connexion (signé, valable CONNEXION_JOURS jours) ----------
+function secretCompte() {
+  var pr = PropertiesService.getScriptProperties(), s = pr.getProperty('SECRET_COMPTE');
+  if (!s) { s = aleatoire(48); pr.setProperty('SECRET_COMPTE', s); }
+  return s;
+}
+function signature(txt) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(txt, secretCompte())).replace(/=+$/, ''); }
+function creerJeton(email) {
+  var charge = email + '|' + (Date.now() + CONFIG.CONNEXION_JOURS * 864e5);
+  return Utilities.base64EncodeWebSafe(charge).replace(/=+$/, '') + '.' + signature(charge);
+}
+function verifierJeton(t) {
+  try {
+    var p = String(t || '').split('.'); if (p.length !== 2) return null;
+    var b = p[0] + '===='.slice((p[0].length % 4) || 4);
+    var charge = Utilities.newBlob(Utilities.base64DecodeWebSafe(b)).getDataAsString();
+    if (signature(charge) !== p[1]) return null;
+    var i = charge.lastIndexOf('|'), email = charge.slice(0, i), exp = Number(charge.slice(i + 1));
+    return exp > Date.now() ? email : null;
+  } catch (x) { return null; }
+}
+function dateIso(d) { try { return d ? new Date(d).toISOString() : ''; } catch (x) { return ''; } }
+
+function emailCode(code) {
+  return cadre('<h1 style="font-family:Georgia,serif;font-weight:400;font-size:28px;margin:0 0 10px">Votre code de connexion</h1>' +
+    '<p style="font-size:15px;line-height:1.55;margin:0 0 14px">Tapez ce code sur le site pour accéder à votre compte Mi Housse Tech :</p>' +
+    '<p style="font-size:36px;letter-spacing:10px;font-weight:bold;text-align:center;background:#fff;border-radius:12px;padding:18px 10px;margin:0 0 14px">' + code + '</p>' +
+    '<p style="font-size:14px;line-height:1.55;color:#7a746b;margin:0">Ce code est valable 10 minutes. Vous n’avez rien demandé ? Ignorez simplement cet e-mail : personne ne peut se connecter sans ce code.</p>');
 }
 
 // ===================== OUTILS =====================
@@ -319,9 +563,11 @@ function emailBoutique(c) {
     bloc('Articles', tableArticles(c)) + '<p style="font-size:14px;color:#7a746b">Le client doit confirmer avec le bouton de son e-mail. Statut actuel : « En attente de confirmation ».</p>' +
     bouton(url, 'Ouvrir le tableau des commandes'));
 }
-function emailStatut(prenom, texte, code, jeton, statut, note) {
+function emailStatut(prenom, texte, code, jeton, statut, note, bonus) {
   return cadre('<h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 10px">' + esc(statut) + '</h1>' +
     '<p style="font-size:15px;line-height:1.55;margin:0 0 10px">Bonjour ' + esc(prenom) + ',</p><p style="font-size:15px;line-height:1.55;margin:0 0 10px">' + esc(texte) + '</p>' +
     (note ? '<p style="font-size:15px;line-height:1.55;margin:0 0 10px;background:#fff;border-radius:10px;padding:10px 14px">' + esc(note) + '</p>' : '') +
+    (bonus ? '<div style="background:#fff3e8;border:1px solid #ffd2ad;border-radius:12px;padding:14px 16px;margin:0 0 12px;font-size:15px;line-height:1.5">🎁 <b>+' + bonus.points + ' points fidélité</b> gagnés avec cette commande.<br>Votre solde : <b>' + bonus.solde + ' points</b> (= ' + dh(valeurPoints(bonus.solde)) + ' de réduction). ' +
+      '<a href="' + CONFIG.SITE_URL + '/compte.html" style="color:#e4560f;font-weight:bold">Voir mon compte</a></div>' : '') +
     '<p style="font-size:14px;color:#7a746b">Commande ' + esc(code) + '</p>' + bouton(CONFIG.SITE_URL + '/suivi.html?t=' + jeton, 'Suivre ma commande'));
 }

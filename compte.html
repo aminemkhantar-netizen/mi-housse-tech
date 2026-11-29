@@ -67,6 +67,9 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
 .out:hover { border-color: var(--ink); }
 [hidden] { display: none !important; }
 .err:empty, .ok-msg:empty { display: none; }
+.keep { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; font-weight: 600; font-size: 14.5px; margin: 0 0 16px; cursor: pointer; }
+.keep input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.keep small { grid-column: 2; font-weight: 400; color: var(--muted); font-size: 13px; line-height: 1.4; }
 @media (max-width: 560px) { .two { grid-template-columns: 1fr; } .box { padding: 20px 16px; border-radius: 20px; } .pts .big { font-size: 54px; } }
 </style>
 </head>
@@ -97,6 +100,7 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
     <h1>Votre <em>code</em></h1>
     <p class="lead">Nous avons envoyé un code à 6 chiffres à <b id="c-email"></b>. Pensez à regarder dans « Spam » ou « Promotions ».</p>
     <form class="box" id="f-code" novalidate>
+      <label class="keep"><input type="checkbox" name="garder" checked> Rester connecté sur cet appareil<small>Décochez sur un ordinateur partagé : vous serez déconnecté en fermant le navigateur.</small></label>
       <label>Code reçu par e-mail<input class="code-in" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="••••••" required></label>
       <p class="err" id="e-code" role="alert"></p>
       <button class="btn btn-ink" type="submit" id="b-code">Me connecter</button>
@@ -161,7 +165,8 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
       .then(function (r) { return r.json(); });
   }
   function occupe(b, oui, txt) { b.disabled = oui; if (txt) { b.dataset.t = b.dataset.t || b.textContent; b.textContent = oui ? txt : b.dataset.t; } }
-  var S = null; try { S = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+  var S = (function () { try { return JSON.parse(localStorage.getItem(CLE) || sessionStorage.getItem(CLE)) || null; } catch (e) { return null; } })();
+  function sauver() { if (!S) return; try { (S.garder ? localStorage : sessionStorage).setItem(CLE, JSON.stringify(S)); } catch (x) {} }
   var email = '';
 
   // Panier (compteur)
@@ -194,14 +199,14 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
     var b = $('b-code'); occupe(b, true, 'Connexion…'); $('e-code').textContent = '';
     appel({ action: 'connexion', email: email, code: code }).then(function (r) {
       if (!r.ok) { $('e-code').textContent = r.erreur; return; }
-      S = { t: r.t, email: r.email }; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (x) {}
+      S = { t: r.t, email: r.email, garder: $('f-code').garder.checked }; sauver();
       afficher(r);
     }).catch(function () { $('e-code').textContent = 'Connexion impossible. Réessayez.'; }).then(function () { occupe(b, false); });
   });
 
   // 3. Compte
   function retenirCoord(c, mail) {
-    try { var cl = JSON.parse(localStorage.getItem('mht-client')) || {}; ['prenom', 'nom', 'tel', 'ville', 'adresse'].forEach(function (k) { if (c[k]) cl[k] = String(c[k]); }); cl.email = mail; localStorage.setItem('mht-client', JSON.stringify(cl)); } catch (x) {}
+    try { var cl = JSON.parse(localStorage.getItem('mht-client') || sessionStorage.getItem('mht-client')) || {}; ['prenom', 'nom', 'tel', 'ville', 'adresse'].forEach(function (k) { if (c[k]) cl[k] = String(c[k]); }); cl.email = mail; (S && !S.garder ? sessionStorage : localStorage).setItem('mht-client', JSON.stringify(cl)); } catch (x) {}
   }
   function afficher(r) {
     var c = r.client || {}, g = r.regles || {};
@@ -224,6 +229,7 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
     }).join('') : '<p class="empty">Vos points apparaîtront ici après votre premier achat livré.</p>';
     var f = $('f-coord'); ['prenom', 'nom', 'tel', 'ville', 'adresse'].forEach(function (k) { f[k].value = c[k] || ''; });
     retenirCoord(c, r.email);
+    if (S) { S.prenom = c.prenom || ''; S.points = r.points; S.maj = Date.now(); sauver(); }
     vue('compte');
   }
   $('f-coord').addEventListener('submit', function (e) {
@@ -237,7 +243,7 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
     }).catch(function () { $('e-coord').textContent = 'Connexion impossible. Réessayez.'; }).then(function () { occupe(b, false); });
   });
   function sortir(msg) {
-    S = null; try { localStorage.removeItem(CLE); } catch (x) {}
+    S = null; try { localStorage.removeItem(CLE); sessionStorage.removeItem(CLE); localStorage.removeItem('mht-client'); sessionStorage.removeItem('mht-client'); } catch (x) {}
     vue('email'); if (msg) $('e-email').textContent = msg;
   }
   $('b-out').onclick = function () { sortir(); };

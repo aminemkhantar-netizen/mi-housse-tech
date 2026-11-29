@@ -77,21 +77,24 @@ function doPost(e) {
     var sousTotal = articles.reduce(function (s, a) { return s + a.prix * a.q; }, 0);
     var frais = c.retrait ? 0 : fraisLivraison(c.ville);
     var total = sousTotal + (frais || 0);
+    // Client connecté à son compte avec le même e-mail : il a déjà prouvé que l'e-mail est à lui → commande confirmée directement
+    var connecte = !!(d.t && verifierJeton(d.t) === c.email), statut0 = connecte ? STATUTS[1] : STATUTS[0];
 
     var lock = LockService.getScriptLock(); lock.waitLock(20000);
     try {
     var sh = feuille(), code, jeton = aleatoire(32), maintenant = new Date(), hist = [{ s: STATUTS[0], d: maintenant.toISOString() }];
+    if (connecte) hist.push({ s: STATUTS[1], d: maintenant.toISOString() });
     do { code = 'MHT-' + aleatoire(6); } while (trouver(sh, 'Code', code));
-    sh.appendRow([maintenant, code, STATUTS[0], c.prenom, c.nom, "'" + c.tel, c.email, c.retrait ? 'Retrait en boutique' : 'Livraison',
+    sh.appendRow([maintenant, code, statut0, c.prenom, c.nom, "'" + c.tel, c.email, c.retrait ? 'Retrait en boutique' : 'Livraison',
       c.retrait ? '' : c.ville, c.retrait ? '' : c.adresse, texteArticles(articles), sousTotal, frais === null ? 'à confirmer' : frais, total,
       '', JSON.stringify(hist), jeton, c.langue]);
     } finally { lock.releaseLock(); }
 
     var cmd = { code: code, jeton: jeton, date: maintenant, prenom: c.prenom, nom: c.nom, tel: c.tel, email: c.email, retrait: c.retrait,
-      ville: c.ville, adresse: c.adresse, articles: articles, sousTotal: sousTotal, frais: frais, total: total };
+      ville: c.ville, adresse: c.adresse, articles: articles, sousTotal: sousTotal, frais: frais, total: total, connecte: connecte };
     envoyer(c.email, 'Mi Housse Tech · votre commande ' + code, emailClient(cmd));
     envoyer(Session.getEffectiveUser().getEmail(), 'Nouvelle commande ' + code + ' · ' + c.prenom + ' ' + c.nom + ' · ' + dh(total), emailBoutique(cmd));
-    return json({ ok: true, code: code, jeton: jeton });
+    return json({ ok: true, code: code, jeton: jeton, confirmee: connecte, points: connecte ? pointsPour(sousTotal) : 0 });
   } catch (err) {
     return json({ ok: false, erreur: 'Erreur technique. Réessayez ou appelez le ' + CONFIG.TELEPHONE + '.' });
   }
@@ -545,11 +548,15 @@ function emailClient(c) {
   var liv = c.retrait ? 'Retrait en boutique au City Center, Kénitra' : esc(c.adresse) + ', ' + esc(c.ville);
   return cadre(
     '<h1 style="font-family:Georgia,serif;font-weight:400;font-size:28px;margin:0 0 10px">Merci <span style="color:#ff6900;font-style:italic">' + esc(c.prenom) + '</span> !</h1>' +
-    '<p style="font-size:15px;line-height:1.55;margin:0 0 14px">Nous avons bien reçu votre commande. Pour que nous la préparions, merci de la confirmer en cliquant sur le bouton ci-dessous.</p>' +
-    '<p style="background:#fff;border:1px solid #e2ddd4;border-radius:10px;padding:10px 14px;font-size:14px;margin:0">Numéro de commande : <b style="font-size:17px">' + c.code + '</b></p>' +
-    bouton(confirmer, 'Je confirme ma commande') +
-    '<p style="text-align:center;font-size:12px;color:#7a746b;margin:-10px 0 16px;word-break:break-all">Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :<br>' + confirmer + '</p>' +
-    (CONFIG.ANNULATION_HEURES ? '<p style="text-align:center;font-size:12.5px;color:#7a746b;margin:-8px 0 20px">Sans confirmation sous ' + CONFIG.ANNULATION_HEURES + ' h, la commande est annulée automatiquement.</p>' : '') +
+    (c.connecte
+      ? '<p style="font-size:15px;line-height:1.55;margin:0 0 14px">Votre commande est <b>confirmée</b>. Nous la préparons et vous tenons informé par e-mail à chaque étape.</p>' +
+        '<p style="background:#fff;border:1px solid #e2ddd4;border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 16px">Numéro de commande : <b style="font-size:17px">' + c.code + '</b></p>' +
+        (pointsPour(c.sousTotal) ? '<p style="background:#fff3e8;border:1px solid #ffd2ad;border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 16px">🎁 Cette commande vous rapportera <b>' + pointsPour(c.sousTotal) + ' points</b> fidélité à la livraison.</p>' : '')
+      : '<p style="font-size:15px;line-height:1.55;margin:0 0 14px">Nous avons bien reçu votre commande. Pour que nous la préparions, merci de la confirmer en cliquant sur le bouton ci-dessous.</p>' +
+        '<p style="background:#fff;border:1px solid #e2ddd4;border-radius:10px;padding:10px 14px;font-size:14px;margin:0">Numéro de commande : <b style="font-size:17px">' + c.code + '</b></p>' +
+        bouton(confirmer, 'Je confirme ma commande') +
+        '<p style="text-align:center;font-size:12px;color:#7a746b;margin:-10px 0 16px;word-break:break-all">Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :<br>' + confirmer + '</p>' +
+        (CONFIG.ANNULATION_HEURES ? '<p style="text-align:center;font-size:12.5px;color:#7a746b;margin:-8px 0 20px">Sans confirmation sous ' + CONFIG.ANNULATION_HEURES + ' h, la commande est annulée automatiquement.</p>' : '')) +
     bloc('Votre commande', tableArticles(c)) +
     bloc(c.retrait ? 'Retrait' : 'Livraison', '<div style="font-size:14px;line-height:1.8"><span style="color:#7a746b">Nom :</span> ' + esc(c.prenom + ' ' + c.nom) + '<br><span style="color:#7a746b">Téléphone :</span> ' + esc(c.tel) +
       '<br><span style="color:#7a746b">' + (c.retrait ? 'Lieu' : 'Adresse') + ' :</span> ' + liv + (c.retrait ? '' : '<br><span style="color:#7a746b">Délai :</span> ' + esc(CONFIG.DELAI)) + '<br><span style="color:#7a746b">Paiement :</span> en espèces ' + (c.retrait ? 'en boutique' : 'à la livraison') + '</div>') +
@@ -558,9 +565,9 @@ function emailClient(c) {
 }
 function emailBoutique(c) {
   var url = SpreadsheetApp.getActiveSpreadsheet().getUrl();
-  return cadre('<h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 10px">Nouvelle commande ' + c.code + '</h1>' +
+  return cadre('<h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 10px">Nouvelle commande ' + c.code + (c.connecte ? ' ✓' : '') + '</h1>' +
     '<p style="font-size:15px;margin:0 0 14px">' + esc(c.prenom + ' ' + c.nom) + ' · ' + esc(c.tel) + ' · ' + esc(c.email) + '<br>' + (c.retrait ? 'Retrait en boutique' : 'Livraison : ' + esc(c.adresse) + ', ' + esc(c.ville)) + '</p>' +
-    bloc('Articles', tableArticles(c)) + '<p style="font-size:14px;color:#7a746b">Le client doit confirmer avec le bouton de son e-mail. Statut actuel : « En attente de confirmation ».</p>' +
+    bloc('Articles', tableArticles(c)) + '<p style="font-size:14px;color:#7a746b">' + (c.connecte ? 'Client connecté à son compte : commande <b>déjà confirmée</b>. Statut actuel : « Confirmée ».' : 'Le client doit confirmer avec le bouton de son e-mail. Statut actuel : « En attente de confirmation ».') + '</p>' +
     bouton(url, 'Ouvrir le tableau des commandes'));
 }
 function emailStatut(prenom, texte, code, jeton, statut, note, bonus) {

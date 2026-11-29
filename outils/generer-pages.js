@@ -112,7 +112,7 @@ ${(o.ld || []).map(x => '<script type="application/ld+json">' + json(x) + '</scr
   <a class="brand" href="/"><img src="/logo.png" alt="" width="36" height="36"><span>Mi Housse Tech</span></a>
   <div class="top-r">
     <a class="pill hide-s" href="/produits/">Tous nos produits</a>
-    <a class="pill icon-btn" href="/compte.html" aria-label="Mon compte" title="Mon compte"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+    <a class="pill icon-btn" id="acc-btn" href="/compte.html" aria-label="Mon compte" title="Mon compte"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
     <a class="pill dark icon-btn cart-btn" href="/#panier" aria-label="Panier" title="Panier">${ICO_PANIER}<span class="count" id="cartCount" hidden>0</span></a>
   </div>
 </div></header>

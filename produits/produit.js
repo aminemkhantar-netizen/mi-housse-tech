@@ -10,6 +10,15 @@
   function compte() { var n = cart.reduce(function (s, x) { return s + (x.q || 0); }, 0), c = $('cartCount'); if (c) { c.textContent = n; c.hidden = !n; } }
   compte();
 
+  // Client connecté : son prénom et ses points en haut de la page
+  (function () {
+    var A = null; try { A = JSON.parse(localStorage.getItem('mht-compte') || sessionStorage.getItem('mht-compte')); } catch (e) {}
+    var a = $('acc-btn'); if (!a || !A || !A.t) return;
+    var nm = String(A.prenom || 'Mon compte').replace(/[&<>"]/g, '');
+    a.classList.remove('icon-btn'); a.classList.add('acc-on');
+    a.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="nm">' + nm + ' ·</span><span class="pt">' + String(A.points || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' pts</span>';
+  })();
+
   var D = null; try { D = JSON.parse(($('p-data') || {}).textContent || 'null'); } catch (e) {}
   if (!D) return;
   var S = { c: 0, v: 0, q: 1 };

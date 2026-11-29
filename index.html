@@ -40,6 +40,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Annonce + en-tête */
 .announce { background: var(--ink); color: #e9e4dc; font-size: 13px; text-align: center; padding: 9px 16px; }
+@media (max-width: 760px) { .announce { display: none; } }
 .announce b { color: var(--accent); font-weight: 600; }
 .top { position: sticky; top: 0; z-index: 30; background: rgba(243,239,232,.84); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); }
 .top .wrap { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; height: 76px; gap: 28px; }

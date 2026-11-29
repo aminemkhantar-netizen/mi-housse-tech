@@ -12,7 +12,7 @@
 
   // Client connecté : son prénom et ses points en haut de la page
   (function () {
-    var A = null; try { A = JSON.parse(localStorage.getItem('mht-compte') || sessionStorage.getItem('mht-compte')); } catch (e) {}
+    var A = null; try { A = JSON.parse(sessionStorage.getItem('mht-compte')); } catch (e) {}
     var a = $('acc-btn'); if (!a || !A || !A.t) return;
     var nm = String(A.prenom || 'Mon compte').replace(/[&<>"]/g, '');
     a.classList.remove('icon-btn'); a.classList.add('acc-on');

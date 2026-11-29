@@ -696,8 +696,9 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
     if (ex) ex.q = Math.min(9, ex.q + q); else cart.push({ k: key, nom: p.nom, couleur: c ? c.nom : '', version: v ? v.nom : '', prix: prix, photo: (c && c.photo) || p.photo, q: q });
     save(); renderCart(); if (!silent) toast('Ajouté au panier');
   }
-  var client = {}; try { client = JSON.parse(localStorage.getItem('mht-client') || sessionStorage.getItem('mht-client')) || {}; } catch (e) {}
-  function compte() { try { return JSON.parse(localStorage.getItem('mht-compte') || sessionStorage.getItem('mht-compte')) || null; } catch (e) { return null; } }
+  var client = {}; try { client = JSON.parse(sessionStorage.getItem('mht-client') || localStorage.getItem('mht-client')) || {}; } catch (e) {}
+  try { localStorage.removeItem('mht-compte'); } catch (e) {}
+  function compte() { try { return JSON.parse(sessionStorage.getItem('mht-compte')) || null; } catch (e) { return null; } }
   function nbr(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function majAcc() {
     var A = compte(), a = $('acc-btn'); if (!a || !A || !A.t) return;
@@ -711,9 +712,9 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
       .then(function (r) { return r.json(); }).then(function (r) {
         if (r.deconnecte) { localStorage.removeItem('mht-compte'); sessionStorage.removeItem('mht-compte'); location.reload(); return; }
         if (!r.ok) return;
-        A.prenom = r.client.prenom; A.points = r.points; A.maj = Date.now(); (A.garder ? localStorage : sessionStorage).setItem('mht-compte', JSON.stringify(A));
+        A.prenom = r.client.prenom; A.points = r.points; A.maj = Date.now(); sessionStorage.setItem('mht-compte', JSON.stringify(A));
         ['prenom', 'nom', 'tel', 'ville', 'adresse'].forEach(function (k) { if (r.client[k]) client[k] = String(r.client[k]); }); client.email = r.email;
-        (A.garder ? localStorage : sessionStorage).setItem('mht-client', JSON.stringify(client)); majAcc();
+        sessionStorage.setItem('mht-client', JSON.stringify(client)); majAcc();
       }).catch(function () {});
   })();
   function renderCart() {
@@ -763,7 +764,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
       if (f.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { err.textContent = 'Vérifiez votre adresse e-mail.'; f.email.focus(); return; }
       err.textContent = '';
       ['prenom', 'nom', 'tel', 'ville', 'adresse', 'email'].forEach(function (k) { client[k] = f[k].value.trim(); });
-      try { var A0 = compte(); (A0 && A0.t && !A0.garder ? sessionStorage : localStorage).setItem('mht-client', JSON.stringify(client)); } catch (x) {}
+      try { var A0 = compte(); (A0 && A0.t ? sessionStorage : localStorage).setItem('mht-client', JSON.stringify(client)); } catch (x) {}
       if (API) {
         var go = $('pa-go'); go.disabled = true; go.textContent = 'Envoi de la commande…';
         var corps = { prenom: client.prenom, nom: client.nom, tel: client.tel, email: client.email, mode: r ? 'retrait' : 'livraison', ville: client.ville, adresse: client.adresse,

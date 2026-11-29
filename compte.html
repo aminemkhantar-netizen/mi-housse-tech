@@ -86,7 +86,7 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
   <!-- 1. E-mail -->
   <section id="v-email">
     <h1>Mon <em>compte</em></h1>
-    <p class="lead">Retrouvez vos commandes et vos <b>points fidélité</b>. Pas de mot de passe : nous vous envoyons un code par e-mail.</p>
+    <p class="lead">Retrouvez vos commandes et vos <b>points fidélité</b>. Pas de mot de passe : nous vous envoyons un code par e-mail. Par sécurité, vous êtes déconnecté en fermant le navigateur.</p>
     <form class="box" id="f-email" novalidate>
       <label>Votre e-mail<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="exemple@gmail.com" required></label>
       <p class="err" id="e-email" role="alert"></p>
@@ -100,7 +100,6 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
     <h1>Votre <em>code</em></h1>
     <p class="lead">Nous avons envoyé un code à 6 chiffres à <b id="c-email"></b>. Pensez à regarder dans « Spam » ou « Promotions ».</p>
     <form class="box" id="f-code" novalidate>
-      <label class="keep"><input type="checkbox" name="garder" checked> Rester connecté sur cet appareil<small>Décochez sur un ordinateur partagé : vous serez déconnecté en fermant le navigateur.</small></label>
       <label>Code reçu par e-mail<input class="code-in" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="••••••" required></label>
       <p class="err" id="e-code" role="alert"></p>
       <button class="btn btn-ink" type="submit" id="b-code">Me connecter</button>
@@ -165,8 +164,9 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
       .then(function (r) { return r.json(); });
   }
   function occupe(b, oui, txt) { b.disabled = oui; if (txt) { b.dataset.t = b.dataset.t || b.textContent; b.textContent = oui ? txt : b.dataset.t; } }
-  var S = (function () { try { return JSON.parse(localStorage.getItem(CLE) || sessionStorage.getItem(CLE)) || null; } catch (e) { return null; } })();
-  function sauver() { if (!S) return; try { (S.garder ? localStorage : sessionStorage).setItem(CLE, JSON.stringify(S)); } catch (x) {} }
+  try { localStorage.removeItem(CLE); } catch (e) {}
+  var S = (function () { try { return JSON.parse(sessionStorage.getItem(CLE)) || null; } catch (e) { return null; } })();
+  function sauver() { if (!S) return; try { sessionStorage.setItem(CLE, JSON.stringify(S)); } catch (x) {} }
   var email = '';
 
   // Panier (compteur)
@@ -199,14 +199,14 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
     var b = $('b-code'); occupe(b, true, 'Connexion…'); $('e-code').textContent = '';
     appel({ action: 'connexion', email: email, code: code }).then(function (r) {
       if (!r.ok) { $('e-code').textContent = r.erreur; return; }
-      S = { t: r.t, email: r.email, garder: $('f-code').garder.checked }; sauver();
+      S = { t: r.t, email: r.email }; sauver();
       afficher(r);
     }).catch(function () { $('e-code').textContent = 'Connexion impossible. Réessayez.'; }).then(function () { occupe(b, false); });
   });
 
   // 3. Compte
   function retenirCoord(c, mail) {
-    try { var cl = JSON.parse(localStorage.getItem('mht-client') || sessionStorage.getItem('mht-client')) || {}; ['prenom', 'nom', 'tel', 'ville', 'adresse'].forEach(function (k) { if (c[k]) cl[k] = String(c[k]); }); cl.email = mail; (S && !S.garder ? sessionStorage : localStorage).setItem('mht-client', JSON.stringify(cl)); } catch (x) {}
+    try { var cl = JSON.parse(localStorage.getItem('mht-client') || sessionStorage.getItem('mht-client')) || {}; ['prenom', 'nom', 'tel', 'ville', 'adresse'].forEach(function (k) { if (c[k]) cl[k] = String(c[k]); }); cl.email = mail; sessionStorage.setItem('mht-client', JSON.stringify(cl)); } catch (x) {}
   }
   function afficher(r) {
     var c = r.client || {}, g = r.regles || {};

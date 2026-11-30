@@ -4,5 +4,37 @@
   "vedettes": [],
   "badge": "",
   "image": "img/fan/electromenager-duo.webp",
-  "lien": "#r-electromenager"
+  "lien": "#r-electromenager",
+  "diapos": [
+    {
+      "image": "img/fan/electromenager-duo.webp",
+      "lien": "#r-electromenager",
+      "alt": "Réfrigérateur et lave-linge Xiaomi"
+    },
+    {
+      "image": "img/fan/mobilite-trio.webp",
+      "lien": "#r-mobilite",
+      "alt": "Trottinettes électriques Xiaomi"
+    },
+    {
+      "image": "img/fan/televiseurs-1.webp",
+      "lien": "#r-televiseurs",
+      "alt": "Téléviseurs Xiaomi"
+    },
+    {
+      "image": "img/banner-xiaomi-17t.webp",
+      "lien": "#r-smartphones",
+      "alt": "Smartphones Xiaomi"
+    },
+    {
+      "image": "img/fan/objets-1.webp",
+      "lien": "#r-objets",
+      "alt": "Montre connectée Xiaomi"
+    },
+    {
+      "image": "img/fan/aspirateurs-1.webp",
+      "lien": "#r-aspirateurs",
+      "alt": "Aspirateur robot Xiaomi"
+    }
+  ]
 }

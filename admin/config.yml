@@ -609,5 +609,15 @@ collections:
             required: false
             hint: "Laissez vide pour afficher seulement la photo, sans prix. Sinon, copiez le nom exact du produit (1 ou 2) : ils s'affichent avec leur prix."
           - {label: "Petite étiquette orange", name: "badge", widget: "string", required: false, hint: "Exemple : Nouveau, Promo, -10 %. Laisser vide pour ne rien afficher."}
+          - label: "Photos qui défilent (diaporama)"
+            name: "diapos"
+            widget: "list"
+            required: false
+            summary: "{{fields.lien}}"
+            hint: "Les photos défilent toutes seules toutes les 4 secondes. Glissez pour changer l'ordre. Photos sans fond de préférence."
+            fields:
+              - {label: "Photo", name: "image", widget: "image"}
+              - {label: "Lien quand on la touche", name: "lien", widget: "string", required: false, hint: "Exemple : #r-mobilite (trottinettes), #r-electromenager, #r-televiseurs, #r-smartphones"}
+              - {label: "Description (pour Google)", name: "alt", widget: "string", required: false}
           - {label: "Lien quand on touche la photo", name: "lien", widget: "string", required: false, hint: "Exemple : #r-electromenager (rayon électroménager) ou produits/"}
           - {label: "Photo détourée (facultatif)", name: "image", widget: "image", required: false, hint: "Photo sans fond (PNG ou WebP transparent). Vide = la photo du premier produit."}

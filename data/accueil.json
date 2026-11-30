@@ -17,7 +17,7 @@
       "alt": "Trottinettes électriques Xiaomi"
     },
     {
-      "image": "img/fan/televiseurs-1.webp",
+      "image": "img/gammes/televiseurs.webp",
       "lien": "#r-televiseurs",
       "alt": "Téléviseurs Xiaomi"
     },
@@ -27,14 +27,34 @@
       "alt": "Smartphones Xiaomi"
     },
     {
-      "image": "img/fan/objets-1.webp",
+      "image": "img/gammes/objets.webp",
       "lien": "#r-objets",
-      "alt": "Montre connectée Xiaomi"
+      "alt": "Montres, bracelets et écouteurs Xiaomi"
     },
     {
-      "image": "img/fan/aspirateurs-1.webp",
+      "image": "img/gammes/tablettes.webp",
+      "lien": "#r-tablettes",
+      "alt": "Tablettes Xiaomi et REDMI"
+    },
+    {
+      "image": "img/gammes/aspirateurs.webp",
       "lien": "#r-aspirateurs",
-      "alt": "Aspirateur robot Xiaomi"
+      "alt": "Aspirateurs Xiaomi"
+    },
+    {
+      "image": "img/gammes/purificateurs.webp",
+      "lien": "#r-purificateurs",
+      "alt": "Purificateurs d'air Xiaomi"
+    },
+    {
+      "image": "img/gammes/securite.webp",
+      "lien": "#r-securite",
+      "alt": "Caméras de sécurité Xiaomi"
+    },
+    {
+      "image": "img/gammes/ecrans.webp",
+      "lien": "#r-ecrans",
+      "alt": "Écrans PC Xiaomi"
     }
   ]
 }

@@ -448,7 +448,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
   .top .top-r .pill, .top .top-r .pill.dark { border: 0; background: transparent; color: var(--ink); box-shadow: none; }
   .top .top-r .icon-btn { width: 42px; height: 44px; }
   .top .top-r .ico { width: 25px; height: 25px; stroke-width: 1.5; }
-  #langBtn { order: 0; padding: 0 8px; font-size: 14px; font-weight: 600; }
+  #langBtn { display: none; }
   #searchBtn { order: 1; } #cartBtn { order: 2; } #acc-btn { order: 3; }
   .cart-btn .count { top: 4px; right: 1px; border-color: #fff; }
   html[lang="ar"] .cart-btn .count { left: 1px; right: auto; }
@@ -564,7 +564,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
 <footer>
   <div class="wrap">
     <p>Revendeur agréé Xiaomi · Avenue Mohammed V, City Center, Kénitra<br>Xiaomi et Redmi sont des marques de leurs propriétaires respectifs.<br>© 2026 Mi Housse Tech</p>
-    <p><a href="suivi.html" id="lien-suivi" hidden style="text-decoration:underline">Suivre ma commande</a> <a href="produits/" style="text-decoration:underline">Tous nos produits</a> <a href="compte.html" style="text-decoration:underline">Mon compte</a> <a href="fidelite.html" style="text-decoration:underline">Programme fidélité</a> <a href="confidentialite.html" style="text-decoration:underline">Mentions légales et confidentialité</a></p>
+    <p><a href="suivi.html" id="lien-suivi" hidden style="text-decoration:underline">Suivre ma commande</a> <a href="produits/" style="text-decoration:underline">Tous nos produits</a> <a href="compte.html" style="text-decoration:underline">Mon compte</a> <a href="fidelite.html" style="text-decoration:underline">Programme fidélité</a> <button type="button" id="langFoot" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer" lang="ar" onclick="document.getElementById('langBtn').click();window.scrollTo(0,0)">العربية</button> <a href="confidentialite.html" style="text-decoration:underline">Mentions légales et confidentialité</a></p>
   </div>
 </footer>
 
@@ -961,7 +961,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
   }
   var ATTR = ['placeholder', 'aria-label', 'title'];
   function walk(root) {
-    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentElement; return p && !/^(SCRIPT|STYLE)$/.test(p.tagName) && !p.closest('#langBtn') ? 1 : 2; } }), n;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentElement; return p && !/^(SCRIPT|STYLE)$/.test(p.tagName) && !p.closest('#langBtn, #langFoot') ? 1 : 2; } }), n;
     while ((n = w.nextNode())) { var r = tr(n.nodeValue); if (r !== null && r !== n.nodeValue) { if (!orig.has(n)) orig.set(n, n.nodeValue); n.nodeValue = r; } }
     if (root.querySelectorAll) [].forEach.call(root.querySelectorAll('[placeholder],[aria-label],[title]'), function (e) { if (e.id === 'langBtn') return; ATTR.forEach(function (a) { var v = e.getAttribute(a); if (!v) return; var r = tr(v); if (r !== null && r !== v) { if (!e.hasAttribute('data-fr-' + a)) e.setAttribute('data-fr-' + a, v); e.setAttribute(a, r); } }); });
   }
@@ -975,6 +975,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
     document.documentElement.lang = ar ? 'ar' : 'fr'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
     if (ar) walk(document.body); else restore();
     btn.textContent = ar ? 'Français' : 'العربية'; btn.setAttribute('lang', ar ? 'fr' : 'ar');
+    var lf = document.getElementById('langFoot'); if (lf) { lf.textContent = ar ? 'Français' : 'العربية'; lf.setAttribute('lang', ar ? 'fr' : 'ar'); }
     try { localStorage.setItem('mht-langue', ar ? 'ar' : 'fr'); } catch (e) {}
     busy = false;
   }

@@ -1011,7 +1011,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
     var COURT = { objets: 'Montres & audio', televiseurs: 'Téléviseurs', ecrans: 'Écrans PC', purificateurs: 'Purificateurs', electromenager: 'Électroménager' };
     var rd = $('rondes');
     if (rd) {
-      rd.innerHTML = '<a href="produits/"><span class="rd all">→</span>Tout voir</a>' + RAYONS.filter(function (r) { return BY[r[0]].length; }).sort(function (a, b) { return (b[0] === 'electromenager') - (a[0] === 'electromenager'); }).map(function (r) {
+      rd.innerHTML = RAYONS.filter(function (r) { return BY[r[0]].length; }).sort(function (a, b) { return (b[0] === 'electromenager') - (a[0] === 'electromenager'); }).map(function (r) {
         return '<a href="#r-' + r[0] + '"><span class="rd"><img src="img/rondes/' + r[0] + '.webp" onerror="this.onerror=null;this.src=\'' + esc(BY[r[0]][0].photo) + '\'" alt="" loading="lazy"></span>' + esc(COURT[r[0]] || r[1]) + '</a>';
       }).join('');
     }

@@ -7,52 +7,52 @@
   "lien": "#r-electromenager",
   "diapos": [
     {
-      "image": "img/fan/electromenager-duo.webp",
+      "image": "img/diapo/electromenager-duo.webp",
       "lien": "#r-electromenager",
       "alt": "Réfrigérateur et lave-linge Xiaomi"
     },
     {
-      "image": "img/fan/mobilite-trio.webp",
+      "image": "img/diapo/mobilite-trio.webp",
       "lien": "#r-mobilite",
       "alt": "Trottinettes électriques Xiaomi"
     },
     {
-      "image": "img/gammes/televiseurs.webp",
+      "image": "img/diapo/televiseurs.webp",
       "lien": "#r-televiseurs",
       "alt": "Téléviseurs Xiaomi"
     },
     {
-      "image": "img/banner-xiaomi-17t.webp",
+      "image": "img/diapo/banner-xiaomi-17t.webp",
       "lien": "#r-smartphones",
       "alt": "Smartphones Xiaomi"
     },
     {
-      "image": "img/gammes/objets.webp",
+      "image": "img/diapo/objets.webp",
       "lien": "#r-objets",
       "alt": "Montres, bracelets et écouteurs Xiaomi"
     },
     {
-      "image": "img/gammes/tablettes.webp",
+      "image": "img/diapo/tablettes.webp",
       "lien": "#r-tablettes",
       "alt": "Tablettes Xiaomi et REDMI"
     },
     {
-      "image": "img/gammes/aspirateurs.webp",
+      "image": "img/diapo/aspirateurs.webp",
       "lien": "#r-aspirateurs",
       "alt": "Aspirateurs Xiaomi"
     },
     {
-      "image": "img/gammes/purificateurs.webp",
+      "image": "img/diapo/purificateurs.webp",
       "lien": "#r-purificateurs",
       "alt": "Purificateurs d'air Xiaomi"
     },
     {
-      "image": "img/gammes/securite.webp",
+      "image": "img/diapo/securite.webp",
       "lien": "#r-securite",
       "alt": "Caméras de sécurité Xiaomi"
     },
     {
-      "image": "img/gammes/ecrans.webp",
+      "image": "img/diapo/ecrans.webp",
       "lien": "#r-ecrans",
       "alt": "Écrans PC Xiaomi"
     }

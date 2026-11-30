@@ -711,7 +711,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
     function render() {
       var f = list.filter(function (p) { return !cur || p.type === cur; });
       g.innerHTML = ''; (showAll ? f : f.slice(0, LIM)).forEach(function (p) { g.appendChild(card(p)); });
-      more.hidden = true;
+      more.hidden = true; more.style.display = 'none';
       more.textContent = 'Voir les ' + f.length + ' produits';
     }
     if (types.length > 2 && types.length < 14) {

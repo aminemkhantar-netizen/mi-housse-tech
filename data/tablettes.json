@@ -4,7 +4,7 @@
       "nom": "Xiaomi Pad 8 Pro",
       "type": "Xiaomi Pad",
       "photo": "img/xiaomi-pad-8-pro.webp",
-      "statut": "masque",
+      "statut": "epuise",
       "style": "standard",
       "couleur": "#2c2c30",
       "prix": "6 599 DH",
@@ -71,7 +71,7 @@
       "style": "standard",
       "prix": "2 299 DH",
       "photo": "img/redmi-pad-2-4g.webp",
-      "statut": "masque",
+      "statut": "epuise",
       "couleurs": [
         {
           "nom": "Vert Menthe",
@@ -102,7 +102,7 @@
       "style": "standard",
       "prix": "1 919 DH",
       "photo": "img/redmi-pad-2-9-7-4g.webp",
-      "statut": "masque",
+      "statut": "epuise",
       "couleurs": [
         {
           "nom": "Argent",
@@ -132,7 +132,7 @@
       "nom": "REDMI Smart Pen 1S",
       "type": "Stylet pour tablette",
       "photo": "img/redmi-smart-pen-1s.webp",
-      "statut": "masque",
+      "statut": "epuise",
       "style": "standard",
       "couleur": "#e9e9ee",
       "prix": "399 DH"

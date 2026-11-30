@@ -505,6 +505,10 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
 }
 @media (min-width: 901px) { .hero { padding: 26px 0 22px; } .hero-art { aspect-ratio: 1 / .56; } .hero .wrap { align-items: start; } .hero .wrap > .rev:first-child { padding-top: 22px; } .hero h1 { margin-top: 14px; } }
 @media (max-width: 900px) { .hero { padding-top: 16px; } .hero .kicker { margin-top: 0; } }
+
+/* Nom de marque : « Mi Housse » + TECH en orange (nouveau logo) */
+.brand .bn { font-family: "Inter Display", "Inter Tight", system-ui, sans-serif; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.brand .bn { font-size: 19px; } .brand .bn .tech { font-weight: 600; font-size: max(.45em, 9px); letter-spacing: .18em; color: #ff6900; vertical-align: .95em; margin-left: .35em; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Mi Housse Tech", "url": "https://mihoussetech.com/", "logo": "https://mihoussetech.com/favicon-192.png", "image": "https://mihoussetech.com/img/partage.jpg", "telephone": "+212643745842", "address": {"@type": "PostalAddress", "streetAddress": "Avenue Mohammed V, Centre commercial City Center", "addressLocality": "Kénitra", "postalCode": "14000", "addressCountry": "MA"}, "openingHours": "Mo-Su 10:00-20:00", "sameAs": ["https://www.instagram.com/mi_housse_tech_59/"]}</script>
 </head>
@@ -514,7 +518,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#accueil"><img src="logo.png" alt="" width="36" height="36"><span>Mi Housse Tech</span></a>
+    <a class="brand" href="#accueil"><img src="logo.png" alt="" width="36" height="36"><span class="bn">Mi Housse<b class="tech">TECH</b></span></a>
     <label class="search hsearch"><span class="sr">Rechercher un produit</span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher : REDMI Note, montre, aspirateur…" autocomplete="off"></label>
     <div class="top-r">
       <button class="pill icon-btn" id="searchBtn" type="button" aria-label="Rechercher un produit" aria-expanded="false" aria-controls="q"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -1054,7 +1058,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
   }
   var ATTR = ['placeholder', 'aria-label', 'title'];
   function walk(root) {
-    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentElement; return p && !/^(SCRIPT|STYLE)$/.test(p.tagName) && !p.closest('#langBtn, #langFoot, .am-sw') ? 1 : 2; } }), n;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentElement; return p && !/^(SCRIPT|STYLE)$/.test(p.tagName) && !p.closest('#langBtn, #langFoot, .am-sw, .bn') ? 1 : 2; } }), n;
     while ((n = w.nextNode())) { var r = tr(n.nodeValue); if (r !== null && r !== n.nodeValue) { if (!orig.has(n)) orig.set(n, n.nodeValue); n.nodeValue = r; } }
     if (root.querySelectorAll) [].forEach.call(root.querySelectorAll('[placeholder],[aria-label],[title]'), function (e) { if (e.id === 'langBtn') return; ATTR.forEach(function (a) { var v = e.getAttribute(a); if (!v) return; var r = tr(v); if (r !== null && r !== v) { if (!e.hasAttribute('data-fr-' + a)) e.setAttribute('data-fr-' + a, v); e.setAttribute(a, r); } }); });
   }

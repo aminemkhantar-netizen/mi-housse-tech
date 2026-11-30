@@ -158,3 +158,7 @@ footer b { color: var(--ink); }
   .count { top: 4px; right: 1px; border-color: #fff; }
   .acc-on { padding: 0 6px; }
 }
+
+/* Nom de marque : « Mi Housse » + TECH en orange (nouveau logo) */
+.brand .bn { font-family: "Inter Display", "Inter Tight", system-ui, sans-serif; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.brand .bn { font-size: 19px; } .brand .bn .tech { font-weight: 600; font-size: max(.45em, 9px); letter-spacing: .18em; color: #ff6900; vertical-align: .95em; margin-left: .35em; }

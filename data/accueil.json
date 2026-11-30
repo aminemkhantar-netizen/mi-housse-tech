@@ -1,5 +1,10 @@
 {
-  "vedette": "REDMI Note 17",
-  "badge": "Nouveau",
-  "image": ""
+  "titre": "Lave-linge et réfrigérateurs",
+  "titre_couleur": "Xiaomi, à Kénitra.",
+  "vedettes": [
+    "Mijia Front Load Washer 8kg",
+    "Mijia Refrigerator Cross Door 502L"
+  ],
+  "badge": "",
+  "image": "img/fan/electromenager-duo.webp"
 }

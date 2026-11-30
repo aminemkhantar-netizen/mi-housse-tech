@@ -600,6 +600,12 @@ collections:
         file: "data/accueil.json"
         format: "json"
         fields:
-          - {label: "Nom exact du produit vedette", name: "vedette", widget: "string", hint: "Copiez le nom exactement comme dans le catalogue. Exemple : REDMI Note 17"}
+          - {label: "Titre (1re ligne, en noir)", name: "titre", widget: "string", required: false, hint: "Exemple : Lave-linge et réfrigérateurs"}
+          - {label: "Titre (2e ligne, en orange)", name: "titre_couleur", widget: "string", required: false, hint: "Exemple : Xiaomi, à Kénitra."}
+          - label: "Produits vedettes (1 ou 2)"
+            name: "vedettes"
+            widget: "list"
+            field: {label: "Nom exact du produit", name: "nom", widget: "string"}
+            hint: "Copiez le nom exactement comme dans le catalogue. Avec 2 produits, ils s'affichent l'un sous l'autre avec leur prix."
           - {label: "Petite étiquette orange", name: "badge", widget: "string", required: false, hint: "Exemple : Nouveau, Promo, -10 %. Laisser vide pour ne rien afficher."}
-          - {label: "Photo détourée (facultatif)", name: "image", widget: "image", required: false, hint: "Photo sans fond (PNG ou WebP transparent). Vide = la photo du produit."}
+          - {label: "Photo détourée (facultatif)", name: "image", widget: "image", required: false, hint: "Photo sans fond (PNG ou WebP transparent). Vide = la photo du premier produit."}

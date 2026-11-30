@@ -164,7 +164,7 @@ a.hero-art { display: block; color: inherit; }
   .rondes::-webkit-scrollbar { display: none; }
   .rondes a { flex: none; width: 86px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--ink); }
   .rondes .rd { display: block; width: 66px; height: 66px; margin: 0 auto 7px; border-radius: 50%; background: #fff; border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; }
-  .rondes .rd img { width: 86%; height: 86%; object-fit: contain; }
+  .rondes .rd img { width: 100%; height: 100%; object-fit: contain; }
   .rondes .rd.all { background: var(--ink); color: #fff; font-size: 22px; }
 }
 @media (max-width: 900px) { html[lang="ar"] .hero h1 { font-size: clamp(21px, 6vw, 27px) !important; line-height: 1.35; } }
@@ -971,7 +971,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
     var rd = $('rondes');
     if (rd) {
       rd.innerHTML = '<a href="produits/"><span class="rd all">→</span>Tout voir</a>' + RAYONS.filter(function (r) { return BY[r[0]].length; }).sort(function (a, b) { return (b[0] === 'electromenager') - (a[0] === 'electromenager'); }).map(function (r) {
-        return '<a href="#r-' + r[0] + '"><span class="rd"><img src="' + esc(BY[r[0]][0].photo) + '" alt="" loading="lazy"></span>' + esc(COURT[r[0]] || r[1]) + '</a>';
+        return '<a href="#r-' + r[0] + '"><span class="rd"><img src="img/rondes/' + r[0] + '.webp" onerror="this.onerror=null;this.src=\'' + esc(BY[r[0]][0].photo) + '\'" alt="" loading="lazy"></span>' + esc(COURT[r[0]] || r[1]) + '</a>';
       }).join('');
     }
     watch();

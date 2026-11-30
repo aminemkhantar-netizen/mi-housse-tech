@@ -437,6 +437,25 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
   .wa span { display: none; } .wa { padding: 15px; }
   footer p { text-align: start; }
 }
+
+/* En-tête téléphone : icônes simples, style épuré (recherche · panier · compte) */
+@media (max-width: 900px) {
+  .top { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .top .wrap { padding-top: 6px; padding-bottom: 6px; row-gap: 6px; }
+  .top:not(.s-open) .hsearch { display: none; }
+  .top #searchBtn { display: inline-flex; }
+  .top .top-r { gap: 0; }
+  .top .top-r .pill, .top .top-r .pill.dark { border: 0; background: transparent; color: var(--ink); box-shadow: none; }
+  .top .top-r .icon-btn { width: 42px; height: 44px; }
+  .top .top-r .ico { width: 25px; height: 25px; stroke-width: 1.5; }
+  #langBtn { order: 0; padding: 0 8px; font-size: 14px; font-weight: 600; }
+  #searchBtn { order: 1; } #cartBtn { order: 2; } #acc-btn { order: 3; }
+  .cart-btn .count { top: 4px; right: 1px; border-color: #fff; }
+  html[lang="ar"] .cart-btn .count { left: 1px; right: auto; }
+  .top.s-open .top-r .icon-btn { background: transparent; color: var(--ink); }
+  .top.s-open #searchBtn { color: var(--accent); }
+  .acc-on { padding: 0 6px !important; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Mi Housse Tech", "url": "https://mihoussetech.com/", "logo": "https://mihoussetech.com/favicon-192.png", "image": "https://mihoussetech.com/img/partage.jpg", "telephone": "+212643745842", "address": {"@type": "PostalAddress", "streetAddress": "Avenue Mohammed V, Centre commercial City Center", "addressLocality": "Kénitra", "postalCode": "14000", "addressCountry": "MA"}, "openingHours": "Mo-Su 10:00-20:00", "sameAs": ["https://www.instagram.com/mi_housse_tech_59/"]}</script>
 </head>

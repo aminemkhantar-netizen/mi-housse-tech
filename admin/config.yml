@@ -48,6 +48,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"
@@ -111,6 +112,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"
@@ -167,6 +169,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"
@@ -223,6 +226,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"
@@ -279,6 +283,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"
@@ -335,6 +340,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"
@@ -391,6 +397,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"
@@ -447,6 +454,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"
@@ -503,6 +511,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"
@@ -559,6 +568,7 @@ collections:
                   - {label: "Épuisé (badge + photo grisée)", value: "epuise"}
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
+              - {label: "Description (page produit, facultatif)", name: "description", widget: "text", required: false, hint: "Votre propre texte pour la page du produit (Google aime les textes uniques). Laissez vide pour un texte automatique. Sautez une ligne entre deux paragraphes."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
                 widget: "list"

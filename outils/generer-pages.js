@@ -54,7 +54,7 @@ RAYONS.forEach(r => {
     let s = slug(p.nom), i = 2;
     while (PRIS[s]) s = slug(p.nom) + '-' + i++;
     PRIS[s] = 1;
-    const x = Object.assign({}, p, { _s: s, _r: r });
+    const x = Object.assign({}, p, { nom: String(p.nom).replace(/\s+/g, ' ').trim(), _s: s, _r: r });
     TOUS.push(x); PAR[r[0]].push(x);
   });
 });
@@ -72,8 +72,23 @@ function presentation(p) {
   const c = (p.couleurs || []).map(x => x.nom).filter(Boolean);
   if (c.length > 1) out.push(`Couleurs disponibles : ${liste(c)}.`);
   else if (c.length === 1) out.push(`Couleur : ${c[0]}.`);
-  out.push('Produit 100 % original, vendu avec garantie officielle et suivi après-vente assuré par notre équipe à Kénitra. Paiement à la livraison, livraison partout au Maroc, ou retrait en boutique au Centre commercial City Center, avenue Mohammed V.');
+  out.push('Produit 100 % original, vendu avec garantie officielle et suivi après-vente assuré par notre équipe à Kénitra. Paiement à la livraison à Kénitra, ou retrait en boutique au Centre commercial City Center, avenue Mohammed V.');
   return out;
+}
+
+// ---------- Questions fréquentes (page produit + données pour Google) ----------
+function questions(p, pmin, pmax, out) {
+  const q = [];
+  const prix = pmin ? (pmax > pmin ? `entre ${dh(pmin)} et ${dh(pmax)} selon la version` : dh(pmin)) : '';
+  q.push([`Quel est le prix du ${p.nom} au Maroc ?`, prix
+    ? `Chez Mi Housse Tech à Kénitra, le ${p.nom} est à ${prix}. Les prix peuvent changer selon les arrivages : le prix affiché sur cette page est mis à jour par la boutique.`
+    : `Le prix du ${p.nom} vous est donné sur WhatsApp au 06 43 74 58 42, ou directement en boutique au City Center de Kénitra.`]);
+  q.push([`Où acheter le ${p.nom} à Kénitra ?`, out
+    ? `Le ${p.nom} est momentanément épuisé chez Mi Housse Tech, revendeur agréé Xiaomi au Centre commercial City Center, avenue Mohammed V, Kénitra. Écrivez-nous sur WhatsApp au 06 43 74 58 42 pour être prévenu de son retour.`
+    : `Chez Mi Housse Tech, revendeur agréé Xiaomi au Centre commercial City Center, avenue Mohammed V, Kénitra. Vous pouvez le voir en boutique ou le commander sur ce site.`]);
+  q.push([`Le ${p.nom} est-il original et garanti ?`, `Oui. Mi Housse Tech est revendeur agréé Xiaomi : le ${p.nom} est un produit original, vendu avec la garantie officielle, et le service après-vente est assuré par notre équipe à Kénitra.`]);
+  q.push([`Peut-on payer le ${p.nom} à la livraison ?`, `Oui. Le paiement se fait à la livraison à Kénitra, ou directement en boutique si vous venez le retirer au City Center.`]);
+  return q;
 }
 
 // ---------- Morceaux communs ----------
@@ -146,8 +161,8 @@ function pageProduit(p) {
   const photo0 = (coul[0] && coul[0].photo) || p.photo;
   const textes = presentation(p);
   const prixTxt = pmin ? (pmax > pmin ? 'dès ' + dh(pmin) : dh(pmin)) : '';
-  const titre = `${p.nom}${pmin ? ' – Prix au Maroc' : ''} | Mi Housse Tech Kénitra`;
-  const desc = `${p.nom}${prixTxt ? ' ' + prixTxt : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra. Produit original, garantie officielle, paiement à la livraison partout au Maroc.`;
+  const titre = `${p.nom}${pmin ? ' – Prix au Maroc' : ''}${out ? '' : ', disponible à Kénitra'} | Mi Housse Tech`;
+  const desc = `${p.nom}${prixTxt ? ' ' + prixTxt : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra. Produit original, garantie officielle, paiement à la livraison.`;
   const images = [p.photo].concat(coul.map(c => c.photo)).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).map(abs);
   const produitLD = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.nom, image: images,
@@ -159,6 +174,8 @@ function pageProduit(p) {
       ? Object.assign({ '@type': 'AggregateOffer', lowPrice: pmin, highPrice: pmax, offerCount: vers.filter(v => num(v.prix)).length }, base)
       : Object.assign({ '@type': 'Offer', price: pmin }, base);
   }
+  const faq = questions(p, pmin, pmax, out);
+  const faqLD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x[0], acceptedAnswer: { '@type': 'Answer', text: x[1] } })) };
   const fil = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
     { '@type': 'ListItem', position: 2, name: r[1], item: `${SITE}/produits/#${r[0]}` },
@@ -173,7 +190,7 @@ function pageProduit(p) {
     versions: vers.map(v => ({ nom: v.nom, prix: num(v.prix) })) };
   const v0 = vers.length ? num(vers[0].prix) || pmin : pmin;
 
-  return tete({ titre, desc, url, image: abs(photo0), ogType: 'product', ogTitre: `${p.nom}${prixTxt ? ' · ' + prixTxt : ''} | Mi Housse Tech`, ld: [produitLD, fil] }) + `
+  return tete({ titre, desc, url, image: abs(photo0), ogType: 'product', ogTitre: `${p.nom}${prixTxt ? ' · ' + prixTxt : ''} | Mi Housse Tech`, ld: [produitLD, fil, faqLD] }) + `
 <main class="wrap prod">
   <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span>›</span> <a href="/produits/#${r[0]}">${esc(r[1])}</a> <span>›</span> <span aria-current="page">${esc(p.nom)}</span></nav>
   <div class="fiche">
@@ -199,6 +216,8 @@ function pageProduit(p) {
   <section class="about">
     <h2>Présentation</h2>
     ${textes.map(t => '<p>' + esc(t) + '</p>').join('\n    ')}
+    <h2 class="faq-t">Questions fréquentes</h2>
+    <div class="faq">${faq.map((x, i) => `<details${i ? '' : ' open'}><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}</div>
     <div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert de 10h à 20h.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Mi+Housse+Tech+K%C3%A9nitra" target="_blank" rel="noopener">Voir l'itinéraire</a></div>
   </section>
 
@@ -215,7 +234,7 @@ function pageListe() {
   return tete({ titre: 'Tous nos produits Xiaomi et REDMI – Prix au Maroc | Mi Housse Tech Kénitra', desc: `Les ${TOUS.length} produits Xiaomi et REDMI de Mi Housse Tech à Kénitra : smartphones, tablettes, montres, téléviseurs, électroménager, trottinettes. Prix en DH, paiement à la livraison.`, url, image: SITE + '/img/partage.jpg', ld: [ld] }) + `
 <main class="wrap liste">
   <h1>Tous nos <em>produits</em></h1>
-  <p class="sub">${TOUS.length} produits Xiaomi et REDMI originaux, avec garantie officielle. Paiement à la livraison partout au Maroc.</p>
+  <p class="sub">${TOUS.length} produits Xiaomi et REDMI originaux, avec garantie officielle. Paiement à la livraison ou en boutique.</p>
   <nav class="chips">${RAYONS.filter(r => PAR[r[0]].length).map(r => `<a class="chip" href="#${r[0]}">${esc(r[1])}</a>`).join('')}</nav>
   ${RAYONS.filter(r => PAR[r[0]].length).map(r => `<section class="rayon" id="${r[0]}"><h2>${esc(r[1])} <small>${PAR[r[0]].length}</small></h2><p class="sub">${esc(r[2])}</p><div class="grid">${PAR[r[0]].map(carte).join('')}</div></section>`).join('\n  ')}
 </main>

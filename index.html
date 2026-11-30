@@ -56,6 +56,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .icon-btn { width: 42px; height: 42px; padding: 0; justify-content: center; }
 .icon-btn .ico { width: 19px; height: 19px; flex: none; }
 @media (max-width: 900px) { .top .hsearch { grid-column: 1 / -1; } .top .top-r { grid-column: auto; } }
+@media (min-width: 901px) { .top .wrap { height: 72px; } .acc-menu:not([hidden]) { top: 70px; } }
 .top.s-open .icon-btn { background: var(--ink); color: #fff; border-color: var(--ink); }
 .top nav { display: flex; gap: 26px; font-size: 14px; font-weight: 500; }
 .top nav a { opacity: .72; transition: opacity .2s; }
@@ -460,8 +461,10 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
   footer p { text-align: start; }
 }
 
-/* En-tête téléphone : icônes simples, style épuré (recherche · panier · compte) */
-@media (max-width: 900px) {
+/* En-tête : icônes simples, style épuré (recherche · panier · compte), téléphone et ordinateur */
+@media all {
+  .announce { display: none; }
+  #status { display: none !important; }
   .top { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .top .wrap { padding-top: 6px; padding-bottom: 6px; row-gap: 6px; }
   .top:not(.s-open) .hsearch { display: none; }
@@ -479,10 +482,10 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
   .acc-on { padding: 0 6px !important; }
 }
 
-/* Menu du compte (téléphone) : compte, suivi, fidélité, langue */
+/* Menu du compte : compte, suivi, fidélité, langue */
 .acc-menu { display: none; }
-@media (max-width: 900px) {
-  .acc-menu:not([hidden]) { display: block; position: fixed; top: 62px; right: 10px; z-index: 40; width: min(230px, calc(100vw - 20px)); background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 50px -18px rgba(20,20,20,.35); padding: 8px; animation: sIn .18s ease; }
+@media all {
+  .acc-menu:not([hidden]) { display: block; position: fixed; top: 62px; right: max(10px, calc((100vw - 1320px) / 2 + 20px)); z-index: 40; width: min(230px, calc(100vw - 20px)); background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 50px -18px rgba(20,20,20,.35); padding: 8px; animation: sIn .18s ease; }
   html[lang="ar"] .acc-menu:not([hidden]) { right: auto; left: 10px; }
   .acc-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; font-weight: 500; font-size: 13.5px; color: var(--ink); }
   .acc-menu a:active, .acc-menu a:hover { background: var(--paper); }
@@ -822,7 +825,6 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
     function langOn() { var ar = document.documentElement.lang === 'ar'; [].forEach.call(m.querySelectorAll('.am-sw button'), function (b) { b.classList.toggle('on', (b.dataset.l === 'ar') === ar); }); }
     function fermer() { m.hidden = true; }
     a.addEventListener('click', function (e) {
-      if (!mq.matches) return;
       e.preventDefault(); e.stopPropagation();
       var A = compte(); var ar0 = document.documentElement.lang === 'ar'; m.querySelector('#am-compte span').textContent = A && A.t ? (A.prenom ? A.prenom + ' · ' + nbr(A.points || 0) + ' pts' : (ar0 ? 'حسابي' : 'Mon compte')) : (ar0 ? 'تسجيل الدخول' : 'Se connecter');
       langOn(); m.hidden = !m.hidden;

@@ -145,8 +145,9 @@ footer b { color: var(--ink); }
   .wa { padding: 14px; }
 }
 
-/* En-tête téléphone : icônes simples */
-@media (max-width: 900px) {
+/* En-tête : icônes simples (téléphone et ordinateur) */
+@media all {
+  .top-r .hide-s { display: none; }
   .top { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .top .wrap { height: 58px; }
   .top-r { gap: 0; }

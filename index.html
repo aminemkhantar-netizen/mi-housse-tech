@@ -136,6 +136,8 @@ a.hero-art { display: block; color: inherit; }
 .vd-t small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
 .vd-p { white-space: nowrap; font-size: 14px; }
 .vd-p b { font-family: var(--serif); font-size: 24px; font-weight: 400; }
+.hero-art.seule .vd-ph { inset: 0; }
+.hero-art.seule img { width: 80%; height: 92%; left: 10%; top: 4%; }
 .rondes { display: none; }
 @media (max-width: 900px) {
   .hero h1 { font-size: clamp(36px, 10.4vw, 50px); line-height: .98; margin: 14px 0 14px; }
@@ -155,6 +157,9 @@ a.hero-art { display: block; color: inherit; }
   .vd-item { padding: 10px 12px; margin-top: 6px; }
   .vd-t { font-size: 15px; }
   .vd-p b { font-size: 20px; }
+  .hero-art.seule { grid-template-columns: 1fr; background: transparent; border: 0; box-shadow: none; padding: 0; }
+  .hero-art.seule .vd-ph { aspect-ratio: auto; height: 230px; background: transparent; }
+  .hero-art.seule img { padding: 0; filter: drop-shadow(0 24px 30px rgba(60,40,20,.25)); }
   .rondes { display: flex; gap: 14px; overflow-x: auto; padding: 18px 18px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .rondes::-webkit-scrollbar { display: none; }
   .rondes a { flex: none; width: 86px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--ink); }
@@ -458,7 +463,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
     <div class="wrap">
       <div class="rev">
         <p class="kicker">Revendeur agréé Xiaomi · Kénitra</p>
-        <h1><span id="h1a">Lave-linge et réfrigérateurs</span><br><em id="h1b">Xiaomi, à Kénitra.</em></h1>
+        <h1><span id="h1a">Xiaomi originaux,</span><br><em id="h1b">à Kénitra.</em></h1>
         <ul class="hero-ok"><li>Paiement à la livraison</li><li>Garantie officielle Xiaomi</li><li>Boutique au City Center</li></ul>
         <div class="cta">
           <a class="btn btn-ink" href="#r-electromenager">Voir l'électroménager <span class="arr">→</span></a>
@@ -884,9 +889,16 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
       if (cfg.titre_couleur) $('h1b').textContent = cfg.titre_couleur;
       var noms = [].concat(cfg.vedettes || cfg.vedette || []).map(function (x) { return typeof x === 'string' ? x : x && x.nom; }).filter(Boolean);
       var ps = noms.map(function (n) { return ALL.filter(function (x) { return String(x.nom).trim().toLowerCase() === String(n).trim().toLowerCase(); })[0]; }).filter(Boolean);
-      if (!ps.length) ps = BY.electromenager && BY.electromenager.length ? BY.electromenager.slice(0, 1) : ALL.slice(0, 1);
-      if (!ps.length) return;
-      var v = $('vedette'), img = $('vd-img'), badge = cfg.badge ? '<span class="vd-badge">' + esc(cfg.badge) + '</span>' : '';
+      var v = $('vedette'), img = $('vd-img');
+      if (!ps.length) {   // photo seule, sans prix
+        v.classList.add('seule'); v.classList.remove('photo', 'duo'); $('vd-tag').innerHTML = '';
+        if (cfg.image) img.src = cfg.image;
+        var cible = cfg.lien || '#r-electromenager';
+        v.onclick = function () { location.href = cible; };
+        return;
+      }
+      v.classList.remove('seule');
+      var badge = cfg.badge ? '<span class="vd-badge">' + esc(cfg.badge) + '</span>' : '';
       var prix = function (p) { var pr = minPrice(p), many = p.versions && p.versions.length > 1; return pr ? (many ? 'Dès ' : '') + '<b>' + dh(pr) + '</b>' : 'Prix sur demande'; };
       var lien = function (p) { return 'produits/' + p._s + '.html'; };
       v.classList.toggle('duo', ps.length > 1);

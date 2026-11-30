@@ -606,6 +606,8 @@ collections:
             name: "vedettes"
             widget: "list"
             field: {label: "Nom exact du produit", name: "nom", widget: "string"}
-            hint: "Copiez le nom exactement comme dans le catalogue. Avec 2 produits, ils s'affichent l'un sous l'autre avec leur prix."
+            required: false
+            hint: "Laissez vide pour afficher seulement la photo, sans prix. Sinon, copiez le nom exact du produit (1 ou 2) : ils s'affichent avec leur prix."
           - {label: "Petite étiquette orange", name: "badge", widget: "string", required: false, hint: "Exemple : Nouveau, Promo, -10 %. Laisser vide pour ne rien afficher."}
+          - {label: "Lien quand on touche la photo", name: "lien", widget: "string", required: false, hint: "Exemple : #r-electromenager (rayon électroménager) ou produits/"}
           - {label: "Photo détourée (facultatif)", name: "image", widget: "image", required: false, hint: "Photo sans fond (PNG ou WebP transparent). Vide = la photo du premier produit."}

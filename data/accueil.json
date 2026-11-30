@@ -1,10 +1,8 @@
 {
-  "titre": "Lave-linge et réfrigérateurs",
-  "titre_couleur": "Xiaomi, à Kénitra.",
-  "vedettes": [
-    "Mijia Front Load Washer 8kg",
-    "Mijia Refrigerator Cross Door 502L"
-  ],
+  "titre": "Xiaomi originaux,",
+  "titre_couleur": "à Kénitra.",
+  "vedettes": [],
   "badge": "",
-  "image": "img/fan/electromenager-duo.webp"
+  "image": "img/fan/electromenager-duo.webp",
+  "lien": "#r-electromenager"
 }

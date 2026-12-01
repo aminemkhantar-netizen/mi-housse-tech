@@ -1,6 +1,15 @@
 {
   "produits": [
     {
+      "nom": "Mijia Front Load Washer 7kg",
+      "type": "Lave-linge",
+      "photo": "img/mijia-front-load-washer-7kg.webp",
+      "statut": "disponible",
+      "style": "standard",
+      "couleur": "#f2f2f2",
+      "prix": "2 849 DH"
+    },
+    {
       "nom": "Mijia Front Load Washer 8kg ",
       "type": "Lave-linge",
       "photo": "img/mijia-front-load-washer-8kg.webp",

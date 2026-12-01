@@ -488,6 +488,12 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
   .top.s-open #searchBtn { color: var(--accent); }
   .acc-on { padding: 0 6px !important; }
 }
+/* Barre de recherche épurée : une simple ligne, sans contour arrondi ni texte d'exemple */
+.top .hsearch input { border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: transparent; box-shadow: none; padding: 10px 6px 10px 34px; font-size: 17px; }
+.top .hsearch input:focus { box-shadow: none; border-bottom-color: var(--accent); }
+.top .hsearch .ico { left: 4px; color: var(--ink); }
+html[lang="ar"] .top .hsearch input { padding: 10px 34px 10px 6px; }
+html[lang="ar"] .top .hsearch .ico { left: auto; right: 4px; }
 
 /* Menu du compte : compte, suivi, fidélité, langue */
 .acc-menu { display: none; }
@@ -519,7 +525,7 @@ html[lang="ar"] .arr { transform: scaleX(-1); }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#accueil"><img src="logo.png" alt="" width="36" height="36"><span class="bn">Mi Housse<b class="tech">TECH</b></span></a>
-    <label class="search hsearch"><span class="sr">Rechercher un produit</span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher : REDMI Note, montre, aspirateur…" autocomplete="off"></label>
+    <label class="search hsearch"><span class="sr">Rechercher un produit</span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="" autocomplete="off"></label>
     <div class="top-r">
       <button class="pill icon-btn" id="searchBtn" type="button" aria-label="Rechercher un produit" aria-expanded="false" aria-controls="q"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <span class="pill" id="status"><span class="dot"></span><span id="status-t">Ouvert 7j/7 · 10h–20h</span></span>

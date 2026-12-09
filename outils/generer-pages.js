@@ -180,7 +180,7 @@ function pageProduit(p) {
     versions: vers.map(v => ({ nom: v.nom, prix: num(v.prix) })) };
   const v0 = vers.length ? num(vers[0].prix) || pmin : pmin;
 
-  return tete({ titre, desc, url, image: abs(photo0), ogType: 'product', ogTitre: `${p.nom}${prixTxt ? ' · ' + prixTxt : ''} | Mi Housse Tech`, ld: [produitLD, fil] }) + `
+  return tete({ titre, desc, url, image: abs(photo0), ogType: 'product', ogTitre: `${p.nom}${prixTxt ? ' · ' + prixTxt : ''} | Mi Housse Tech`, ld: pmin ? [produitLD, fil] : [fil] }) + `
 <main class="wrap prod">
   <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span>›</span> <a href="/produits/#${r[0]}">${esc(r[1])}</a> <span>›</span> <span aria-current="page">${esc(p.nom)}</span></nav>
   <div class="fiche">

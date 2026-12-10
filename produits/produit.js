@@ -49,7 +49,7 @@
     compte();
   }
   if ($('b-add')) $('b-add').onclick = function () { ajouter(); toast('Ajouté au panier'); };
-  if ($('b-cmd')) $('b-cmd').onclick = function () { ajouter(); location.href = '/#panier'; };
+  if ($('b-cmd')) $('b-cmd').onclick = function () { ajouter(); try { sessionStorage.setItem('mht-retour', location.pathname); } catch (e) {} location.href = '/#panier'; };
 
   // Partager
   if ($('b-share')) $('b-share').onclick = function () {

@@ -243,4 +243,40 @@ const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.
 fs.writeFileSync(path.join(RACINE, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `  <url><loc>${u[0]}</loc><changefreq>${u[1]}</changefreq><priority>${u[2]}</priority></url>`).join('\n') + '\n</urlset>\n');
 
-console.log(`${TOUS.length} pages produits générées + produits/index.html + sitemap.xml (${urls.length} adresses)`);
+// ---------- Flux produits pour Google Merchant Center ----------
+// Google relit https://mihoussetech.com/produits/flux-google.xml chaque jour :
+// prix et disponibilité restent les mêmes que sur les pages du site.
+function x(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c])); }
+const FLUX = TOUS.map(p => {
+  const vers = (p.versions || []).filter(v => v.nom);
+  const prix = vers.length ? num(vers[0].prix) || prixMin(p) : prixMin(p);
+  if (!prix || !p.photo) return '';
+  const coul = (p.couleurs || []).filter(c => c.nom);
+  const autres = coul.map(c => c.photo).filter(Boolean).filter(u => u !== p.photo).slice(0, 10);
+  const titre = p.nom + (vers[0] ? ' ' + vers[0].nom : '');
+  return `    <item>
+      <g:id>${x(p._s)}</g:id>
+      <g:title>${x(titre)}</g:title>
+      <g:description>${x(presentation(p).join(' '))}</g:description>
+      <g:link>${SITE}/produits/${p._s}.html</g:link>
+      <g:image_link>${x(abs(p.photo))}</g:image_link>
+${autres.map(u => `      <g:additional_image_link>${x(abs(u))}</g:additional_image_link>`).join('\n')}${autres.length ? '\n' : ''}      <g:availability>${p.statut === 'epuise' ? 'out_of_stock' : 'in_stock'}</g:availability>
+      <g:price>${prix} MAD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Xiaomi</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>${x(p._r[1] + (p.type ? ' > ' + p.type : ''))}</g:product_type>
+    </item>`;
+}).filter(Boolean);
+fs.writeFileSync(path.join(DOSSIER, 'flux-google.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Mi Housse Tech – Store Xiaomi Kénitra</title>
+    <link>${SITE}/</link>
+    <description>Produits Xiaomi et REDMI disponibles chez Mi Housse Tech, revendeur agréé à Kénitra.</description>
+${FLUX.join('\n')}
+  </channel>
+</rss>
+`);
+
+console.log(`${TOUS.length} pages produits générées + produits/index.html + sitemap.xml (${urls.length} adresses) + flux-google.xml (${FLUX.length} produits)`);

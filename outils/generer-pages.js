@@ -207,6 +207,7 @@ function pageProduit(p) {
     <h2>Présentation</h2>
     ${textes.map(t => '<p>' + esc(t) + '</p>').join('\n    ')}
     ${/^REDMI Note 17\b/i.test(p.nom) ? '<p><a href="/redmi-note-17-kenitra.html"><b>Comparer toute la série Redmi Note 17 à Kénitra →</b></a></p>' : ''}
+    ${GUIDES[r[0]] ? `<p><a href="/kenitra/${GUIDES[r[0]][0]}.html"><b>Voir tous nos ${esc(GUIDES[r[0]][2])} Xiaomi à Kénitra →</b></a></p>` : ''}
     <div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div>
   </section>
 
@@ -225,7 +226,7 @@ function pageListe() {
   <h1>Tous nos <em>produits</em></h1>
   <p class="sub">${TOUS.length} produits Xiaomi et REDMI originaux, avec garantie officielle. Paiement à la livraison partout au Maroc.</p>
   <nav class="chips">${RAYONS.filter(r => PAR[r[0]].length).map(r => `<a class="chip" href="#${r[0]}">${esc(r[1])}</a>`).join('')}</nav>
-  ${RAYONS.filter(r => PAR[r[0]].length).map(r => `<section class="rayon" id="${r[0]}"><h2>${esc(r[1])} <small>${PAR[r[0]].length}</small></h2><p class="sub">${esc(r[2])}</p><div class="grid">${PAR[r[0]].map(carte).join('')}</div></section>`).join('\n  ')}
+  ${RAYONS.filter(r => PAR[r[0]].length).map(r => `<section class="rayon" id="${r[0]}"><h2>${esc(r[1])} <small>${PAR[r[0]].length}</small></h2><p class="sub">${esc(r[2])}</p>${GUIDES[r[0]] ? `<p><a class="pill" href="/kenitra/${GUIDES[r[0]][0]}.html">Prix et comparatif →</a></p>` : ''}<div class="grid">${PAR[r[0]].map(carte).join('')}</div></section>`).join('\n  ')}
 </main>
 ` + pied();
 }
@@ -287,6 +288,80 @@ function pageNote17() {
 ` + pied();
 }
 
+
+// ---------- Pages « <rayon> à Kénitra » (une par rayon) ----------
+const GUIDES = {
+  smartphones: ['smartphones-xiaomi-kenitra', 'Smartphones Xiaomi et REDMI', 'smartphones'],
+  tablettes: ['tablettes-xiaomi-kenitra', 'Tablettes Xiaomi et REDMI Pad', 'tablettes'],
+  objets: ['montres-ecouteurs-xiaomi-kenitra', 'Montres, écouteurs et batteries Xiaomi', 'objets connectés'],
+  televiseurs: ['televiseurs-xiaomi-kenitra', 'Téléviseurs Xiaomi', 'téléviseurs'],
+  ecrans: ['ecrans-pc-xiaomi-kenitra', 'Écrans PC Xiaomi', 'écrans'],
+  securite: ['cameras-xiaomi-kenitra', 'Caméras de surveillance Xiaomi', 'caméras'],
+  purificateurs: ['purificateurs-air-xiaomi-kenitra', 'Purificateurs d’air Xiaomi', 'purificateurs'],
+  electromenager: ['electromenager-xiaomi-kenitra', 'Électroménager Xiaomi et Mijia', 'appareils'],
+  aspirateurs: ['aspirateurs-xiaomi-kenitra', 'Aspirateurs Xiaomi', 'aspirateurs'],
+  mobilite: ['trottinettes-xiaomi-kenitra', 'Trottinettes électriques Xiaomi', 'trottinettes']
+};
+function urlGuide(k) { return `${SITE}/kenitra/${GUIDES[k][0]}.html`; }
+function pageGuide(k) {
+  const g = GUIDES[k], r = RAYONS.find(x => x[0] === k), s = PAR[k], url = urlGuide(k);
+  const dispos = s.filter(p => p.statut !== 'epuise'), base = dispos.length ? dispos : s;
+  const prix = base.map(prixMin).filter(Boolean), min = prix.length ? Math.min.apply(null, prix) : 0, max = prix.length ? Math.max.apply(null, base.map(prixMax).filter(Boolean)) : 0;
+  const dispo = s.filter(p => p.statut !== 'epuise').length;
+  const lignes = [];
+  s.forEach(p => {
+    const v = (p.versions || []).filter(x => x.nom && num(x.prix));
+    const rows = v.length ? v : [{ nom: '–', prix: prixMin(p) }];
+    rows.forEach((x, i) => lignes.push(`<tr>${i === 0 ? `<th rowspan="${rows.length}"><a href="/produits/${p._s}.html">${esc(p.nom)}</a></th>` : ''}<td>${esc(x.nom)}</td><td class="n">${num(x.prix) ? dh(num(x.prix)) : 'Sur demande'}</td><td>${p.statut === 'epuise' ? 'Épuisé' : 'Disponible'}</td></tr>`));
+  });
+  const faq = [
+    [`Où acheter des ${g[2]} Xiaomi à Kénitra ?`, 'Chez Mi Housse Tech (Store Xiaomi Kénitra), revendeur agréé Xiaomi, au centre commercial City Center, avenue Mohammed V. Vous pouvez aussi commander en ligne sur mihoussetech.com ou sur WhatsApp au 06 43 74 58 42.'],
+    min ? [`Quels sont les prix ?`, `Nos ${g[2]} Xiaomi vont de ${dh(min)} à ${dh(max)}. Le prix de chaque version est indiqué dans le tableau de cette page et sur la page de chaque produit.`] : null,
+    ['Les produits sont-ils originaux et garantis ?', 'Oui. Mi Housse Tech est revendeur agréé Xiaomi : tous les produits sont originaux et vendus avec la garantie officielle Xiaomi. Le service après-vente se fait dans notre boutique à Kénitra.'],
+    ['Peut-on payer à la livraison ?', 'Oui. Vous pouvez payer à la livraison partout au Maroc, ou payer directement en boutique lors du retrait.'],
+    ['Quels sont les horaires de la boutique ?', 'Nous sommes ouverts tous les jours de 10h à 20h, et le vendredi de 16h30 à 20h.']
+  ].filter(Boolean);
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) },
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: g[1] + ' à Kénitra', itemListElement: s.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/produits/${p._s}.html`, name: p.nom })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: g[1] + ' à Kénitra', item: url }] }
+  ];
+  const photo = (s.find(p => p.photo) || {}).photo;
+  return tete({ titre: `${g[1]} à Kénitra${min ? ' – Prix dès ' + dh(min) : ''} | Store Xiaomi Kénitra`, desc: `${g[1]} à Kénitra${min ? ' dès ' + dh(min) : ''} : ${s.length} modèles, originaux, garantie officielle Xiaomi, paiement à la livraison. Mi Housse Tech, City Center, av. Mohammed V.`, url, image: photo ? abs(photo) : SITE + '/img/partage.jpg', ld }) + `
+<style>
+.guide h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:18px 0 10px}
+.guide h1 em{font-style:italic}.guide .sub{max-width:720px}
+.tab{width:100%;border-collapse:collapse;margin:14px 0 6px;background:#fff;border-radius:16px;overflow:hidden;font-size:15px}
+.tab th,.tab td{padding:12px 14px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.tab thead th{background:#141416;color:#fff;font-weight:600}.tab td.n{white-space:nowrap;font-weight:600}
+.tab tbody th a{text-decoration:underline}
+.faq details{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:600}.faq p{margin:10px 0 0}
+.guide section{margin:38px 0}.autres{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.tab{font-size:13px}.tab th,.tab td{padding:9px}}
+</style>
+<main class="wrap guide">
+  <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>${esc(g[1])} à Kénitra</span></nav>
+  <h1>${esc(g[1])} <em>à Kénitra</em></h1>
+  <p class="sub">${s.length} modèles${dispo < s.length ? ` (${dispo} disponibles)` : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra${min ? `, à partir de <b>${dh(min)}</b>` : ''}. ${esc(r[2])} Produits 100 % originaux, garantie officielle Xiaomi, paiement à la livraison partout au Maroc ou retrait en boutique au centre commercial City Center, avenue Mohammed V.</p>
+  ${k === 'smartphones' && SERIE17.length ? '<p><a class="pill" href="/redmi-note-17-kenitra.html">Comparer la série Redmi Note 17 →</a></p>' : ''}
+  <section><h2>Nos modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
+  <section><h2>Prix de chaque version</h2>
+    <table class="tab"><thead><tr><th>Modèle</th><th>Version</th><th>Prix</th><th>Stock</th></tr></thead><tbody>${lignes.join('')}</tbody></table>
+    <p class="sub">Prix en dirhams, mis à jour avec notre catalogue.</p>
+  </section>
+  <section><h2>Pourquoi acheter chez nous</h2>
+    <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Paiement</b>À la livraison partout au Maroc</li></ul>
+  </section>
+  <section><div class="shop"><div><b>Venez les voir en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
+  <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
+  <section><h2>Nos autres rayons à Kénitra</h2><div class="autres">${Object.keys(GUIDES).filter(x => x !== k && PAR[x] && PAR[x].length).map(x => `<a class="pill" href="/kenitra/${GUIDES[x][0]}.html">${esc(GUIDES[x][1])}</a>`).join('')}</div></section>
+</main>
+` + pied();
+}
+
 // ---------- Écriture ----------
 const DOSSIER = path.join(RACINE, 'produits');
 fs.mkdirSync(DOSSIER, { recursive: true });
@@ -295,8 +370,12 @@ fs.readdirSync(DOSSIER).forEach(f => { if (f.endsWith('.html') && !garder.has(f)
 TOUS.forEach(p => fs.writeFileSync(path.join(DOSSIER, p._s + '.html'), pageProduit(p)));
 fs.writeFileSync(path.join(DOSSIER, 'index.html'), pageListe());
 if (SERIE17.length) fs.writeFileSync(path.join(RACINE, 'redmi-note-17-kenitra.html'), pageNote17());
+const DG = path.join(RACINE, 'kenitra'); fs.mkdirSync(DG, { recursive: true });
+fs.readdirSync(DG).forEach(f => fs.unlinkSync(path.join(DG, f)));
+const KG = Object.keys(GUIDES).filter(k => PAR[k] && PAR[k].length);
+KG.forEach(k => fs.writeFileSync(path.join(DG, GUIDES[k][0] + '.html'), pageGuide(k)));
 
-const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.9']].concat(SERIE17.length ? [[URL17, 'weekly', '0.9']] : [])
+const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.9']].concat(SERIE17.length ? [[URL17, 'weekly', '0.9']] : []).concat(KG.map(k => [urlGuide(k), 'weekly', '0.9']))
   .concat(TOUS.map(p => [`${SITE}/produits/${p._s}.html`, 'weekly', '0.8']))
   .concat([[SITE + '/fidelite.html', 'monthly', '0.5'], [SITE + '/confidentialite.html', 'yearly', '0.3']]);
 fs.writeFileSync(path.join(RACINE, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

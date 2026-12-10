@@ -712,7 +712,7 @@ html[lang="ar"] .top .hsearch .ico { left: auto; right: 4px; }
     a.innerHTML = '<div class="ph">' + badge + '<img src="' + esc(p.photo) + '" alt="' + esc(p.nom) + '" loading="lazy"></div>' +
       '<p class="kind">' + esc(p.type) + '</p><h4><a href="/produits/' + p._s + '.html">' + esc(p.nom) + '</a></h4>' +
       '<div class="row">' + (pr ? '<span class="pr">' + (many ? '<small>À partir de</small>' : '') + dh(pr) + '</span>' : '<span class="pr ask">Prix sur demande</span>') +
-      '<button class="add" type="button" aria-label="Ajouter ' + esc(p.nom) + ' au panier">+</button></div>';
+      (p.statut === 'epuise' ? '' : '<button class="add" type="button" aria-label="Ajouter ' + esc(p.nom) + ' au panier">+</button>') + '</div>';
     a.addEventListener('click', function (e) {
       if (e.target.closest('.add') && pr && p.statut !== 'epuise' && !(p.couleurs && p.couleurs.length > 1) && !many) { addToCart(p, null, null, 1); return; }
       if (e.target.closest('h4 a')) { e.preventDefault(); }
@@ -731,6 +731,7 @@ html[lang="ar"] .top .hsearch .ico { left: auto; right: 4px; }
     var more = el('button', 'pill more', 'Voir tout le rayon'); more.type = 'button';
     function render() {
       var f = list.filter(function (p) { return !cur || p.type === cur; });
+      f = f.filter(function (p) { return p.statut !== 'epuise'; }).concat(f.filter(function (p) { return p.statut === 'epuise'; }));
       g.innerHTML = ''; (showAll ? f : f.slice(0, LIM)).forEach(function (p) { g.appendChild(card(p)); });
       more.hidden = true; more.style.display = 'none';
       more.textContent = 'Voir les ' + f.length + ' produits';

@@ -206,7 +206,7 @@ function pageProduit(p) {
   <section class="about">
     <h2>Présentation</h2>
     ${textes.map(t => '<p>' + esc(t) + '</p>').join('\n    ')}
-    <div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert de 10h à 20h.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div>
+    <div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div>
   </section>
 
   ${proches.length ? `<section class="more"><h2>Vous aimerez aussi</h2><div class="grid">${proches.map(carte).join('')}</div><p class="all"><a class="pill" href="/produits/#${r[0]}">Tout le rayon ${esc(r[1])} →</a></p></section>` : ''}

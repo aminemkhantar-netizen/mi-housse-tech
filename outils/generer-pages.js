@@ -206,6 +206,7 @@ function pageProduit(p) {
   <section class="about">
     <h2>Présentation</h2>
     ${textes.map(t => '<p>' + esc(t) + '</p>').join('\n    ')}
+    ${/^REDMI Note 17\b/i.test(p.nom) ? '<p><a href="/redmi-note-17-kenitra.html"><b>Comparer toute la série Redmi Note 17 à Kénitra →</b></a></p>' : ''}
     <div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div>
   </section>
 
@@ -229,6 +230,63 @@ function pageListe() {
 ` + pied();
 }
 
+// ---------- Page guide « Redmi Note 17 à Kénitra » ----------
+const SERIE17 = TOUS.filter(p => /^REDMI Note 17\b/i.test(p.nom));
+const URL17 = SITE + '/redmi-note-17-kenitra.html';
+function pageNote17() {
+  const s = SERIE17;
+  const min = Math.min.apply(null, s.map(prixMin).filter(Boolean));
+  const lignes = [];
+  s.forEach(p => {
+    const v = (p.versions || []).filter(x => x.nom && num(x.prix));
+    (v.length ? v : [{ nom: '–', prix: p.prix }]).forEach((x, i) => lignes.push(
+      `<tr>${i === 0 ? `<th rowspan="${Math.max(v.length, 1)}"><a href="/produits/${p._s}.html">${esc(p.nom)}</a></th>` : ''}<td>${esc(x.nom)}</td><td class="n">${dh(num(x.prix))}</td><td>${p.statut === 'epuise' ? 'Épuisé' : 'Disponible'}</td></tr>`));
+  });
+  const faq = [
+    ['Où acheter le Redmi Note 17 à Kénitra ?', 'Chez Mi Housse Tech (Store Xiaomi Kénitra), revendeur agréé Xiaomi, au centre commercial City Center, avenue Mohammed V. Vous pouvez aussi commander en ligne sur mihoussetech.com ou sur WhatsApp au 06 43 74 58 42.'],
+    ['Quel est le prix du Redmi Note 17 au Maroc ?', `La série Redmi Note 17 commence à ${dh(min)} chez Mi Housse Tech. ` + s.map(p => `${p.nom} : dès ${dh(prixMin(p))}`).join(' · ') + '.'],
+    ['Le Redmi Note 17 est-il original et garanti ?', 'Oui. Tous nos téléphones sont 100 % originaux et vendus avec la garantie officielle Xiaomi. Le service après-vente se fait dans notre boutique à Kénitra.'],
+    ['Peut-on payer à la livraison ?', 'Oui. Vous pouvez payer à la livraison partout au Maroc, ou payer directement en boutique lors du retrait.'],
+    ['Quels sont les horaires de la boutique ?', 'Nous sommes ouverts tous les jours de 10h à 20h, et le vendredi de 16h30 à 20h.']
+  ];
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) },
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Série REDMI Note 17 à Kénitra', itemListElement: s.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/produits/${p._s}.html`, name: p.nom })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Redmi Note 17 à Kénitra', item: URL17 }] }
+  ];
+  return tete({ titre: `Redmi Note 17 à Kénitra – Prix dès ${dh(min)} | Store Xiaomi Kénitra`, desc: `Redmi Note 17, Note 17 5G, Note 17 Pro 5G et Pro Max 5G à Kénitra dès ${dh(min)}. Originaux, garantie officielle Xiaomi, paiement à la livraison. City Center, av. Mohammed V.`, url: URL17, image: SITE + '/img/gbp/redmi-note-17-pro-max-5g.jpg', ld }) + `
+<style>
+.guide h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:18px 0 10px}
+.guide h1 em{font-style:italic}.guide .sub{max-width:720px}
+.tab{width:100%;border-collapse:collapse;margin:14px 0 6px;background:#fff;border-radius:16px;overflow:hidden;font-size:15px}
+.tab th,.tab td{padding:12px 14px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.tab thead th{background:#141416;color:#fff;font-weight:600}.tab td.n{white-space:nowrap;font-weight:600}
+.tab tbody th a{text-decoration:underline}
+.faq details{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:600}.faq p{margin:10px 0 0}
+.guide section{margin:38px 0}
+@media(max-width:600px){.tab{font-size:13px}.tab th,.tab td{padding:9px}}
+</style>
+<main class="wrap guide">
+  <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>Redmi Note 17 à Kénitra</span></nav>
+  <h1>Redmi Note 17 <em>à Kénitra</em></h1>
+  <p class="sub">Toute la série REDMI Note 17 est disponible chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra, à partir de <b>${dh(min)}</b>. Téléphones 100 % originaux, garantie officielle Xiaomi, paiement à la livraison partout au Maroc ou retrait en boutique au centre commercial City Center, avenue Mohammed V.</p>
+  <section><h2>Les 4 modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
+  <section><h2>Prix de chaque version</h2>
+    <table class="tab"><thead><tr><th>Modèle</th><th>Version</th><th>Prix</th><th>Stock</th></tr></thead><tbody>${lignes.join('')}</tbody></table>
+    <p class="sub">Prix en dirhams, mis à jour avec notre catalogue.</p>
+  </section>
+  <section><h2>Pourquoi l'acheter chez nous</h2>
+    <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Paiement</b>À la livraison partout au Maroc</li></ul>
+  </section>
+  <section><div class="shop"><div><b>Venez l'essayer en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
+  <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
+</main>
+` + pied();
+}
+
 // ---------- Écriture ----------
 const DOSSIER = path.join(RACINE, 'produits');
 fs.mkdirSync(DOSSIER, { recursive: true });
@@ -236,8 +294,9 @@ const garder = new Set(['produit.css', 'produit.js']);
 fs.readdirSync(DOSSIER).forEach(f => { if (f.endsWith('.html') && !garder.has(f)) fs.unlinkSync(path.join(DOSSIER, f)); });
 TOUS.forEach(p => fs.writeFileSync(path.join(DOSSIER, p._s + '.html'), pageProduit(p)));
 fs.writeFileSync(path.join(DOSSIER, 'index.html'), pageListe());
+if (SERIE17.length) fs.writeFileSync(path.join(RACINE, 'redmi-note-17-kenitra.html'), pageNote17());
 
-const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.9']]
+const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.9']].concat(SERIE17.length ? [[URL17, 'weekly', '0.9']] : [])
   .concat(TOUS.map(p => [`${SITE}/produits/${p._s}.html`, 'weekly', '0.8']))
   .concat([[SITE + '/fidelite.html', 'monthly', '0.5'], [SITE + '/confidentialite.html', 'yearly', '0.3']]);
 fs.writeFileSync(path.join(RACINE, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

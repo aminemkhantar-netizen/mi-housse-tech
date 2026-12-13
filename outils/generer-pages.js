@@ -72,7 +72,7 @@ function presentation(p) {
   const c = (p.couleurs || []).map(x => x.nom).filter(Boolean);
   if (c.length > 1) out.push(`Couleurs disponibles : ${liste(c)}.`);
   else if (c.length === 1) out.push(`Couleur : ${c[0]}.`);
-  out.push('Produit 100 % original, vendu avec garantie officielle et suivi après-vente assuré par notre équipe à Kénitra. Paiement à la livraison, livraison partout au Maroc, ou retrait en boutique au Centre commercial City Center, avenue Mohammed V.');
+  out.push('Produit 100 % original, vendu avec garantie officielle et suivi après-vente assuré par notre équipe à Kénitra. Disponible en boutique au Centre commercial City Center, avenue Mohammed V.');
   return out;
 }
 
@@ -154,7 +154,7 @@ function pageProduit(p) {
   const textes = presentation(p);
   const prixTxt = pmin ? (pmax > pmin ? 'dès ' + dh(pmin) : dh(pmin)) : '';
   const titre = `${p.nom}${pmin ? ' – Prix au Maroc' : ''} | Mi Housse Tech Kénitra`;
-  const desc = `${p.nom}${prixTxt ? ' ' + prixTxt : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra. Produit original, garantie officielle, paiement à la livraison partout au Maroc.`;
+  const desc = `${p.nom}${prixTxt ? ' ' + prixTxt : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra. Produit original, garantie officielle, SAV à Kénitra.`;
   const images = [p.photo].concat(coul.map(c => c.photo)).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).map(abs);
   const produitLD = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.nom, image: images,
@@ -199,7 +199,7 @@ function pageProduit(p) {
         : `<button class="btn btn-ink" type="button" id="b-add">Ajouter au panier</button><button class="btn btn-ghost" type="button" id="b-cmd">Commander maintenant</button><a class="btn btn-wa" id="b-wa" target="_blank" rel="noopener" href="https://wa.me/${TEL}">${ICO_WA} Commander sur WhatsApp</a>`}
         <button class="btn btn-share" type="button" id="b-share"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Partager ce produit</button>
       </div>
-      <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Paiement</b>À la livraison</li></ul>
+      <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
     </div>
   </div>
 
@@ -221,10 +221,10 @@ function pageProduit(p) {
 function pageListe() {
   const url = SITE + '/produits/';
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: TOUS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/produits/${p._s}.html`, name: p.nom })) };
-  return tete({ titre: 'Tous nos produits Xiaomi et REDMI – Prix au Maroc | Mi Housse Tech Kénitra', desc: `Les ${TOUS.length} produits Xiaomi et REDMI de Mi Housse Tech à Kénitra : smartphones, tablettes, montres, téléviseurs, électroménager, trottinettes. Prix en DH, paiement à la livraison.`, url, image: SITE + '/img/partage.jpg', ld: [ld] }) + `
+  return tete({ titre: 'Tous nos produits Xiaomi et REDMI – Prix au Maroc | Mi Housse Tech Kénitra', desc: `Les ${TOUS.length} produits Xiaomi et REDMI de Mi Housse Tech à Kénitra : smartphones, tablettes, montres, téléviseurs, électroménager, trottinettes. Prix en DH.`, url, image: SITE + '/img/partage.jpg', ld: [ld] }) + `
 <main class="wrap liste">
   <h1>Tous nos <em>produits</em></h1>
-  <p class="sub">${TOUS.length} produits Xiaomi et REDMI originaux, avec garantie officielle. Paiement à la livraison partout au Maroc.</p>
+  <p class="sub">${TOUS.length} produits Xiaomi et REDMI originaux, avec garantie officielle. Disponibles en boutique à Kénitra.</p>
   <nav class="chips">${RAYONS.filter(r => PAR[r[0]].length).map(r => `<a class="chip" href="#${r[0]}">${esc(r[1])}</a>`).join('')}</nav>
   ${RAYONS.filter(r => PAR[r[0]].length).map(r => `<section class="rayon" id="${r[0]}"><h2>${esc(r[1])} <small>${PAR[r[0]].length}</small></h2><p class="sub">${esc(r[2])}</p>${GUIDES[r[0]] ? `<p><a class="pill" href="/kenitra/${GUIDES[r[0]][0]}.html">Prix et comparatif →</a></p>` : ''}<div class="grid">${PAR[r[0]].map(carte).join('')}</div></section>`).join('\n  ')}
 </main>
@@ -247,7 +247,6 @@ function pageNote17() {
     ['Où acheter le Redmi Note 17 à Kénitra ?', 'Chez Mi Housse Tech (Store Xiaomi Kénitra), revendeur agréé Xiaomi, au centre commercial City Center, avenue Mohammed V. Vous pouvez aussi commander en ligne sur mihoussetech.com ou sur WhatsApp au 06 43 74 58 42.'],
     ['Quel est le prix du Redmi Note 17 au Maroc ?', `La série Redmi Note 17 commence à ${dh(min)} chez Mi Housse Tech. ` + s.map(p => `${p.nom} : dès ${dh(prixMin(p))}`).join(' · ') + '.'],
     ['Le Redmi Note 17 est-il original et garanti ?', 'Oui. Tous nos téléphones sont 100 % originaux et vendus avec la garantie officielle Xiaomi. Le service après-vente se fait dans notre boutique à Kénitra.'],
-    ['Peut-on payer à la livraison ?', 'Oui. Vous pouvez payer à la livraison partout au Maroc, ou payer directement en boutique lors du retrait.'],
     ['Quels sont les horaires de la boutique ?', 'Nous sommes ouverts tous les jours de 10h à 20h, et le vendredi de 16h30 à 20h.']
   ];
   const ld = [
@@ -257,7 +256,7 @@ function pageNote17() {
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: 'Redmi Note 17 à Kénitra', item: URL17 }] }
   ];
-  return tete({ titre: `Redmi Note 17 à Kénitra – Prix dès ${dh(min)} | Store Xiaomi Kénitra`, desc: `Redmi Note 17, Note 17 5G, Note 17 Pro 5G et Pro Max 5G à Kénitra dès ${dh(min)}. Originaux, garantie officielle Xiaomi, paiement à la livraison. City Center, av. Mohammed V.`, url: URL17, image: SITE + '/img/gbp/redmi-note-17-pro-max-5g.jpg', ld }) + `
+  return tete({ titre: `Redmi Note 17 à Kénitra – Prix dès ${dh(min)} | Store Xiaomi Kénitra`, desc: `Redmi Note 17, Note 17 5G, Note 17 Pro 5G et Pro Max 5G à Kénitra dès ${dh(min)}. Originaux, garantie officielle Xiaomi. City Center, av. Mohammed V.`, url: URL17, image: SITE + '/img/gbp/redmi-note-17-pro-max-5g.jpg', ld }) + `
 <style>
 .guide h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:18px 0 10px}
 .guide h1 em{font-style:italic}.guide .sub{max-width:720px}
@@ -273,14 +272,14 @@ function pageNote17() {
 <main class="wrap guide">
   <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>Redmi Note 17 à Kénitra</span></nav>
   <h1>Redmi Note 17 <em>à Kénitra</em></h1>
-  <p class="sub">Toute la série REDMI Note 17 est disponible chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra, à partir de <b>${dh(min)}</b>. Téléphones 100 % originaux, garantie officielle Xiaomi, paiement à la livraison partout au Maroc ou retrait en boutique au centre commercial City Center, avenue Mohammed V.</p>
+  <p class="sub">Toute la série REDMI Note 17 est disponible chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra, à partir de <b>${dh(min)}</b>. Téléphones 100 % originaux, garantie officielle Xiaomi, disponibles en boutique au centre commercial City Center, avenue Mohammed V.</p>
   <section><h2>Les 4 modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
   <section><h2>Prix de chaque version</h2>
     <table class="tab"><thead><tr><th>Modèle</th><th>Version</th><th>Prix</th><th>Stock</th></tr></thead><tbody>${lignes.join('')}</tbody></table>
     <p class="sub">Prix en dirhams, mis à jour avec notre catalogue.</p>
   </section>
   <section><h2>Pourquoi l'acheter chez nous</h2>
-    <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Paiement</b>À la livraison partout au Maroc</li></ul>
+    <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
   </section>
   <section><div class="shop"><div><b>Venez l'essayer en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
   <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
@@ -318,7 +317,6 @@ function pageGuide(k) {
     [`Où acheter des ${g[2]} Xiaomi à Kénitra ?`, 'Chez Mi Housse Tech (Store Xiaomi Kénitra), revendeur agréé Xiaomi, au centre commercial City Center, avenue Mohammed V. Vous pouvez aussi commander en ligne sur mihoussetech.com ou sur WhatsApp au 06 43 74 58 42.'],
     min ? [`Quels sont les prix ?`, `Nos ${g[2]} Xiaomi vont de ${dh(min)} à ${dh(max)}. Le prix de chaque version est indiqué dans le tableau de cette page et sur la page de chaque produit.`] : null,
     ['Les produits sont-ils originaux et garantis ?', 'Oui. Mi Housse Tech est revendeur agréé Xiaomi : tous les produits sont originaux et vendus avec la garantie officielle Xiaomi. Le service après-vente se fait dans notre boutique à Kénitra.'],
-    ['Peut-on payer à la livraison ?', 'Oui. Vous pouvez payer à la livraison partout au Maroc, ou payer directement en boutique lors du retrait.'],
     ['Quels sont les horaires de la boutique ?', 'Nous sommes ouverts tous les jours de 10h à 20h, et le vendredi de 16h30 à 20h.']
   ].filter(Boolean);
   const ld = [
@@ -329,7 +327,7 @@ function pageGuide(k) {
       { '@type': 'ListItem', position: 2, name: g[1] + ' à Kénitra', item: url }] }
   ];
   const photo = (s.find(p => p.photo) || {}).photo;
-  return tete({ titre: `${g[1]} à Kénitra${min ? ' – Prix dès ' + dh(min) : ''} | Store Xiaomi Kénitra`, desc: `${g[1]} à Kénitra${min ? ' dès ' + dh(min) : ''} : ${s.length} modèles, originaux, garantie officielle Xiaomi, paiement à la livraison. Mi Housse Tech, City Center, av. Mohammed V.`, url, image: photo ? abs(photo) : SITE + '/img/partage.jpg', ld }) + `
+  return tete({ titre: `${g[1]} à Kénitra${min ? ' – Prix dès ' + dh(min) : ''} | Store Xiaomi Kénitra`, desc: `${g[1]} à Kénitra${min ? ' dès ' + dh(min) : ''} : ${s.length} modèles, originaux, garantie officielle Xiaomi. Mi Housse Tech, City Center, av. Mohammed V.`, url, image: photo ? abs(photo) : SITE + '/img/partage.jpg', ld }) + `
 <style>
 .guide h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:18px 0 10px}
 .guide h1 em{font-style:italic}.guide .sub{max-width:720px}
@@ -345,7 +343,7 @@ function pageGuide(k) {
 <main class="wrap guide">
   <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>${esc(g[1])} à Kénitra</span></nav>
   <h1>${esc(g[1])} <em>à Kénitra</em></h1>
-  <p class="sub">${s.length} modèles${dispo < s.length ? ` (${dispo} disponibles)` : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra${min ? `, à partir de <b>${dh(min)}</b>` : ''}. ${esc(r[2])} Produits 100 % originaux, garantie officielle Xiaomi, paiement à la livraison partout au Maroc ou retrait en boutique au centre commercial City Center, avenue Mohammed V.</p>
+  <p class="sub">${s.length} modèles${dispo < s.length ? ` (${dispo} disponibles)` : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra${min ? `, à partir de <b>${dh(min)}</b>` : ''}. ${esc(r[2])} Produits 100 % originaux, garantie officielle Xiaomi, disponibles en boutique au centre commercial City Center, avenue Mohammed V.</p>
   ${k === 'smartphones' && SERIE17.length ? '<p><a class="pill" href="/redmi-note-17-kenitra.html">Comparer la série Redmi Note 17 →</a></p>' : ''}
   <section><h2>Nos modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
   <section><h2>Prix de chaque version</h2>
@@ -353,7 +351,7 @@ function pageGuide(k) {
     <p class="sub">Prix en dirhams, mis à jour avec notre catalogue.</p>
   </section>
   <section><h2>Pourquoi acheter chez nous</h2>
-    <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Paiement</b>À la livraison partout au Maroc</li></ul>
+    <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
   </section>
   <section><div class="shop"><div><b>Venez les voir en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
   <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>

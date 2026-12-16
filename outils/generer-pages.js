@@ -487,7 +487,7 @@ function pagePrix(g) {
   <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>Prix ${esc(g.titreCourt)} au Maroc</span></nav>
   <h1>Prix ${esc(g.titreCourt)} <em>au Maroc</em></h1>
   <p class="maj">Prix mis à jour le <time datetime="${DATE_ISO}">${DATE_MAJ}</time></p>
-  <p class="sub">${esc(g.intro)} Chez Mi Housse Tech, revendeur agréé Xiaomi, ils sont disponibles à partir de <b>${dh(min)}</b>, originaux et avec la garantie officielle Xiaomi.</p>
+  <p class="sub">${esc(g.intro)} Chez Mi Housse Tech, revendeur agréé Xiaomi, ${/montres/i.test(g.nom) ? 'elles sont disponibles' : 'ils sont disponibles'} à partir de <b>${dh(min)}</b>, ${/montres/i.test(g.nom) ? 'originales' : 'originaux'} et avec la garantie officielle Xiaomi.</p>
   <section><h2>Prix de chaque version</h2>
     <div class="scroll"><table class="tab"><thead><tr><th>Modèle</th><th>Version</th><th>Prix</th><th>Stock</th></tr></thead><tbody>${lignes.join('')}</tbody></table></div>
     <p class="sub">Prix en dirhams (DH), toutes taxes comprises.</p>

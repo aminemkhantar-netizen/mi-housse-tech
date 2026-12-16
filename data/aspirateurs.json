@@ -19,14 +19,6 @@
       "prix": "5999"
     },
     {
-      "nom": "Xiaomi Robot Vacuum E10",
-      "type": "Aspirateur robot",
-      "photo": "img/xiaomi-robot-vacuum-e10.webp",
-      "statut": "disponible",
-      "style": "standard",
-      "couleur": "#e9e9ee"
-    },
-    {
       "nom": "Xiaomi Robot Vacuum S40C",
       "type": "Aspirateur robot laveur",
       "photo": "img/xiaomi-robot-vacuum-s40c.webp",

@@ -49,6 +49,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
@@ -114,6 +115,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
@@ -172,6 +174,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
@@ -230,6 +233,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
@@ -288,6 +292,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
@@ -346,6 +351,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
@@ -404,6 +410,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
@@ -462,6 +469,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
@@ -520,6 +528,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"
@@ -578,6 +587,7 @@ collections:
                   - {label: "Masqué (n'apparaît pas sur le site)", value: "masque"}
               - {label: "Prix (facultatif)", name: "prix", widget: "string", required: false, hint: "Laisser vide pour afficher « Demander le prix ». Exemple : 2 499 DH"}
               - {label: "En bref (points clés affichés sous le prix)", name: "bref", widget: "list", required: false, hint: "4 points au format VALEUR|libellé. Exemple : 7700 mAh|Batterie"}
+              - {label: "Caractéristiques techniques (tableau)", name: "fiche", widget: "list", required: false, hint: "Une ligne par caractéristique, au format Libellé|Valeur. Exemple : Batterie|7700 mAh"}
               - {label: "Description détaillée", name: "description", widget: "text", required: false, hint: "Paragraphes séparés par une ligne vide. Visible en cliquant sur « Lire la description complète »."}
               - label: "Couleurs (fiche Acheter)"
                 name: "couleurs"

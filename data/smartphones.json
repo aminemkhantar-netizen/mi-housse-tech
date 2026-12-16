@@ -42,6 +42,24 @@
         "6,99″|AMOLED 120 Hz",
         "50 MP|Appareil photo",
         "IP65|Résistant"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 3",
+        "Écran|AMOLED 6,99″, 120 Hz, 1800 nits",
+        "Résolution|FHD+ (2396 × 1080)",
+        "Processeur|Snapdragon 6s 4G Gen 2 (6 nm)",
+        "Mémoire / Stockage|4 Go + 128 Go · 6 Go + 256 Go",
+        "Appareil photo arrière|50 MP",
+        "Vidéo|1080p à 30 i/s",
+        "Caméra avant|16 MP",
+        "Batterie|7700 mAh",
+        "Recharge|45 W",
+        "Réseau|4G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 5 / Bluetooth 5.0",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP65",
+        "Dimensions / Poids|169,7 × 79,1 × 8,45 mm / 224 g"
       ]
     },
     {
@@ -86,6 +104,24 @@
         "7700 mAh|Batterie",
         "6,99″|Écran AMOLED",
         "IP65|Résistant"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 3",
+        "Écran|AMOLED 6,99″, 120 Hz, 1800 nits",
+        "Résolution|FHD+ (2396 × 1080)",
+        "Processeur|Snapdragon 4 Gen 4 (4 nm)",
+        "Mémoire / Stockage|6 Go + 128 Go · 8 Go + 256 Go",
+        "Appareil photo arrière|50 MP",
+        "Vidéo|1080p à 30 i/s",
+        "Caméra avant|16 MP",
+        "Batterie|7700 mAh",
+        "Recharge|45 W",
+        "Réseau|5G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 5 / Bluetooth 5.1",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP65",
+        "Dimensions / Poids|169,7 × 79,1 × 8,45 mm / 225 g"
       ]
     },
     {
@@ -135,6 +171,24 @@
         "67 W|Charge rapide",
         "1,5K|AMOLED 120 Hz",
         "IP68|Étanche"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 3",
+        "Écran|AMOLED 6,83″, 120 Hz, 3500 nits",
+        "Résolution|1,5K (2772 × 1280)",
+        "Processeur|Snapdragon 6s Gen 4 (4 nm)",
+        "Mémoire / Stockage|8 Go + 256 Go · 8 Go + 512 Go",
+        "Appareil photo arrière|50 MP stabilisé (OIS) + ultra grand-angle 8 MP",
+        "Vidéo|1080p à 30 i/s",
+        "Caméra avant|16 MP",
+        "Batterie|8340 mAh (silicium-carbone)",
+        "Recharge|67 W HyperCharge",
+        "Réseau|5G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 5 / Bluetooth 5.1",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP66 / IP68 / IP69 / IP69K",
+        "Dimensions / Poids|163,5 × 78,3 × 8,6 mm / 223 g"
       ]
     },
     {
@@ -184,6 +238,24 @@
         "100 W|Charge rapide",
         "1,5K|Écran AMOLED",
         "4K|Vidéo, étanche IP68"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 3",
+        "Écran|AMOLED 6,83″, 120 Hz, 3500 nits",
+        "Résolution|1,5K (2772 × 1280)",
+        "Processeur|Snapdragon 6 Gen 5 (4 nm)",
+        "Mémoire / Stockage|8 Go + 256 Go · 8 Go + 512 Go",
+        "Appareil photo arrière|50 MP stabilisé (OIS) + ultra grand-angle 8 MP",
+        "Vidéo|4K à 30 i/s",
+        "Caméra avant|32 MP",
+        "Batterie|10 000 mAh (silicium-carbone)",
+        "Recharge|100 W HyperCharge",
+        "Réseau|5G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 6 / Bluetooth 6.0",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP66 / IP68 / IP69 / IP69K",
+        "Dimensions / Poids|163,4 × 78,3 × 8,65 mm / 229,5 g"
       ]
     },
     {
@@ -228,6 +300,24 @@
         "100 W|Charge rapide",
         "1,5K|Écran AMOLED",
         "5G|Vidéo 4K"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 2",
+        "Écran|AMOLED 6,83″, 120 Hz, 3200 nits",
+        "Résolution|1,5K (2772 × 1280)",
+        "Processeur|Snapdragon 7s Gen 4 (4 nm)",
+        "Mémoire / Stockage|8 Go + 256 Go · 12 Go + 512 Go",
+        "Appareil photo arrière|200 MP + ultra grand-angle 8 MP",
+        "Vidéo|4K à 30 i/s",
+        "Caméra avant|32 MP",
+        "Batterie|6500 mAh",
+        "Recharge|100 W",
+        "Réseau|5G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 6E / Bluetooth 5.4",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP66 / IP68 / IP69 / IP69K",
+        "Dimensions / Poids|163,3 × 78,3 × 8,19 mm / 207 g"
       ]
     },
     {
@@ -257,6 +347,23 @@
         "1,5K|AMOLED 120 Hz",
         "200 MP|Appareil photo",
         "6580 mAh|Batterie"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 2",
+        "Écran|AMOLED 6,83″, 120 Hz, 3200 nits",
+        "Résolution|1,5K (2772 × 1280)",
+        "Processeur|MediaTek Dimensity 7400-Ultra (4 nm)",
+        "Appareil photo arrière|200 MP stabilisé (OIS) + ultra grand-angle 8 MP",
+        "Vidéo|4K à 30 i/s",
+        "Caméra avant|20 MP",
+        "Batterie|6580 mAh",
+        "Recharge|45 W",
+        "Réseau|5G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 6 / Bluetooth 5.4",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP66 / IP68 / IP69 / IP69K",
+        "Dimensions / Poids|163,6 × 78,1 × 7,96 mm / 210 g"
       ]
     },
     {
@@ -301,6 +408,24 @@
         "200 MP|Photo stabilisée",
         "120 Hz|Écran AMOLED",
         "45 W|Charge rapide"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 2",
+        "Écran|AMOLED 6,77″, 120 Hz, 3200 nits",
+        "Résolution|FHD+ (2392 × 1080)",
+        "Processeur|MediaTek Helio G200-Ultra",
+        "Mémoire / Stockage|8 Go + 256 Go · 12 Go + 512 Go",
+        "Appareil photo arrière|200 MP stabilisé (OIS) + ultra grand-angle 8 MP",
+        "Vidéo|1080p à 60 i/s",
+        "Caméra avant|32 MP",
+        "Batterie|6500 mAh",
+        "Recharge|45 W",
+        "Réseau|4G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 5 / Bluetooth 5.3",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP65",
+        "Dimensions / Poids|163,2 × 76,3 × 7,96 mm / 195 g"
       ]
     },
     {
@@ -350,6 +475,24 @@
         "108 MP|Appareil photo",
         "6000 mAh|Batterie",
         "33 W|Charge rapide"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 2",
+        "Écran|AMOLED 6,77″, 120 Hz, 3200 nits",
+        "Résolution|FHD+ (2392 × 1080)",
+        "Processeur|MediaTek Helio G100-Ultra (6 nm)",
+        "Mémoire / Stockage|6 Go + 128 Go · 8 Go + 256 Go",
+        "Appareil photo arrière|108 MP + capteur de profondeur 2 MP",
+        "Vidéo|1080p à 60 i/s",
+        "Caméra avant|20 MP",
+        "Batterie|6000 mAh",
+        "Recharge|33 W",
+        "Réseau|4G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 5 / Bluetooth 5.3",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP64",
+        "Dimensions / Poids|164 × 75,4 × 7,94 mm / 184 g"
       ]
     },
     {
@@ -396,9 +539,27 @@
       "description": "Le REDMI 17 est un smartphone abordable avec un très grand écran de 6,9 pouces à 120 Hz, protégé par le Corning Gorilla Glass 7i.\n\nIl a un appareil photo de 50 MP, le processeur MediaTek Helio G91-Ultra et une résistance IP64 aux éclaboussures et à la poussière.\n\nVersions disponibles : 4 Go + 128 Go à 2 059 DH et 4 Go + 256 Go à 2 429 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra.",
       "bref": [
         "6,9″|Écran 120 Hz",
+        "7500 mAh|Batterie, 45 W",
         "50 MP|Appareil photo",
-        "IP64|Résistant",
-        "Petit prix|Gamme REDMI"
+        "IP64|Résistant"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 3",
+        "Écran|6,9″, 120 Hz, Gorilla Glass 7i",
+        "Résolution|HD+ (1600 × 720)",
+        "Processeur|MediaTek Helio G91-Ultra",
+        "Mémoire / Stockage|4 Go + 128 Go · 4 Go + 256 Go",
+        "Appareil photo arrière|50 MP + capteur auxiliaire",
+        "Vidéo|1080p à 30 i/s",
+        "Caméra avant|8 MP",
+        "Batterie|7500 mAh",
+        "Recharge|45 W",
+        "Réseau|4G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 5 / Bluetooth 5.4",
+        "Lecteur d'empreintes|Sur le côté",
+        "Étanchéité|IP64",
+        "Dimensions / Poids|170,1 × 78,4 × 8,8 mm / 232 g"
       ]
     },
     {
@@ -442,12 +603,30 @@
         }
       ],
       "couleur": "#3f6fd8",
-      "description": "Le REDMI A7 Pro est un smartphone à petit prix avec un grand écran de 6,9 pouces à 120 Hz et une batterie de 6000 mAh pour tenir toute la journée.\n\nIl a un double appareil photo de 13 MP, le NFC et les fonctions Google Gemini et Entourer pour chercher.\n\nVersions disponibles : 4 Go + 64 Go à 1 649 DH et 4 Go + 128 Go à 1 899 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra.",
+      "description": "Le REDMI A7 Pro est un smartphone à petit prix avec un grand écran de 6,9 pouces à 120 Hz et une batterie de 6000 mAh pour tenir toute la journée.\n\nIl a un double appareil photo de 13 MP et les fonctions Google Gemini et Entourer pour chercher.\n\nVersions disponibles : 4 Go + 64 Go à 1 649 DH et 4 Go + 128 Go à 1 899 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra.",
       "bref": [
         "6,9″|Écran 120 Hz",
         "6000 mAh|Batterie",
-        "NFC|Paiement sans contact",
+        "13 MP|Double caméra",
         "Mini prix|Gamme REDMI"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 3",
+        "Écran|LCD 6,9″, 120 Hz",
+        "Résolution|HD+ (1600 × 720)",
+        "Processeur|UNISOC T7250",
+        "Mémoire / Stockage|4 Go + 64 Go · 4 Go + 128 Go",
+        "Appareil photo arrière|13 MP + capteur auxiliaire",
+        "Vidéo|1080p à 30 i/s",
+        "Caméra avant|8 MP",
+        "Batterie|6000 mAh",
+        "Recharge|15 W",
+        "Réseau|4G",
+        "NFC|—",
+        "Wi-Fi / Bluetooth|Wi-Fi 5 / Bluetooth 5.2",
+        "Lecteur d'empreintes|Sur le côté",
+        "Étanchéité|—",
+        "Dimensions / Poids|171,6 × 79,5 × 8,15 mm / 208 g"
       ]
     },
     {
@@ -492,6 +671,24 @@
         "5x|Zoom périscope",
         "Dimensity 9500|Processeur",
         "Haut de gamme|Gamme Xiaomi"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 3",
+        "Écran|AMOLED 6,83″, 144 Hz, 3500 nits",
+        "Résolution|1,5K (2772 × 1280)",
+        "Processeur|MediaTek Dimensity 9500 (3 nm)",
+        "Mémoire / Stockage|12 Go + 256 Go · 12 Go + 512 Go",
+        "Appareil photo arrière|50 MP + téléobjectif périscope 50 MP + ultra grand-angle 12 MP (Leica)",
+        "Vidéo|8K à 30 i/s",
+        "Caméra avant|32 MP",
+        "Batterie|7000 mAh (silicium-carbone)",
+        "Recharge|100 W filaire, 50 W sans fil",
+        "Réseau|5G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 7 / Bluetooth 6.0",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP68",
+        "Dimensions / Poids|162,2 × 77,5 × 8,25 mm / 219 g"
       ]
     },
     {
@@ -536,6 +733,24 @@
         "6,59″|Format compact",
         "6500 mAh|Batterie",
         "67 W|Charge rapide"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 3",
+        "Écran|AMOLED 6,59″, 120 Hz, 3500 nits",
+        "Résolution|1,5K (2756 × 1268)",
+        "Processeur|MediaTek Dimensity 8500-Ultra",
+        "Mémoire / Stockage|12 Go + 256 Go · 12 Go + 512 Go",
+        "Appareil photo arrière|50 MP + téléobjectif périscope 50 MP + ultra grand-angle 12 MP (Leica)",
+        "Vidéo|4K à 60 i/s, HDR10+",
+        "Caméra avant|32 MP",
+        "Batterie|6500 mAh",
+        "Recharge|67 W HyperCharge",
+        "Réseau|5G",
+        "NFC|Oui",
+        "Wi-Fi / Bluetooth|Wi-Fi 6E / Bluetooth 6.0",
+        "Lecteur d'empreintes|Sous l'écran",
+        "Étanchéité|IP68",
+        "Dimensions / Poids|157,6 × 75,2 × 8,17 mm / 200 g"
       ]
     }
   ]

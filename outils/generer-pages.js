@@ -238,6 +238,7 @@ function pageProduit(p) {
   </div>
 
   <section class="about">
+    ${(p.fiche || []).length ? `<h2>Caractéristiques</h2><table class="fiche"><tbody>${p.fiche.map(l => { const i = String(l).indexOf('|'); return i > 0 ? `<tr><th>${esc(l.slice(0, i).trim())}</th><td>${esc(l.slice(i + 1).trim())}</td></tr>` : ''; }).join('')}</tbody></table>` : ''}
     <details class="desc"><summary>Lire la description complète</summary>
     ${textes.map(t => '<p>' + esc(t) + '</p>').join('\n    ')}
     </details>

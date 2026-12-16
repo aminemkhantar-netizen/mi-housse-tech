@@ -85,7 +85,14 @@ function conseil(p) {
 // ---------- Texte de présentation ----------
 function presentation(p) {
   const r = p._r, out = [];
-  if (p.description) return String(p.description).split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
+  if (p.description) {
+    const d = String(p.description).split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
+    const cs = conseil(p), fin = d.length > 1 && /^Produit 100/.test(d[d.length - 1]) ? d.pop() : null;
+    if (cs) d.push(cs);
+    if (p.statut === 'epuise') d.push(`Le ${p.nom} est actuellement épuisé : appelez-nous ou écrivez-nous sur WhatsApp au 06 43 74 58 42 pour connaître la date de retour en stock.`);
+    if (fin) d.push(fin);
+    return d;
+  }
   const genre = /^s[ée]rie\b/i.test(p.type) ? '' : ` (${p.type})`;
   out.push(`Le ${p.nom}${genre} est disponible chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra. ${r[2]}`);
   const v = (p.versions || []).filter(x => x.nom);

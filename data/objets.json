@@ -7,7 +7,8 @@
       "statut": "disponible",
       "style": "standard",
       "couleur": "#2c2c30",
-      "prix": "1 499 DH"
+      "prix": "1 499 DH",
+      "description": "La Xiaomi Watch S4 a l'allure d'une montre classique, avec un cadran rond AMOLED de 1,43 pouce et des finitions haut de gamme.\n\nElle suit votre sport avec son GPS intégré, votre sommeil et votre santé, et tient jusqu'à 15 jours.\n\nPrix : 1 499 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "REDMI Watch 5",
@@ -33,7 +34,8 @@
           "hex": "#d4d4d4",
           "photo": "img/c/redmi-watch-5-2.webp"
         }
-      ]
+      ],
+      "description": "La REDMI Watch 5 a un très grand écran AMOLED de 2,07 pouces et jusqu'à 24 jours d'autonomie.\n\nAvec son GPS intégré, elle suit vos courses sans téléphone, ainsi que votre cœur, votre sommeil et des dizaines de sports. Elle permet aussi les appels Bluetooth.\n\nPrix : 1 310 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "REDMI Watch 5 Active",
@@ -54,7 +56,8 @@
           "hex": "#212226",
           "photo": "img/c/redmi-watch-5-active-1.webp"
         }
-      ]
+      ],
+      "description": "La REDMI Watch 5 Active offre l'essentiel à petit prix : grand écran de 2 pouces, suivi du sport, du sommeil et du rythme cardiaque, et appels Bluetooth.\n\nElle tient jusqu'à 18 jours sur une charge.\n\nPrix : 329 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "REDMI Watch 5 Lite",
@@ -102,7 +105,8 @@
           "hex": "#d7d4ef",
           "photo": "img/c/redmi-buds-6-pro-2.webp"
         }
-      ]
+      ],
+      "description": "Les REDMI Buds 6 Pro sont les écouteurs les plus complets de la gamme : réduction de bruit active très puissante et son haute résolution compatible LDAC.\n\nIls offrent une grande autonomie avec leur boîtier de charge et des micros clairs pour les appels.\n\nPrix : 899 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "REDMI Buds 6",
@@ -128,7 +132,8 @@
           "hex": "#d1e4e2",
           "photo": "img/c/redmi-buds-6-2.webp"
         }
-      ]
+      ],
+      "description": "Les REDMI Buds 6 sont des écouteurs sans fil avec réduction de bruit active, pour couper le bruit de la rue et des transports.\n\nIls offrent un son riche, des appels clairs et une longue autonomie avec leur boîtier.\n\nPrix : 529 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "REDMI Buds 6 Active",
@@ -154,7 +159,8 @@
           "hex": "#d6e4ef",
           "photo": "img/c/redmi-buds-6-active-2.webp"
         }
-      ]
+      ],
+      "description": "Les REDMI Buds 6 Active sont des écouteurs sans fil légers et abordables, avec un son puissant et une réduction du bruit pendant les appels.\n\nLeur boîtier de charge offre de nombreuses heures d'écoute.\n\nPrix : 189 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "REDMI Buds 6 Play",
@@ -175,7 +181,8 @@
           "hex": "#ffffff",
           "photo": "img/c/redmi-buds-6-play-1.webp"
         }
-      ]
+      ],
+      "description": "Les REDMI Buds 6 Play sont les écouteurs sans fil REDMI les moins chers : légers, simples à connecter et avec une bonne autonomie grâce à leur boîtier.\n\nPrix : 159 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "REDMI Headphones Neo",
@@ -196,7 +203,8 @@
           "hex": "#000000",
           "photo": "img/c/redmi-headphones-neo-1.webp"
         }
-      ]
+      ],
+      "description": "Le casque sans fil REDMI Headphones Neo est confortable pour écouter longtemps, avec une longue autonomie en Bluetooth.\n\nUn bon casque pour la musique, les vidéos et les cours en ligne.\n\nPrix : 499 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "Xiaomi Tag",
@@ -215,7 +223,8 @@
           "nom": "Pack de 4",
           "prix": "549 DH"
         }
-      ]
+      ],
+      "description": "Le Xiaomi Tag permet de retrouver vos clés, votre sac ou votre valise avec votre téléphone. Il fonctionne avec Localiser d'Apple sur iPhone ou avec Google Localiser (Find Hub) sur Android.\n\nIl pèse 10 g, résiste à l'eau et à la poussière (IP67) et sa pile se change facilement, pour plus d'un an d'autonomie.\n\nVersions disponibles : 1 pièce à 169 DH et Pack de 4 à 549 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "Xiaomi Power Bank 20000mAh Integrated Cable",
@@ -236,7 +245,8 @@
           "hex": "#d0c9c1",
           "photo": "img/c/xiaomi-power-bank-10000mah-integrated-cable-1.webp"
         }
-      ]
+      ],
+      "description": "La batterie externe Xiaomi 20000mAh a un câble USB-C intégré : plus besoin d'emporter de câble.\n\nAvec 20 000 mAh, elle recharge votre téléphone plusieurs fois.\n\nPrix : 279 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "Xiaomi 165W Power Bank 10000",
@@ -245,7 +255,8 @@
       "statut": "disponible",
       "style": "standard",
       "couleur": "#b9bec7",
-      "prix": "549"
+      "prix": "549",
+      "description": "La Xiaomi 165W Power Bank 10000 est une batterie externe très puissante : jusqu'à 165 W au total, assez pour recharger rapidement un téléphone, une tablette et même un ordinateur portable.\n\nElle a un câble intégré et un écran qui affiche la charge restante.\n\nPrix : 549 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     },
     {
       "nom": "Xiaomi Power Bank 10000mAh 22.5W Lite",
@@ -254,7 +265,8 @@
       "statut": "disponible",
       "style": "standard",
       "couleur": "#e9e9ee",
-      "prix": "149 DH"
+      "prix": "149 DH",
+      "description": "La Xiaomi Power Bank 10000mAh Lite est une batterie externe fine et légère, avec une charge rapide de 22,5 W.\n\nElle se glisse facilement dans une poche ou un sac pour dépanner votre téléphone.\n\nPrix : 149 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra."
     }
   ]
 }

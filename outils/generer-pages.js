@@ -59,6 +59,29 @@ RAYONS.forEach(r => {
   });
 });
 
+// ---------- Conseil d'achat selon le rayon (aucune caractéristique inventée) ----------
+function conseil(p) {
+  const r = p._r[0], n = p.nom;
+  if (r === 'televiseurs') {
+    const m = n.match(/\b(32|43|50|55|65|75|85|98|100)\b/);
+    if (m) {
+      const po = +m[1], d1 = (po * 2.54 * 1.2 / 100).toFixed(1).replace('.', ','), d2 = (po * 2.54 * 1.6 / 100).toFixed(1).replace('.', ',');
+      return `Quelle distance pour un écran de ${po} pouces ? Pour une image 4K confortable, placez-vous à environ ${d1} à ${d2} mètres de l'écran. Venez comparer les tailles en boutique avant de choisir : nos téléviseurs Xiaomi sont exposés au City Center.`;
+    }
+    return 'Venez comparer les tailles et la qualité d’image en boutique : nos téléviseurs Xiaomi sont exposés au City Center.';
+  }
+  if (r === 'smartphones') return `Avant d'acheter votre ${n}, venez le prendre en main en boutique : nous vous aidons à transférer vos contacts et vos photos depuis votre ancien téléphone, et à choisir la bonne capacité de stockage.`;
+  if (r === 'tablettes') return `La ${n} se prête aussi bien aux cours en ligne qu'au travail et aux films. Demandez-nous conseil pour choisir la capacité et les accessoires (stylet, clavier, coque).`;
+  if (r === 'objets') return `Le ${n} se connecte à votre téléphone Android ou iPhone. Nous pouvons vous aider à le jumeler et à le configurer directement en boutique.`;
+  if (r === 'ecrans') return `L'écran ${n} convient au bureau comme au jeu selon le modèle. Vérifiez avec nous les ports de votre ordinateur ou de votre console avant l'achat : nous vous indiquons le câble adapté.`;
+  if (r === 'securite') return `La caméra ${n} se pilote depuis l'application Xiaomi Home : vous voyez votre maison ou votre commerce en direct sur votre téléphone. Nous vous aidons à l'installer et à la connecter au Wi-Fi.`;
+  if (r === 'purificateurs') return `Pour bien choisir un purificateur d'air, comptez la surface de la pièce à traiter : dites-nous la taille de votre salon ou de votre chambre, nous vous orientons vers le bon modèle.`;
+  if (r === 'electromenager') return `Le ${n} fait partie de la gamme maison Xiaomi. Venez le voir en boutique pour vérifier ses dimensions et ses fonctions avant de l'installer chez vous.`;
+  if (r === 'aspirateurs') return `L'aspirateur ${n} se choisit selon la surface de votre logement et le type de sol (carrelage, tapis, parquet). Dites-nous comment est votre maison, nous vous conseillons le bon modèle.`;
+  if (r === 'mobilite') return `Avant de rouler avec la ${n}, portez un casque et respectez la vitesse autorisée. Nous vous montrons en boutique comment la plier, la recharger et l'entretenir.`;
+  return '';
+}
+
 // ---------- Texte de présentation ----------
 function presentation(p) {
   const r = p._r, out = [];
@@ -72,6 +95,9 @@ function presentation(p) {
   const c = (p.couleurs || []).map(x => x.nom).filter(Boolean);
   if (c.length > 1) out.push(`Couleurs disponibles : ${liste(c)}.`);
   else if (c.length === 1) out.push(`Couleur : ${c[0]}.`);
+  const cs = conseil(p);
+  if (cs) out.push(cs);
+  if (p.statut === 'epuise' || p.statut === 'épuisé') out.push(`Le ${p.nom} est actuellement épuisé : appelez-nous ou écrivez-nous sur WhatsApp au 06 43 74 58 42 pour connaître la date de retour en stock.`);
   out.push('Produit 100 % original, vendu avec garantie officielle et suivi après-vente assuré par notre équipe à Kénitra. Disponible en boutique au Centre commercial City Center, avenue Mohammed V.');
   return out;
 }

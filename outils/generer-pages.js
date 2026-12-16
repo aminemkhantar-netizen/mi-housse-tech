@@ -222,7 +222,7 @@ function pageProduit(p) {
       <p class="fi-kind">${esc(p.type)}</p>
       <h1>${esc(p.nom)}</h1>
       <p class="fi-price" id="fi-price">${v0 ? dh(v0) : 'Prix sur demande'}</p>${v0 ? `<p class="fi-maj" style="font-size:13px;opacity:.65;margin:-4px 0 8px">Prix mis à jour le <time datetime="${DATE_ISO}">${DATE_MAJ}</time>${PRIX_DE[p._s] ? ` · <a href="/prix/${PRIX_DE[p._s].s}.html" style="text-decoration:underline">Comparer les prix ${esc(PRIX_DE[p._s].titreCourt)}</a>` : ''}</p>` : ''}
-      ${(p.bref || []).length ? `<ul class="fi-bref">${p.bref.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      ${(p.bref || []).length ? `<ul class="fi-bref">${p.bref.map(b => { const [v, l] = String(b).split('|'); return l ? `<li><b>${esc(v.trim())}</b>${esc(l.trim())}</li>` : `<li>${esc(v)}</li>`; }).join('')}</ul>` : ''}
       ${v0 && !out ? `<p class="fi-pts" id="fi-pts">🎁 Gagnez <b>${Math.floor(v0 / 10)} points</b> fidélité avec cet achat · <a href="/fidelite.html">En savoir plus</a></p>` : ''}
       ${coul.length ? `<div><p class="lbl">Couleur : <span id="fi-cn">${esc(coul[0].nom)}</span></p><div class="sw" id="fi-sw">${coul.map((c, i) => `<button type="button" data-i="${i}" style="--c:${esc(c.hex || '#ddd')}" title="${esc(c.nom)}" aria-label="${esc(c.nom)}"${i ? '' : ' class="on"'}></button>`).join('')}</div></div>` : ''}
       ${vers.length ? `<div><p class="lbl">Version</p><div class="vers" id="fi-vers">${vers.map((v, i) => `<button type="button" data-i="${i}"${i ? '' : ' class="on"'}>${esc(v.nom)}${num(v.prix) ? '<small>' + dh(num(v.prix)) + '</small>' : ''}</button>`).join('')}</div></div>` : ''}

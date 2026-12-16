@@ -214,7 +214,7 @@ function pageProduit(p) {
     <div class="fi-body">
       <p class="fi-kind">${esc(p.type)}</p>
       <h1>${esc(p.nom)}</h1>
-      <p class="fi-price" id="fi-price">${v0 ? dh(v0) : 'Prix sur demande'}</p>
+      <p class="fi-price" id="fi-price">${v0 ? dh(v0) : 'Prix sur demande'}</p>${v0 ? `<p class="fi-maj" style="font-size:13px;opacity:.65;margin:-4px 0 8px">Prix mis à jour le <time datetime="${DATE_ISO}">${DATE_MAJ}</time>${PRIX_DE[p._s] ? ` · <a href="/prix/${PRIX_DE[p._s].s}.html" style="text-decoration:underline">Comparer les prix ${esc(PRIX_DE[p._s].titreCourt)}</a>` : ''}</p>` : ''}
       ${v0 && !out ? `<p class="fi-pts" id="fi-pts">🎁 Gagnez <b>${Math.floor(v0 / 10)} points</b> fidélité avec cet achat · <a href="/fidelite.html">En savoir plus</a></p>` : ''}
       ${coul.length ? `<div><p class="lbl">Couleur : <span id="fi-cn">${esc(coul[0].nom)}</span></p><div class="sw" id="fi-sw">${coul.map((c, i) => `<button type="button" data-i="${i}" style="--c:${esc(c.hex || '#ddd')}" title="${esc(c.nom)}" aria-label="${esc(c.nom)}"${i ? '' : ' class="on"'}></button>`).join('')}</div></div>` : ''}
       ${vers.length ? `<div><p class="lbl">Version</p><div class="vers" id="fi-vers">${vers.map((v, i) => `<button type="button" data-i="${i}"${i ? '' : ' class="on"'}>${esc(v.nom)}${num(v.prix) ? '<small>' + dh(num(v.prix)) + '</small>' : ''}</button>`).join('')}</div></div>` : ''}
@@ -370,7 +370,7 @@ function pageGuide(k) {
   <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>${esc(g[1])} à Kénitra</span></nav>
   <h1>${esc(g[1])} <em>à Kénitra</em></h1>
   <p class="sub">${s.length} modèles${dispo < s.length ? ` (${dispo} disponibles)` : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra${min ? `, à partir de <b>${dh(min)}</b>` : ''}. ${esc(r[2])} Produits 100 % originaux, garantie officielle Xiaomi, disponibles en boutique au centre commercial City Center, avenue Mohammed V.</p>
-  ${k === 'smartphones' && SERIE17.length ? '<p><a class="pill" href="/redmi-note-17-kenitra.html">Comparer la série Redmi Note 17 →</a></p>' : ''}
+  ${PRIX.filter(g => g.liste.some(p => p._r[0] === k)).length ? `<p class="autres" style="display:flex;flex-wrap:wrap;gap:8px">${PRIX.filter(g => g.liste.some(p => p._r[0] === k)).map(g => `<a class="pill" href="/prix/${g.s}.html">Prix ${esc(g.titreCourt)} au Maroc →</a>`).join('')}</p>` : ''}
   <section><h2>Nos modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
   <section><h2>Prix de chaque version</h2>
     <table class="tab"><thead><tr><th>Modèle</th><th>Version</th><th>Prix</th><th>Stock</th></tr></thead><tbody>${lignes.join('')}</tbody></table>
@@ -382,6 +382,122 @@ function pageGuide(k) {
   <section><div class="shop"><div><b>Venez les voir en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
   <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
   <section><h2>Nos autres rayons à Kénitra</h2><div class="autres">${Object.keys(GUIDES).filter(x => x !== k && PAR[x] && PAR[x].length).map(x => `<a class="pill" href="/kenitra/${GUIDES[x][0]}.html">${esc(GUIDES[x][1])}</a>`).join('')}</div></section>
+</main>
+` + pied();
+}
+
+// ---------- Pages « Prix au Maroc » (une par série) ----------
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const AUJ = new Date(), DATE_MAJ = `${AUJ.getDate() === 1 ? '1er' : AUJ.getDate()} ${MOIS[AUJ.getMonth()]} ${AUJ.getFullYear()}`, DATE_ISO = AUJ.toISOString().slice(0, 10);
+const PRIX = [
+  { s: 'prix-redmi-note-17-maroc', nom: 'Redmi Note 17', titreCourt: 'Redmi Note 17', filtre: p => /^REDMI Note 17\b/i.test(p.nom),
+    intro: 'La série REDMI Note 17 compte quatre modèles : le Note 17, le Note 17 5G, le Note 17 Pro 5G et le Note 17 Pro Max 5G. Tous misent sur une très grosse batterie, de 7700 à 10 000 mAh. Voici leurs prix au Maroc, version par version, et les différences entre eux.',
+    cols: ['Écran', 'Processeur', 'Batterie', 'Photo', 'Résistance'],
+    specs: {
+      'REDMI Note 17': ['AMOLED 6,99″ 120 Hz', 'Snapdragon 6s 4G Gen 2', '7700 mAh, 45 W', '50 MP', 'IP65'],
+      'REDMI Note 17 5G': ['AMOLED 6,99″', 'Snapdragon 4 Gen 4 (5G)', '7700 mAh, 45 W', '50 MP', 'IP65'],
+      'REDMI Note 17 Pro 5G': ['AMOLED 1,5K 6,83″ 120 Hz', 'Snapdragon 6s Gen 4', '8340 mAh, 67 W', '50 MP stabilisé (OIS)', 'IP68 / IP69K'],
+      'REDMI Note 17 Pro Max 5G': ['AMOLED 1,5K 6,83″ 120 Hz', 'Snapdragon 6 Gen 5', '10 000 mAh, 100 W', '50 MP OIS, vidéo 4K', 'IP68 / IP69K']
+    },
+    choix: [
+      ['Petit budget, grande autonomie', 'REDMI Note 17', 'le moins cher de la série, avec la même batterie de 7700 mAh que le modèle 5G.'],
+      ['Vous voulez la 5G', 'REDMI Note 17 5G', 'la 5G et le NFC pour quelques centaines de dirhams de plus.'],
+      ['Meilleur équilibre', 'REDMI Note 17 Pro 5G', 'écran 1,5K plus lumineux, photo stabilisée et résistance à l\'eau IP68.'],
+      ['Le plus endurant', 'REDMI Note 17 Pro Max 5G', 'batterie de 10 000 mAh, recharge 100 W et vidéo 4K.']
+    ] },
+  { s: 'prix-redmi-note-15-maroc', nom: 'Redmi Note 15', titreCourt: 'Redmi Note 15', filtre: p => /^REDMI Note 15\b/i.test(p.nom),
+    intro: 'La série REDMI Note 15 reste une valeur sûre, avec des appareils photo de 108 à 200 MP et des écrans AMOLED très lumineux. Voici les prix au Maroc de chaque modèle et de chaque version, et ce qui les distingue.',
+    cols: ['Écran', 'Processeur', 'Batterie', 'Photo', '5G'],
+    specs: {
+      'REDMI Note 15': ['AMOLED 6,77″ 120 Hz', 'Helio G100-Ultra', '6000 mAh, 33 W', '108 MP', 'Non'],
+      'REDMI Note 15 Pro': ['AMOLED 6,77″ 120 Hz', 'Helio G200-Ultra', '6500 mAh, 45 W', '200 MP OIS', 'Non'],
+      'REDMI Note 15 Pro 5G': ['AMOLED 1,5K 6,83″ 120 Hz', 'Dimensity 7400-Ultra', '6580 mAh, 45 W', '200 MP', 'Oui'],
+      'REDMI Note 15 Pro+ 5G': ['AMOLED 1,5K 6,83″ 120 Hz', 'Snapdragon 7s Gen 4', '6500 mAh, 100 W', '200 MP OIS, vidéo 4K', 'Oui']
+    },
+    choix: [
+      ['Le moins cher', 'REDMI Note 15', 'grand écran AMOLED et appareil photo de 108 MP à petit prix.'],
+      ['La photo sans la 5G', 'REDMI Note 15 Pro', 'capteur 200 MP stabilisé et batterie de 6500 mAh.'],
+      ['La 5G à bon prix', 'REDMI Note 15 Pro 5G', 'écran 1,5K et processeur Dimensity 7400-Ultra.'],
+      ['Le haut de gamme', 'REDMI Note 15 Pro+ 5G', 'le meilleur photophone de la série, avec recharge 100 W.']
+    ] },
+  { s: 'prix-montres-redmi-xiaomi-maroc', nom: 'montres REDMI et Xiaomi', titreCourt: 'Montres REDMI et Xiaomi', filtre: p => /\bWatch\b/i.test(p.nom),
+    intro: 'De la REDMI Watch 5 Active à la Xiaomi Watch S4, les montres connectées Xiaomi suivent votre sport, votre sommeil et votre rythme cardiaque, avec une autonomie de plusieurs semaines. Voici leurs prix au Maroc et ce qui les différencie.',
+    cols: ['Écran', 'Autonomie', 'GPS intégré'],
+    specs: {
+      'REDMI Watch 5 Active': ['LCD 2″', 'jusqu\'à 18 jours', 'Non'],
+      'REDMI Watch 5 Lite': ['AMOLED 1,96″', 'jusqu\'à 18 jours', 'Oui'],
+      'REDMI Watch 5': ['AMOLED 2,07″', 'jusqu\'à 24 jours', 'Oui'],
+      'Xiaomi Watch S4': ['AMOLED rond 1,43″', 'jusqu\'à 15 jours', 'Oui']
+    },
+    choix: [
+      ['Petit prix', 'REDMI Watch 5 Active', 'l\'essentiel (sport, sommeil, appels Bluetooth) au meilleur prix.'],
+      ['Pour courir sans téléphone', 'REDMI Watch 5 Lite', 'GPS intégré et écran AMOLED pour moins de 600 DH.'],
+      ['La plus endurante', 'REDMI Watch 5', 'grand écran AMOLED et jusqu\'à 24 jours d\'autonomie.'],
+      ['Look montre classique', 'Xiaomi Watch S4', 'cadran rond et finitions haut de gamme.']
+    ] }
+].map(g => Object.assign(g, { liste: TOUS.filter(g.filtre).sort((a, b) => prixMin(a) - prixMin(b)) })).filter(g => g.liste.length);
+const URL_PRIX = g => `${SITE}/prix/${g.s}.html`;
+const PRIX_DE = {};
+PRIX.forEach(g => g.liste.forEach(p => { PRIX_DE[p._s] = g; }));
+
+function pagePrix(g) {
+  const s = g.liste, url = URL_PRIX(g);
+  const prix = s.map(prixMin).filter(Boolean), min = Math.min.apply(null, prix), max = Math.max.apply(null, s.map(prixMax).filter(Boolean));
+  const lignes = [];
+  s.forEach(p => {
+    const v = (p.versions || []).filter(x => x.nom && num(x.prix));
+    const rows = v.length ? v : [{ nom: '–', prix: prixMin(p) }];
+    rows.forEach((x, i) => lignes.push(`<tr>${i === 0 ? `<th rowspan="${rows.length}"><a href="/produits/${p._s}.html">${esc(p.nom)}</a></th>` : ''}<td>${esc(x.nom)}</td><td class="n">${dh(num(x.prix))}</td><td>${p.statut === 'epuise' ? 'Épuisé' : 'Disponible'}</td></tr>`));
+  });
+  const avecSpecs = s.filter(p => g.specs[p.nom]);
+  const comp = avecSpecs.length ? `<section><h2>Comparatif ${esc(g.titreCourt)}</h2><div class="scroll"><table class="tab"><thead><tr><th>Modèle</th><th>Prix</th>${g.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${avecSpecs.map(p => `<tr><th><a href="/produits/${p._s}.html">${esc(p.nom)}</a></th><td class="n">dès ${dh(prixMin(p))}</td>${g.specs[p.nom].map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>` : '';
+  const choix = g.choix.filter(c => s.some(p => p.nom === c[1]));
+  const faq = [
+    [`Quel est le prix du ${g.titreCourt} au Maroc ?`.replace('du Montres', 'des montres'), `Chez Mi Housse Tech, les ${g.nom} vont de ${dh(min)} à ${dh(max)}. ` + s.map(p => `${p.nom} : ${prixMax(p) > prixMin(p) ? 'dès ' : ''}${dh(prixMin(p))}`).join(' · ') + `. Prix mis à jour le ${DATE_MAJ}.`],
+    [`Quel ${/montres/i.test(g.nom) ? 'modèle' : 'téléphone'} choisir ?`, choix.map(c => `${c[0]} : ${c[1]}, ${c[2]}`).join(' ')],
+    ['Les produits sont-ils originaux et garantis ?', 'Oui. Mi Housse Tech est revendeur agréé Xiaomi : tous nos produits sont 100 % originaux et vendus avec la garantie officielle Xiaomi. Le service après-vente se fait dans notre boutique à Kénitra.'],
+    ['Où les acheter ?', 'Chez Mi Housse Tech (Store Xiaomi Kénitra), au centre commercial City Center, avenue Mohammed V, à Kénitra. Vous pouvez aussi commander sur mihoussetech.com ou sur WhatsApp au 06 43 74 58 42.']
+  ];
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) },
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: `Prix ${g.titreCourt} au Maroc`, itemListElement: s.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/produits/${p._s}.html`, name: p.nom })) },
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: `Prix ${g.titreCourt} au Maroc`, url, dateModified: DATE_ISO },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: `Prix ${g.titreCourt} au Maroc`, item: url }] }
+  ];
+  const photo = (s.find(p => p.photo) || {}).photo;
+  return tete({ titre: `Prix ${g.titreCourt} au Maroc (${MOIS[AUJ.getMonth()]} ${AUJ.getFullYear()}) – dès ${dh(min)} | Mi Housse Tech`, desc: `Prix des ${g.nom} au Maroc, version par version, dès ${dh(min)}. Comparatif, conseils pour choisir, garantie officielle Xiaomi. Store Xiaomi Kénitra.`, url, image: photo ? abs(photo) : SITE + '/img/partage.jpg', ld }) + `
+<style>
+.guide h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:18px 0 10px}
+.guide h1 em{font-style:italic}.guide .sub{max-width:720px}.guide .maj{font-size:14px;opacity:.7}
+.scroll{overflow-x:auto}
+.tab{width:100%;border-collapse:collapse;margin:14px 0 6px;background:#fff;border-radius:16px;overflow:hidden;font-size:15px}
+.tab th,.tab td{padding:12px 14px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.tab thead th{background:#141416;color:#fff;font-weight:600}.tab td.n{white-space:nowrap;font-weight:600}
+.tab tbody th a{text-decoration:underline}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;list-style:none}
+.choix li{background:#fff;border-radius:16px;padding:16px 18px}.choix b{display:block;margin-bottom:4px}
+.faq details{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:600}.faq p{margin:10px 0 0}
+.guide section{margin:38px 0}.autres{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.tab{font-size:13px}.tab th,.tab td{padding:9px}}
+</style>
+<main class="wrap guide">
+  <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>Prix ${esc(g.titreCourt)} au Maroc</span></nav>
+  <h1>Prix ${esc(g.titreCourt)} <em>au Maroc</em></h1>
+  <p class="maj">Prix mis à jour le <time datetime="${DATE_ISO}">${DATE_MAJ}</time></p>
+  <p class="sub">${esc(g.intro)} Chez Mi Housse Tech, revendeur agréé Xiaomi, ils sont disponibles à partir de <b>${dh(min)}</b>, originaux et avec la garantie officielle Xiaomi.</p>
+  <section><h2>Prix de chaque version</h2>
+    <div class="scroll"><table class="tab"><thead><tr><th>Modèle</th><th>Version</th><th>Prix</th><th>Stock</th></tr></thead><tbody>${lignes.join('')}</tbody></table></div>
+    <p class="sub">Prix en dirhams (DH), toutes taxes comprises.</p>
+  </section>
+  ${comp}
+  <section><h2>Lequel choisir ?</h2><ul class="choix">${choix.map(c => { const p = s.find(x => x.nom === c[1]); return `<li><b>${esc(c[0])}</b><a href="/produits/${p._s}.html">${esc(c[1])}</a> (dès ${dh(prixMin(p))}) : ${esc(c[2])}</li>`; }).join('')}</ul></section>
+  <section><h2>Les modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
+  <section><div class="shop"><div><b>Venez les essayer en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, je suis intéressé par les ' + g.nom)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></section>
+  <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
+  <section><h2>Autres comparatifs de prix</h2><div class="autres">${PRIX.filter(x => x !== g).map(x => `<a class="pill" href="/prix/${x.s}.html">Prix ${esc(x.titreCourt)} au Maroc</a>`).join('')}<a class="pill" href="/produits/">Tous nos produits</a></div></section>
 </main>
 ` + pied();
 }
@@ -398,8 +514,11 @@ const DG = path.join(RACINE, 'kenitra'); fs.mkdirSync(DG, { recursive: true });
 fs.readdirSync(DG).forEach(f => fs.unlinkSync(path.join(DG, f)));
 const KG = Object.keys(GUIDES).filter(k => PAR[k] && PAR[k].length);
 KG.forEach(k => fs.writeFileSync(path.join(DG, GUIDES[k][0] + '.html'), pageGuide(k)));
+const DP = path.join(RACINE, 'prix'); fs.mkdirSync(DP, { recursive: true });
+fs.readdirSync(DP).forEach(f => fs.unlinkSync(path.join(DP, f)));
+PRIX.forEach(g => fs.writeFileSync(path.join(DP, g.s + '.html'), pagePrix(g)));
 
-const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.9']].concat(SERIE17.length ? [[URL17, 'weekly', '0.9']] : []).concat(KG.map(k => [urlGuide(k), 'weekly', '0.9']))
+const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.9']].concat(SERIE17.length ? [[URL17, 'weekly', '0.9']] : []).concat(KG.map(k => [urlGuide(k), 'weekly', '0.9'])).concat(PRIX.map(g => [URL_PRIX(g), 'weekly', '0.9']))
   .concat(TOUS.map(p => [`${SITE}/produits/${p._s}.html`, 'weekly', '0.8']))
   .concat([[SITE + '/fidelite.html', 'monthly', '0.5'], [SITE + '/confidentialite.html', 'yearly', '0.3']]);
 fs.writeFileSync(path.join(RACINE, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

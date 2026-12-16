@@ -162,3 +162,15 @@ footer b { color: var(--ink); }
 /* Nom de marque : « Mi Housse » + TECH en orange (nouveau logo) */
 .brand .bn { font-family: "Inter Display", "Inter Tight", system-ui, sans-serif; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 .brand .bn { font-size: 19px; } .brand .bn .tech { font-weight: 600; font-size: max(.45em, 9px); letter-spacing: .18em; color: #ff6900; vertical-align: .95em; margin-left: .35em; }
+
+/* En bref : points clés sous le prix */
+.fi-bref{list-style:none;padding:0;margin:4px 0 14px;display:grid;gap:8px}
+.fi-bref li{position:relative;padding-left:30px;font-size:15.5px;font-weight:500;line-height:1.35}
+.fi-bref li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#ff6900 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+/* Description détaillée repliée */
+.about details.desc{background:#fff;border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.about details.desc summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.about details.desc summary::-webkit-details-marker{display:none}
+.about details.desc summary::after{content:"+";font-size:22px;line-height:1;font-weight:400}
+.about details.desc[open] summary::after{content:"–"}
+.about details.desc p{margin:12px 0 0}

@@ -196,3 +196,6 @@ footer b { color: var(--ink); }
   .fi-body{gap:14px;padding:22px 20px 22px}
   .fi-acts .btn{font-size:15px}
 }
+
+/* Titres de section en gras sans empattement */
+main h2{font-family:var(--sans);font-weight:700;font-size:24px;letter-spacing:-.01em}

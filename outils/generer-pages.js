@@ -230,7 +230,6 @@ function pageProduit(p) {
         ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, le produit ' + p.nom + ' est épuisé sur le site. Pouvez-vous me prévenir quand il revient ?')}">${ICO_WA} Me prévenir quand il revient</a>`
         : !pmin ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, je voudrais le prix et la disponibilité : ' + p.nom + '.')}">${ICO_WA} Demander le prix sur WhatsApp</a>`
         : `<button class="btn btn-ink" type="button" id="b-add">Ajouter au panier</button><button class="btn btn-ghost" type="button" id="b-cmd">Commander maintenant</button><a class="btn btn-wa" id="b-wa" target="_blank" rel="noopener" href="https://wa.me/${TEL}">${ICO_WA} Commander sur WhatsApp</a>`}
-        <button class="btn btn-share" type="button" id="b-share"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Partager ce produit</button>
       </div>
       <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
     </div>

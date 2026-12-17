@@ -175,10 +175,24 @@ footer b { color: var(--ink); }
 .about details.desc[open] summary::after{content:"–"}
 .about details.desc p{margin:12px 0 0}
 /* Caractéristiques techniques */
-.about h2{margin-top:0}
-.fiche{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;margin:0 0 18px;font-size:14.5px}
-.fiche th,.fiche td{padding:11px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #efefef}
-.fiche tr:last-child th,.fiche tr:last-child td{border-bottom:0}
-.fiche th{width:38%;font-weight:600;color:#555;background:#fafafa}
-.fiche td{color:#111}
-@media(max-width:600px){.fiche{font-size:13.5px}.fiche th,.fiche td{padding:10px 12px}}
+.about h2{margin-top:0;font-family:var(--sans);font-weight:700;font-size:24px;letter-spacing:-.01em;margin-bottom:12px}
+.specs{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;margin:0 0 18px;font-size:14.5px;border:1px solid var(--line)}
+.specs th,.specs td{padding:11px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #efefef}
+.specs tr:last-child th,.specs tr:last-child td{border-bottom:0}
+.specs th{width:38%;font-weight:600;color:#555;background:#fafafa}
+.specs td{color:#111}
+@media(max-width:600px){.specs{font-size:13.5px}.specs th,.specs td{padding:10px 12px}}
+
+/* Fiche plus compacte, style mi.com */
+.fi-body h1{font-family:var(--sans);font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin-top:-10px}
+.fi-price{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.01em;margin-top:-6px}
+.fi-pts{font-size:13px;padding:7px 11px}
+.fi-acts{grid-template-columns:1fr 1fr}
+.fi-acts .btn-wa,.fi-acts .btn-share{grid-column:1/-1}
+.fi-acts .btn-share{background:none;border:0;min-height:0;height:auto;padding:6px;font-size:14px;color:var(--muted);text-decoration:underline}
+.fi-acts .btn-share .ico{width:16px;height:16px}
+@media(max-width:600px){
+  .fi-ph{min-height:300px}.fi-ph img{max-height:340px;padding:18px}
+  .fi-body{gap:14px;padding:22px 20px 22px}
+  .fi-acts .btn{font-size:15px}
+}

@@ -14,6 +14,12 @@
         "2 freins|Avant + arrière",
         "Appli|Xiaomi Home",
         "Ville|Petits trajets"
+      ],
+      "fiche": [
+        "Format|Pliable",
+        "Freinage|Double",
+        "Contrôle|Appli Xiaomi Home",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -30,6 +36,12 @@
         "Confort|Pneus larges",
         "2 freins|Avant + arrière",
         "Appli|Xiaomi Home"
+      ],
+      "fiche": [
+        "Format|Pliable",
+        "Freinage|Double",
+        "Contrôle|Appli Xiaomi Home",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -46,6 +58,17 @@
         "25 km|Autonomie",
         "500 W|Puissance max",
         "10″|Pneus gonflables"
+      ],
+      "fiche": [
+        "Autonomie|Jusqu'à 25 km",
+        "Puissance|300 W (500 W max)",
+        "Vitesse max|25 km/h",
+        "Pneus|10″ gonflables",
+        "Suspension|Avant",
+        "Freins|Tambour avant + E-ABS arrière",
+        "Poids|Environ 18 kg",
+        "Charge max|100 kg",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -62,6 +85,15 @@
         "800 W|Puissance max",
         "2 suspensions|Avant + arrière",
         "Tubeless|Anti-crevaison"
+      ],
+      "fiche": [
+        "Autonomie|Jusqu'à 45 km",
+        "Puissance|400 W (800 W max)",
+        "Pneus|Tubeless",
+        "Suspension|Avant et arrière",
+        "Freins|Tambour avant + E-ABS arrière",
+        "Charge max|120 kg",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -78,6 +110,15 @@
         "1000 W|Puissance max",
         "12″|Pneus tout-terrain",
         "22 %|Pente max"
+      ],
+      "fiche": [
+        "Autonomie|Jusqu'à 70 km",
+        "Puissance|400 W (1000 W max)",
+        "Vitesse max|25 km/h",
+        "Pneus|12″ tout-terrain",
+        "Pente max|22 %",
+        "Charge max|120 kg",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -94,6 +135,16 @@
         "1100 W|Puissance max",
         "45 mm|Suspension avant",
         "3″|Écran couleur"
+      ],
+      "fiche": [
+        "Autonomie|Jusqu'à 70 km",
+        "Puissance max|1100 W",
+        "Pente max|24 %",
+        "Suspension|Avant 45 mm + double arrière",
+        "Écran|Couleur 3″",
+        "Localisation|Apple Localiser",
+        "Contrôle|Appli Xiaomi Home",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -110,6 +161,17 @@
         "1200 W|Puissance max",
         "12″|Pneus tout-terrain",
         "IPX6|Freins à disque"
+      ],
+      "fiche": [
+        "Autonomie|Jusqu'à 75 km",
+        "Puissance|500 W (1200 W max)",
+        "Vitesse max|25 km/h",
+        "Pneus|12″ tout-terrain",
+        "Freins|À disque",
+        "Étanchéité|IPX6",
+        "Poids|33,7 kg",
+        "Charge max|140 kg",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     }
   ]

@@ -14,6 +14,12 @@
         "Filtre|Poussière et pollen",
         "Appli|Xiaomi Home",
         "Compact|Petit format"
+      ],
+      "fiche": [
+        "Pièce|Chambre, bureau",
+        "Filtration|Poussière fine, pollen, allergènes",
+        "Contrôle|Appli Xiaomi Home",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -30,6 +36,13 @@
         "3 couches|Filtre",
         "Écran|Qualité de l'air",
         "Voix|Contrôle vocal"
+      ],
+      "fiche": [
+        "Pièce|Salon, grande chambre",
+        "Filtration|3 couches",
+        "Affichage|Qualité de l'air",
+        "Contrôle|Appli Xiaomi Home, voix",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -46,6 +59,16 @@
         "600 m³/h|Air purifié",
         "TÜV|Anti-allergènes",
         "20,2 dB|Mode nuit"
+      ],
+      "fiche": [
+        "Surface|Jusqu'à 125 m²",
+        "Débit d'air purifié|600 m³/h",
+        "Filtration|99,98 % des particules de 0,3 µm",
+        "Certification|TÜV Rheinland anti-allergènes",
+        "Bruit|Dès 20,2 dB",
+        "Capteur|PM2.5 / PM10",
+        "Contrôle|Appli Xiaomi Home, Alexa, Google",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     }
   ]

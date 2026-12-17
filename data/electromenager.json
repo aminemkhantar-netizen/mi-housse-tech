@@ -14,6 +14,14 @@
         "Vapeur|Élimine 99,99 % des bactéries",
         "15 min|Lavage rapide",
         "Éco|Basse consommation"
+      ],
+      "fiche": [
+        "Capacité|7 kg",
+        "Type|Hublot",
+        "Lavage vapeur|Élimine 99,99 % des bactéries",
+        "Lavage rapide|15 min",
+        "Lavage en profondeur|36 min",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -30,6 +38,14 @@
         "Vapeur|Élimine 99,99 % des bactéries",
         "15 min|Lavage rapide",
         "Éco|Basse consommation"
+      ],
+      "fiche": [
+        "Capacité|8 kg",
+        "Type|Hublot",
+        "Lavage vapeur|Élimine 99,99 % des bactéries",
+        "Lavage rapide|15 min",
+        "Lavage en profondeur|36 min",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -56,6 +72,13 @@
         "9K / 12K|BTU",
         "Appli|Pilotage téléphone",
         "Télécommande|Incluse"
+      ],
+      "fiche": [
+        "Fonction|Froid et chaud",
+        "Puissance|9 000 ou 12 000 BTU",
+        "Contrôle|Télécommande, appli Xiaomi Home",
+        "Versions|9K · 12K",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -72,6 +95,13 @@
         "2 en 1|Lave et sèche",
         "Vapeur|Anti-bactéries",
         "XL|Grandes familles"
+      ],
+      "fiche": [
+        "Capacité|9 kg",
+        "Fonction|Lave et sèche",
+        "Lavage vapeur|Élimine 99,99 % des bactéries",
+        "Lavage rapide|Quick Wash",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -88,6 +118,11 @@
         "Décongélation|Intégrée",
         "Simple|Réglages faciles",
         "Design|Épuré"
+      ],
+      "fiche": [
+        "Fonctions|Réchauffer, cuire, décongeler",
+        "Réglages|Simples",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -104,6 +139,12 @@
         "Vapeur|Mousse de lait",
         "Cappuccino|Et latte",
         "Haute pression|Pompe"
+      ],
+      "fiche": [
+        "Type|Semi-automatique, café moulu",
+        "Lait|Buse vapeur",
+        "Boissons|Espresso, cappuccino, latte",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -120,6 +161,12 @@
         "LED|Éclairage",
         "Auto|Arrêt à ébullition",
         "Sécurité|Anti-chauffe à vide"
+      ],
+      "fiche": [
+        "Cuve|Verre transparent",
+        "Éclairage|LED",
+        "Sécurité|Arrêt automatique, anti-chauffe à vide",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -136,6 +183,12 @@
         "0 huile|Cuisson saine",
         "Programmes|Prêts à l'emploi",
         "Famille|Grande cuve"
+      ],
+      "fiche": [
+        "Capacité|6,5 L",
+        "Cuisson|Sans huile",
+        "Programmes|Prêts à l'emploi",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -152,6 +205,12 @@
         "2 paniers|Indépendants",
         "2 plats|En même temps",
         "0 huile|Cuisson saine"
+      ],
+      "fiche": [
+        "Capacité|10 L",
+        "Paniers|2 indépendants",
+        "Cuisson|Sans huile, 2 plats en même temps",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -168,6 +227,12 @@
         "Appli|Xiaomi Home",
         "Recettes|Intégrées",
         "0 huile|Cuisson saine"
+      ],
+      "fiche": [
+        "Capacité|6,5 L",
+        "Cuisson|Sans huile",
+        "Contrôle|Appli Xiaomi Home, recettes",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -184,6 +249,12 @@
         "4 portes|Cross Door",
         "Frais + congelé|Séparés",
         "Famille|Grand format"
+      ],
+      "fiche": [
+        "Capacité|502 L",
+        "Portes|4 (Cross Door)",
+        "Compartiments|Frais et congélation séparés",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -200,6 +271,13 @@
         "Au chaud|Maintien",
         "Écran|Température en direct",
         "Appli|Xiaomi Home"
+      ],
+      "fiche": [
+        "Température|Réglable au degré",
+        "Maintien au chaud|Oui",
+        "Écran|Température en direct",
+        "Contrôle|Appli Xiaomi Home",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -216,6 +294,11 @@
         "Double paroi|Isolante",
         "Chaude|Plus longtemps",
         "Sûre|Extérieur moins chaud"
+      ],
+      "fiche": [
+        "Capacité|1,8 L",
+        "Paroi|Double, isolante",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -231,6 +314,11 @@
         "Chaud + froid|À la demande",
         "Secondes|Eau prête",
         "Maison|Ou bureau"
+      ],
+      "fiche": [
+        "Eau|Chaude et froide",
+        "Usage|Maison ou bureau",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -247,6 +335,12 @@
         "Vitesses|Nombreuses",
         "Appli|Xiaomi Home",
         "Voix|Contrôle vocal"
+      ],
+      "fiche": [
+        "Type|Ventilateur sur pied",
+        "Contrôle|Appli Xiaomi Home, voix",
+        "Fonctionnement|Silencieux",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -263,6 +357,12 @@
         "Oscillation|Grand angle",
         "Appli|Xiaomi Home",
         "Petit prix|Gamme Mi"
+      ],
+      "fiche": [
+        "Type|Ventilateur sur pied",
+        "Fonctions|Plusieurs vitesses, oscillation",
+        "Contrôle|Appli Xiaomi Home",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     }
   ]

@@ -31,6 +31,17 @@
         "3,2K|Écran 11,2″ 144 Hz",
         "9200 mAh|Batterie, 67 W",
         "5,75 mm|Épaisseur"
+      ],
+      "fiche": [
+        "Système|Xiaomi HyperOS 3",
+        "Écran|11,2″, 3,2K (3200 × 2136), 144 Hz, 800 nits",
+        "Processeur|Snapdragon 8 Elite (3 nm)",
+        "Appareil photo|50 MP arrière, 32 MP avant",
+        "Batterie|9200 mAh",
+        "Recharge|67 W (chargeur vendu séparément)",
+        "Son|4 haut-parleurs, Dolby Atmos",
+        "Épaisseur / Poids|5,75 mm / 485 g",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -47,6 +58,14 @@
         "12,1″|Écran 2,5K 120 Hz",
         "10 000 mAh|Batterie",
         "4 HP|Dolby Atmos"
+      ],
+      "fiche": [
+        "Écran|12,1″, 2,5K, 120 Hz",
+        "Processeur|Snapdragon 7s Gen 2",
+        "Réseau|5G + Wi-Fi",
+        "Batterie|10 000 mAh",
+        "Son|4 haut-parleurs, Dolby Atmos",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -85,6 +104,15 @@
         "12,1″|Écran 2,5K 120 Hz",
         "12 000 mAh|Batterie",
         "4 HP|Dolby Atmos"
+      ],
+      "fiche": [
+        "Écran|12,1″, 2,5K, 120 Hz",
+        "Processeur|Snapdragon 7s Gen 4",
+        "Réseau|5G + Wi-Fi",
+        "Batterie|12 000 mAh",
+        "Son|4 haut-parleurs, Dolby Atmos",
+        "Versions|6 Go + 128 Go · 8 Go + 256 Go",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -123,6 +151,13 @@
         "11″|Écran 2,5K",
         "XL|Grosse batterie",
         "Études|Cours et vidéos"
+      ],
+      "fiche": [
+        "Écran|11″, 2,5K",
+        "Réseau|4G + Wi-Fi",
+        "Batterie|Grande capacité",
+        "Versions|4 Go + 128 Go · 8 Go + 256 Go",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -161,6 +196,13 @@
         "9,7″|Format compact",
         "Légère|Facile à emporter",
         "Enfants|Idéale pour eux"
+      ],
+      "fiche": [
+        "Écran|9,7″",
+        "Réseau|4G + Wi-Fi",
+        "Format|Compact et léger",
+        "Versions|4 Go + 64 Go · 4 Go + 128 Go",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -176,6 +218,12 @@
         "Stylet|Écrire et dessiner",
         "Notes|Prise de notes facile",
         "Boutique|Compatibilité à vérifier"
+      ],
+      "fiche": [
+        "Type|Stylet actif",
+        "Usage|Écriture, prise de notes, dessin",
+        "Compatibilité|À vérifier en boutique selon votre tablette",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     }
   ]

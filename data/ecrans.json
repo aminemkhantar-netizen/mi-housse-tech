@@ -14,6 +14,13 @@
         "IPS|Dalle rapide",
         "Gaming|Images fluides",
         "Bon prix|Gamme Xiaomi"
+      ],
+      "fiche": [
+        "Taille|27 pouces",
+        "Résolution|Full HD (1920 × 1080)",
+        "Dalle|IPS rapide",
+        "Usage|Jeu PC et console",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -30,6 +37,18 @@
         "144 Hz|Rafraîchissement",
         "99 %|sRGB",
         "HDMI + DP|Connectique"
+      ],
+      "fiche": [
+        "Taille|23,8 pouces",
+        "Résolution|Full HD (1920 × 1080)",
+        "Dalle|IPS",
+        "Rafraîchissement|144 Hz",
+        "Temps de réponse|6 ms",
+        "Couleurs|99 % sRGB",
+        "Luminosité|300 nits",
+        "Connectique|HDMI 2.0, DisplayPort 1.4",
+        "Fixation murale|VESA 75 × 75",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -46,6 +65,16 @@
         "3440×1440|Résolution",
         "180 Hz|Rafraîchissement",
         "1 ms|Réponse"
+      ],
+      "fiche": [
+        "Taille|34 pouces, incurvé 1500R",
+        "Format|21:9 ultra-large",
+        "Résolution|3440 × 1440",
+        "Rafraîchissement|180 Hz",
+        "Temps de réponse|1 ms",
+        "Luminosité|400 nits",
+        "Connectique|2 × DisplayPort, 2 × HDMI",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -62,6 +91,15 @@
         "200 Hz|Rafraîchissement",
         "1 ms|Réponse",
         "400 nits|Luminosité"
+      ],
+      "fiche": [
+        "Taille|27 pouces",
+        "Résolution|2K (2560 × 1440)",
+        "Dalle|Fast IPS",
+        "Rafraîchissement|200 Hz",
+        "Temps de réponse|1 ms",
+        "Luminosité|400 nits",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -78,6 +116,13 @@
         "2K|Texte très net",
         "IPS|Couleurs fidèles",
         "Bureau|Idéal travail"
+      ],
+      "fiche": [
+        "Taille|27 pouces",
+        "Résolution|2K (2560 × 1440)",
+        "Dalle|IPS",
+        "Usage|Bureau et travail",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     }
   ]

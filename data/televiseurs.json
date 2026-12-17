@@ -14,6 +14,13 @@
         "4K|Mini LED",
         "Google TV|Système",
         "Cinéma|À la maison"
+      ],
+      "fiche": [
+        "Taille|98 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|Mini LED",
+        "Système|Google TV",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -30,6 +37,13 @@
         "Google TV|Système",
         "Chambre|Ou cuisine",
         "Cast|Depuis le téléphone"
+      ],
+      "fiche": [
+        "Taille|32 pouces",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast",
+        "Usage idéal|Chambre, cuisine",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -46,6 +60,17 @@
         "Google TV|Système",
         "Dolby Audio|DTS:X",
         "Sans bordures|Cadre métal"
+      ],
+      "fiche": [
+        "Taille|43 pouces",
+        "Résolution|Full HD (1920 × 1080)",
+        "Type d'écran|LED, 1 milliard de couleurs",
+        "HDR|HDR10, HLG",
+        "Son|2 × 10 W, Dolby Audio, DTS:X",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay, Miracast",
+        "Design|Sans bordures, cadre métal",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -62,6 +87,17 @@
         "Google TV|Système",
         "AirPlay|+ Google Cast",
         "Dolby Audio|DTS:X"
+      ],
+      "fiche": [
+        "Taille|43 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|LED, 1 milliard de couleurs",
+        "HDR|HDR10, HLG",
+        "Son|2 × 10 W, Dolby Audio, DTS:X",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay, Miracast",
+        "Design|Sans bordures, cadre métal",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -78,6 +114,16 @@
         "Quantum dot|Couleurs riches",
         "Google TV|Système",
         "AirPlay|+ Google Cast"
+      ],
+      "fiche": [
+        "Taille|43 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QLED (quantum dot)",
+        "Couleurs|94 % DCI-P3",
+        "HDR|HDR10+, HLG",
+        "Système|Google TV, Assistant Google",
+        "Partage d'écran|Google Cast, AirPlay",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -94,6 +140,17 @@
         "Google TV|Système",
         "AirPlay|+ Google Cast",
         "Dolby Audio|DTS:X"
+      ],
+      "fiche": [
+        "Taille|50 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|LED, 1 milliard de couleurs",
+        "HDR|HDR10, HLG",
+        "Son|2 × 10 W, Dolby Audio, DTS:X",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay, Miracast",
+        "Design|Sans bordures, cadre métal",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -110,6 +167,17 @@
         "Google TV|Système",
         "AirPlay|+ Google Cast",
         "Dolby Audio|DTS:X"
+      ],
+      "fiche": [
+        "Taille|55 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|LED, 1 milliard de couleurs",
+        "HDR|HDR10, HLG",
+        "Son|2 × 10 W, Dolby Audio, DTS:X",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay, Miracast",
+        "Design|Sans bordures, cadre métal",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -126,6 +194,16 @@
         "94 %|DCI-P3",
         "HDR10+|Image",
         "Google TV|Système"
+      ],
+      "fiche": [
+        "Taille|55 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QLED (quantum dot)",
+        "Couleurs|94 % DCI-P3",
+        "HDR|HDR10+, HLG",
+        "Système|Google TV, Assistant Google",
+        "Partage d'écran|Google Cast, AirPlay",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -142,6 +220,18 @@
         "1200 nits|Luminosité",
         "120 Hz|Mode jeu",
         "Google TV|Système"
+      ],
+      "fiche": [
+        "Taille|55 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QD-Mini LED, 308 zones",
+        "Luminosité|Jusqu'à 1200 nits",
+        "Rafraîchissement|60 Hz, mode jeu 120 Hz",
+        "HDR|HDR10+, HLG",
+        "Son|2 × 15 W, Dolby Audio, DTS:X",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -158,6 +248,17 @@
         "1700 nits|Luminosité",
         "144 Hz|Rafraîchissement",
         "Dolby Vision|+ Atmos"
+      ],
+      "fiche": [
+        "Taille|55 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QD-Mini LED 408 zones, anti-reflets",
+        "Luminosité|Jusqu'à 1700 nits",
+        "Rafraîchissement|Jusqu'à 144 Hz",
+        "HDR|Dolby Vision, HDR10+",
+        "Son|Dolby Atmos, DTS:X, réglage Harman AudioEFX",
+        "Système|Google TV",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -174,6 +275,17 @@
         "Google TV|Système",
         "AirPlay|+ Google Cast",
         "Dolby Audio|DTS:X"
+      ],
+      "fiche": [
+        "Taille|65 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|LED, 1 milliard de couleurs",
+        "HDR|HDR10, HLG",
+        "Son|2 × 10 W, Dolby Audio, DTS:X",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay, Miracast",
+        "Design|Sans bordures, cadre métal",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -190,6 +302,16 @@
         "94 %|DCI-P3",
         "HDR10+|Image",
         "Google TV|Système"
+      ],
+      "fiche": [
+        "Taille|65 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QLED (quantum dot)",
+        "Couleurs|94 % DCI-P3",
+        "HDR|HDR10+, HLG",
+        "Système|Google TV, Assistant Google",
+        "Partage d'écran|Google Cast, AirPlay",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -206,6 +328,18 @@
         "Lumineux|Contrastes profonds",
         "120 Hz|Mode jeu",
         "Google TV|Système"
+      ],
+      "fiche": [
+        "Taille|65 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QD-Mini LED",
+        "Luminosité|Jusqu'à 1200 nits",
+        "Rafraîchissement|60 Hz, mode jeu 120 Hz",
+        "HDR|HDR10+, HLG",
+        "Son|2 × 15 W, Dolby Audio, DTS:X",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -222,6 +356,17 @@
         "144 Hz|Rafraîchissement",
         "Anti-reflets|Écran",
         "Dolby Vision|+ Atmos"
+      ],
+      "fiche": [
+        "Taille|65 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QD-Mini LED, anti-reflets",
+        "Luminosité|Jusqu'à 1700 nits",
+        "Rafraîchissement|Jusqu'à 144 Hz",
+        "HDR|Dolby Vision, HDR10+",
+        "Son|Dolby Atmos, DTS:X, réglage Harman AudioEFX",
+        "Système|Google TV",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -238,6 +383,16 @@
         "Quantum dot|Couleurs riches",
         "Google TV|Système",
         "AirPlay|+ Google Cast"
+      ],
+      "fiche": [
+        "Taille|75 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QLED (quantum dot)",
+        "Couleurs|94 % DCI-P3",
+        "HDR|HDR10+, HLG",
+        "Système|Google TV, Assistant Google",
+        "Partage d'écran|Google Cast, AirPlay",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -254,6 +409,18 @@
         "Lumineux|Noirs profonds",
         "120 Hz|Mode jeu",
         "Google TV|Système"
+      ],
+      "fiche": [
+        "Taille|75 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QD-Mini LED",
+        "Luminosité|Jusqu'à 1200 nits",
+        "Rafraîchissement|60 Hz, mode jeu 120 Hz",
+        "HDR|HDR10+, HLG",
+        "Son|2 × 15 W, Dolby Audio, DTS:X",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -270,6 +437,17 @@
         "1700 nits|Luminosité",
         "144 Hz|Rafraîchissement",
         "Dolby Vision|+ Atmos"
+      ],
+      "fiche": [
+        "Taille|75 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QD-Mini LED, anti-reflets",
+        "Luminosité|Jusqu'à 1700 nits",
+        "Rafraîchissement|Jusqu'à 144 Hz",
+        "HDR|Dolby Vision, HDR10+",
+        "Son|Dolby Atmos, DTS:X, réglage Harman AudioEFX",
+        "Système|Google TV",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -286,6 +464,18 @@
         "144 Hz|Rafraîchissement",
         "Dolby Vision|+ Atmos",
         "Google TV|Système"
+      ],
+      "fiche": [
+        "Taille|85 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QLED (quantum dot)",
+        "Couleurs|94 % DCI-P3, 1,07 milliard",
+        "Rafraîchissement|144 Hz",
+        "HDR|Dolby Vision, HDR10+, HLG",
+        "Son|2 × 15 W, Dolby Atmos",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay, Miracast",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -302,6 +492,18 @@
         "144 Hz|QLED 4K",
         "Dolby Vision|+ Atmos",
         "Google TV|Système"
+      ],
+      "fiche": [
+        "Taille|100 pouces",
+        "Résolution|4K (3840 × 2160)",
+        "Type d'écran|QLED (quantum dot)",
+        "Couleurs|94 % DCI-P3, 1,07 milliard",
+        "Rafraîchissement|144 Hz",
+        "HDR|Dolby Vision, HDR10+, HLG",
+        "Son|2 × 15 W, Dolby Atmos",
+        "Système|Google TV",
+        "Partage d'écran|Google Cast, AirPlay, Miracast",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -318,6 +520,14 @@
         "Google TV|Système",
         "Dolby Vision|+ Atmos",
         "HDMI|Toute TV devient smart"
+      ],
+      "fiche": [
+        "Résolution|Jusqu'à 4K",
+        "Image et son|Dolby Vision, Dolby Atmos",
+        "Système|Google TV",
+        "Commande|Télécommande avec Assistant Google",
+        "Branchement|HDMI",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -334,6 +544,13 @@
         "Google TV|Intégré",
         "Auto|Mise au point",
         "Cinéma|À la maison"
+      ],
+      "fiche": [
+        "Résolution|Full HD 1080p",
+        "Système|Google TV intégré",
+        "Mise au point|Automatique",
+        "Usage|Cinéma à la maison",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     }
   ]

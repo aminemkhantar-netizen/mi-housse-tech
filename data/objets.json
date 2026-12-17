@@ -14,6 +14,13 @@
         "15 jours|Autonomie",
         "GPS|Intégré",
         "Premium|Finitions"
+      ],
+      "fiche": [
+        "Écran|AMOLED rond 1,43″",
+        "Autonomie|Jusqu'à 15 jours",
+        "GPS|Intégré",
+        "Suivi|Sport, sommeil, santé",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -47,6 +54,14 @@
         "24 jours|Autonomie",
         "GPS|Intégré",
         "Appels|Bluetooth"
+      ],
+      "fiche": [
+        "Écran|AMOLED 2,07″",
+        "Autonomie|Jusqu'à 24 jours",
+        "GPS|Intégré",
+        "Appels|Bluetooth",
+        "Suivi|Sport, cœur, sommeil",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -75,6 +90,13 @@
         "18 jours|Autonomie",
         "Appels|Bluetooth",
         "Mini prix|Gamme REDMI"
+      ],
+      "fiche": [
+        "Écran|2″",
+        "Autonomie|Jusqu'à 18 jours",
+        "Appels|Bluetooth",
+        "Suivi|Sport, sommeil, rythme cardiaque",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -103,6 +125,13 @@
         "18 jours|Autonomie",
         "GPS|Intégré",
         "150+|Modes sportifs"
+      ],
+      "fiche": [
+        "Écran|AMOLED 1,96″",
+        "Autonomie|Jusqu'à 18 jours",
+        "GPS|Intégré",
+        "Sports|150+ modes",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -136,6 +165,12 @@
         "LDAC|Son haute résolution",
         "Longue|Autonomie",
         "Clairs|Appels"
+      ],
+      "fiche": [
+        "Réduction de bruit|Active (ANC)",
+        "Son|Haute résolution, LDAC",
+        "Appels|Micros clairs",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -169,6 +204,12 @@
         "Riche|Son",
         "Longue|Autonomie",
         "Clairs|Appels"
+      ],
+      "fiche": [
+        "Réduction de bruit|Active (ANC)",
+        "Appels|Micros clairs",
+        "Boîtier|Charge incluse",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -202,6 +243,12 @@
         "Puissant|Son",
         "Sans bruit|Appels",
         "Petit prix|Gamme REDMI"
+      ],
+      "fiche": [
+        "Type|Écouteurs sans fil",
+        "Appels|Réduction du bruit",
+        "Boîtier|Charge incluse",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -230,6 +277,11 @@
         "Légers|Confort",
         "Facile|Connexion",
         "Bonne|Autonomie"
+      ],
+      "fiche": [
+        "Type|Écouteurs sans fil",
+        "Boîtier|Charge incluse",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -258,6 +310,11 @@
         "Confort|Longues écoutes",
         "Longue|Autonomie",
         "Cours|Musique et vidéos"
+      ],
+      "fiche": [
+        "Type|Casque sans fil Bluetooth",
+        "Usage|Musique, vidéos, cours",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -284,6 +341,16 @@
         "10 g|Ultra-léger",
         "IP67|Étanche",
         "1 an+|Pile"
+      ],
+      "fiche": [
+        "Compatibilité|iPhone (Localiser) ou Android (Find Hub)",
+        "Poids|10 g",
+        "Dimensions|46,5 × 31 × 7,2 mm",
+        "Étanchéité|IP67",
+        "Pile|CR2032 remplaçable, plus d'un an",
+        "Bluetooth|5.4",
+        "Versions|1 pièce · Pack de 4",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -311,6 +378,11 @@
         "20 000 mAh|Capacité",
         "USB-C|Câble intégré",
         "Plusieurs|Recharges de téléphone"
+      ],
+      "fiche": [
+        "Capacité|20 000 mAh",
+        "Câble|USB-C intégré",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -327,6 +399,13 @@
         "PC|Recharge un ordinateur",
         "Câble|Intégré",
         "Écran|Charge restante"
+      ],
+      "fiche": [
+        "Capacité|10 000 mAh",
+        "Puissance totale|Jusqu'à 165 W",
+        "Câble|Intégré",
+        "Écran|Niveau de charge",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -342,6 +421,12 @@
         "10 000 mAh|Capacité",
         "22,5 W|Charge rapide",
         "Fine|Et légère"
+      ],
+      "fiche": [
+        "Capacité|10 000 mAh",
+        "Charge rapide|22,5 W",
+        "Format|Fin et léger",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     }
   ]

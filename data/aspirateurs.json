@@ -14,6 +14,17 @@
         "75 jours|Sans vider le sac",
         "Auto|Lave ses serpillières",
         "4 L|Réservoir d'eau"
+      ],
+      "fiche": [
+        "Fonction|Aspire et lave",
+        "Aspiration|6000 Pa",
+        "Navigation|Laser LDS + évitement d'obstacles",
+        "Station|Vidage auto, lavage et séchage des serpillières",
+        "Sac à poussière|Jusqu'à 75 jours",
+        "Réservoir d'eau propre|4 L",
+        "Batterie|5200 mAh",
+        "Contrôle|Appli Xiaomi Home, voix",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -30,6 +41,18 @@
         "2 bras|Coins et bords",
         "Air chaud|Séchage serpillières",
         "75 jours|Sans vider le sac"
+      ],
+      "fiche": [
+        "Fonction|Aspire et lave",
+        "Aspiration|15 000 Pa",
+        "Bords et coins|2 bras robotisés extensibles",
+        "Navigation|Laser LDS, détection 129°",
+        "Station|Vidage auto, lavage, séchage à l'air chaud",
+        "Sac à poussière|Jusqu'à 75 jours",
+        "Réservoir d'eau propre|4 L",
+        "Batterie|5200 mAh",
+        "Contrôle|Appli Xiaomi Home, Alexa, Google",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -46,6 +69,15 @@
         "2 en 1|Aspire et lave",
         "Laser LDS|Navigation",
         "Appli|Xiaomi Home"
+      ],
+      "fiche": [
+        "Fonction|Aspire et lave",
+        "Aspiration|5000 Pa",
+        "Navigation|Laser LDS",
+        "Bac à poussière|520 ml",
+        "Réservoir d'eau|260 ml",
+        "Contrôle|Appli Xiaomi Home",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -62,6 +94,12 @@
         "2 en 1|Aspire et lave",
         "Appli|Xiaomi Home",
         "Petit prix|Entrée de gamme"
+      ],
+      "fiche": [
+        "Fonction|Aspire et lave",
+        "Aspiration|2000 Pa",
+        "Contrôle|Appli Xiaomi Home",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     },
     {
@@ -78,6 +116,12 @@
         "Sec + liquide|Toutes saletés",
         "Auto|Autonettoyant",
         "Carrelage|Idéal"
+      ],
+      "fiche": [
+        "Fonction|Aspire et lave en un passage",
+        "Saletés|Sèches et liquides",
+        "Entretien|Autonettoyant sur sa base",
+        "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ]
     }
   ]

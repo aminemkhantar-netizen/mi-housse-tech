@@ -23,6 +23,10 @@ const RAYONS = [
   ['mobilite', 'Trottinettes', 'Trottinettes électriques Xiaomi.']
 ];
 
+
+// Titre <= 60 caractères : premier candidat qui tient (Google coupe au-delà)
+function court(...c) { return c.find(t => t.length <= 60) || c[c.length - 1]; }
+
 // Même calcul que dans index.html (lien « Voir la page du produit »)
 function slug(n) {
   return String(n).toLowerCase().replace(/\+/g, ' plus ').normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -195,7 +199,7 @@ function pageProduit(p) {
   const photo0 = (coul[0] && coul[0].photo) || p.photo;
   const textes = presentation(p);
   const prixTxt = pmin ? (pmax > pmin ? 'dès ' + dh(pmin) : dh(pmin)) : '';
-  const titre = `${p.nom}${pmin ? ' – Prix au Maroc' : ''} | Mi Housse Tech Kénitra`;
+  const titre = pmin ? court(`${p.nom} – Prix au Maroc | Mi Housse Tech Kénitra`, `${p.nom} – Prix au Maroc | Mi Housse Tech`, `${p.nom} – Prix au Maroc | Kénitra`, `${p.nom} – Prix au Maroc`, `${p.nom} – Prix Maroc`, p.nom) : court(`${p.nom} | Mi Housse Tech Kénitra`, `${p.nom} | Mi Housse Tech`, p.nom);
   const desc = `${p.nom}${prixTxt ? ' ' + prixTxt : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra. Produit original, garantie officielle, SAV à Kénitra.`;
   const images = [p.photo].concat(coul.map(c => c.photo)).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).map(abs);
   const produitLD = {
@@ -261,7 +265,7 @@ function pageProduit(p) {
 function pageListe() {
   const url = SITE + '/produits/';
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: TOUS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/produits/${p._s}.html`, name: p.nom })) };
-  return tete({ titre: 'Tous nos produits Xiaomi et REDMI – Prix au Maroc | Mi Housse Tech Kénitra', desc: `Les ${TOUS.length} produits Xiaomi et REDMI de Mi Housse Tech à Kénitra : smartphones, tablettes, montres, téléviseurs, électroménager, trottinettes. Prix en DH.`, url, image: SITE + '/img/partage.jpg', ld: [ld] }) + `
+  return tete({ titre: 'Produits Xiaomi et REDMI – Prix au Maroc | Mi Housse Tech', desc: `Les ${TOUS.length} produits Xiaomi et REDMI de Mi Housse Tech à Kénitra : smartphones, tablettes, montres, téléviseurs, électroménager, trottinettes. Prix en DH.`, url, image: SITE + '/img/partage.jpg', ld: [ld] }) + `
 <main class="wrap liste">
   <h1>Tous nos <em>produits</em></h1>
   <p class="sub">${TOUS.length} produits Xiaomi et REDMI originaux, avec garantie officielle. Disponibles en boutique à Kénitra.</p>
@@ -296,7 +300,7 @@ function pageNote17() {
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: 'Redmi Note 17 à Kénitra', item: URL17 }] }
   ];
-  return tete({ titre: `Redmi Note 17 à Kénitra – Prix dès ${dh(min)} | Store Xiaomi Kénitra`, desc: `Redmi Note 17, Note 17 5G, Note 17 Pro 5G et Pro Max 5G à Kénitra dès ${dh(min)}. Originaux, garantie officielle Xiaomi. City Center, av. Mohammed V.`, url: URL17, image: SITE + '/img/gbp/redmi-note-17-pro-max-5g.jpg', ld }) + `
+  return tete({ titre: court(`Redmi Note 17 à Kénitra – Prix dès ${dh(min)} | Store Xiaomi Kénitra`, `Redmi Note 17 à Kénitra – Prix dès ${dh(min)} | Mi Housse Tech`, `Redmi Note 17 à Kénitra – Prix dès ${dh(min)}`), desc: `Redmi Note 17, Note 17 5G, Note 17 Pro 5G et Pro Max 5G à Kénitra dès ${dh(min)}. Originaux, garantie officielle Xiaomi. City Center, av. Mohammed V.`, url: URL17, image: SITE + '/img/gbp/redmi-note-17-pro-max-5g.jpg', ld }) + `
 <style>
 .guide h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:18px 0 10px}
 .guide h1 em{font-style:italic}.guide .sub{max-width:720px}
@@ -367,7 +371,7 @@ function pageGuide(k) {
       { '@type': 'ListItem', position: 2, name: g[1] + ' à Kénitra', item: url }] }
   ];
   const photo = (s.find(p => p.photo) || {}).photo;
-  return tete({ titre: `${g[1]} à Kénitra${min ? ' – Prix dès ' + dh(min) : ''} | Store Xiaomi Kénitra`, desc: `${g[1]} à Kénitra${min ? ' dès ' + dh(min) : ''} : ${s.length} modèles, originaux, garantie officielle Xiaomi. Mi Housse Tech, City Center, av. Mohammed V.`, url, image: photo ? abs(photo) : SITE + '/img/partage.jpg', ld }) + `
+  return tete({ titre: court(`${g[1]} à Kénitra${min ? ' – Prix dès ' + dh(min) : ''} | Store Xiaomi Kénitra`, `${g[1]} à Kénitra${min ? ' – Prix dès ' + dh(min) : ''} | Mi Housse Tech`, `${g[1]} à Kénitra${min ? ' – Prix dès ' + dh(min) : ''}`, `${g[1]} à Kénitra${min ? ' – dès ' + dh(min) : ''}`, `${g[1]} à Kénitra`), desc: `${g[1]} à Kénitra${min ? ' dès ' + dh(min) : ''} : ${s.length} modèles, originaux, garantie officielle Xiaomi. Mi Housse Tech, City Center, av. Mohammed V.`, url, image: photo ? abs(photo) : SITE + '/img/partage.jpg', ld }) + `
 <style>
 .guide h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:18px 0 10px}
 .guide h1 em{font-style:italic}.guide .sub{max-width:720px}
@@ -481,7 +485,7 @@ function pagePrix(g) {
       { '@type': 'ListItem', position: 2, name: `Prix ${g.titreCourt} au Maroc`, item: url }] }
   ];
   const photo = (s.find(p => p.photo) || {}).photo;
-  return tete({ titre: `Prix ${g.titreCourt} au Maroc (${MOIS[AUJ.getMonth()]} ${AUJ.getFullYear()}) – dès ${dh(min)} | Mi Housse Tech`, desc: `Prix des ${g.nom} au Maroc, version par version, dès ${dh(min)}. Comparatif, conseils pour choisir, garantie officielle Xiaomi. Store Xiaomi Kénitra.`, url, image: photo ? abs(photo) : SITE + '/img/partage.jpg', ld }) + `
+  return tete({ titre: court(`Prix ${g.titreCourt} au Maroc (${MOIS[AUJ.getMonth()]} ${AUJ.getFullYear()}) – dès ${dh(min)} | Mi Housse Tech`, `Prix ${g.titreCourt} au Maroc (${MOIS[AUJ.getMonth()]} ${AUJ.getFullYear()}) – dès ${dh(min)}`, `Prix ${g.titreCourt} au Maroc – dès ${dh(min)} | Mi Housse Tech`, `Prix ${g.titreCourt} au Maroc – dès ${dh(min)}`, `Prix ${g.titreCourt} au Maroc`), desc: `Prix des ${g.nom} au Maroc, version par version, dès ${dh(min)}. Comparatif, conseils pour choisir, garantie officielle Xiaomi. Store Xiaomi Kénitra.`, url, image: photo ? abs(photo) : SITE + '/img/partage.jpg', ld }) + `
 <style>
 .guide h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:18px 0 10px}
 .guide h1 em{font-style:italic}.guide .sub{max-width:720px}.guide .maj{font-size:14px;opacity:.7}

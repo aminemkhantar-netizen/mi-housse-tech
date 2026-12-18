@@ -174,7 +174,7 @@ ${(o.ld || []).map(x => '<script type="application/ld+json">' + json(x) + '</scr
 function pied() {
   return `<footer><div class="wrap">
   <p><b>Mi Housse Tech</b> · Revendeur agréé Xiaomi<br>Avenue Mohammed V, Centre commercial City Center, Kénitra<br>Téléphone et WhatsApp : <a href="tel:+${TEL}">06 43 74 58 42</a></p>
-  <p><a href="/">Accueil</a> · <a href="/produits/">Tous nos produits</a> · <a href="/compte.html">Mon compte</a> · <a href="/fidelite.html">Programme fidélité</a> · <a href="/suivi.html">Suivre ma commande</a> · <a href="/confidentialite.html">Mentions légales</a> · <a href="https://www.instagram.com/mi_housse_tech_59/" target="_blank" rel="noopener">Instagram</a></p>
+  <p><a href="/">Accueil</a> · <a href="/produits/">Tous nos produits</a> · <a href="/compte.html">Mon compte</a> · <a href="/fidelite.html">Programme fidélité</a> · <a href="/suivi.html">Suivre ma commande</a> · <a href="/confidentialite.html">Mentions légales</a> · <a href="https://www.instagram.com/mi_housse_tech/" target="_blank" rel="noopener">Instagram</a></p>
   <p class="fine">Xiaomi et Redmi sont des marques de leurs propriétaires respectifs. © ${new Date().getFullYear()} Mi Housse Tech</p>
 </div></footer>
 <a class="wa" id="wa-float" href="https://wa.me/${TEL}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${ICO_WA}<span>WhatsApp</span></a>

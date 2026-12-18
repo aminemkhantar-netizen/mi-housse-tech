@@ -33,6 +33,15 @@ function num(p) { return parseInt(String(p || '').replace(/[^\d]/g, ''), 10) || 
 function dh(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' DH'; }
 function abs(u) { return /^https?:/.test(u) ? u : SITE + '/' + String(u || '').replace(/^\/+/, ''); }
 function rel(u) { return /^https?:/.test(u) ? u : '/' + String(u || '').replace(/^\/+/, ''); }
+// Versions légères des images (créées par outils/images-legeres.py) : le navigateur choisit la plus adaptée.
+let IMGV = {};
+try { IMGV = JSON.parse(fs.readFileSync(path.join(RACINE, 'img/_l/variantes.json'), 'utf8')); } catch (e) { IMGV = {}; }
+function srcs(u, sizes) {
+  const k = String(u || '').replace(/^\/+/, ''), m = IMGV[k];
+  if (!m || !fs.existsSync(path.join(RACINE, k))) return '';
+  const l = m.v.filter(x => fs.existsSync(path.join(RACINE, x[1]))).map(x => '/' + x[1] + ' ' + x[0] + 'w');
+  return l.length ? ` srcset="${l.join(', ')}, /${k} ${m.W}w" sizes="${sizes}"` : '';
+}
 function liste(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1]; }
 function prixMin(p) {
   const v = (p.versions || []).map(x => num(x.prix)).filter(Boolean);
@@ -174,7 +183,7 @@ function pied() {
 function carte(p) {
   const pr = prixMin(p), many = (p.versions || []).length > 1;
   const badge = p.statut === 'nouveau' ? '<span class="badge">Nouveau</span>' : p.statut === 'epuise' ? '<span class="badge out">Épuisé</span>' : '';
-  return `<a class="card${p.statut === 'epuise' ? ' out' : ''}" href="/produits/${p._s}.html"><div class="ph">${badge}<img src="${esc(rel(p.photo))}" alt="${esc(p.nom)}" loading="lazy"></div><p class="kind">${esc(p.type)}</p><h3>${esc(p.nom)}</h3><div class="row">${pr ? '<span class="pr">' + (many ? '<small>À partir de</small>' : '') + dh(pr) + '</span>' : '<span class="pr ask">Prix sur demande</span>'}<span class="go" aria-hidden="true">→</span></div></a>`;
+  return `<a class="card${p.statut === 'epuise' ? ' out' : ''}" href="/produits/${p._s}.html"><div class="ph">${badge}<img src="${esc(rel(p.photo))}"${srcs(p.photo, '(max-width:600px) 50vw, 300px')} alt="${esc(p.nom)}" loading="lazy"></div><p class="kind">${esc(p.type)}</p><h3>${esc(p.nom)}</h3><div class="row">${pr ? '<span class="pr">' + (many ? '<small>À partir de</small>' : '') + dh(pr) + '</span>' : '<span class="pr ask">Prix sur demande</span>'}<span class="go" aria-hidden="true">→</span></div></a>`;
 }
 
 // ---------- Page produit ----------
@@ -217,7 +226,7 @@ function pageProduit(p) {
 <main class="wrap prod">
   <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span>›</span> <a href="/produits/#${r[0]}">${esc(r[1])}</a> <span>›</span> <span aria-current="page">${esc(p.nom)}</span></nav>
   <div class="fiche">
-    <div class="fi-ph">${p.statut === 'nouveau' ? '<span class="badge">Nouveau</span>' : out ? '<span class="badge out">Épuisé</span>' : ''}<img id="fi-img" src="${esc(rel(photo0))}" alt="${esc(p.nom + (coul[0] ? ' – ' + coul[0].nom : ''))}" width="1040" height="600"></div>
+    <div class="fi-ph">${p.statut === 'nouveau' ? '<span class="badge">Nouveau</span>' : out ? '<span class="badge out">Épuisé</span>' : ''}<img id="fi-img" src="${esc(rel(photo0))}"${srcs(photo0, '(max-width:860px) 92vw, 600px')} alt="${esc(p.nom + (coul[0] ? ' – ' + coul[0].nom : ''))}" width="1040" height="600"></div>
     <div class="fi-body">
       <p class="fi-kind">${esc(p.type)}</p>
       <h1>${esc(p.nom)}</h1>
@@ -514,6 +523,15 @@ const garder = new Set(['produit.css', 'produit.js']);
 fs.readdirSync(DOSSIER).forEach(f => { if (f.endsWith('.html') && !garder.has(f)) fs.unlinkSync(path.join(DOSSIER, f)); });
 TOUS.forEach(p => fs.writeFileSync(path.join(DOSSIER, p._s + '.html'), pageProduit(p)));
 fs.writeFileSync(path.join(DOSSIER, 'index.html'), pageListe());
+// Liste des versions légères pour la page d'accueil (lue par son script)
+{
+  const pi = path.join(RACINE, 'index.html'); let h = fs.readFileSync(pi, 'utf8');
+  const lst = {}; for (const k in IMGV) if (fs.existsSync(path.join(RACINE, k))) lst[k] = [IMGV[k].W].concat(IMGV[k].v.map(x => x[0]));
+  const bloc = '<script id="imgv">window.IMGV=' + JSON.stringify(lst) + ';</script>';
+  if (/<script id="imgv">[\s\S]*?<\/script>/.test(h)) h = h.replace(/<script id="imgv">[\s\S]*?<\/script>/, () => bloc);
+  else h = h.replace('</head>', () => bloc + '\n</head>');
+  fs.writeFileSync(pi, h);
+}
 if (SERIE17.length) fs.writeFileSync(path.join(RACINE, 'redmi-note-17-kenitra.html'), pageNote17());
 const DG = path.join(RACINE, 'kenitra'); fs.mkdirSync(DG, { recursive: true });
 fs.readdirSync(DG).forEach(f => fs.unlinkSync(path.join(DG, f)));

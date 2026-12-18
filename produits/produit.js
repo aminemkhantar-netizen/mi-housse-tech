@@ -25,7 +25,7 @@
   function prix() { var v = D.versions[S.v]; return (v && v.prix) || D.prix || 0; }
   function maj() {
     var c = D.couleurs[S.c], v = D.versions[S.v];
-    if (c) { if (c.photo) $('fi-img').src = '/' + c.photo.replace(/^\/+/, ''); $('fi-img').alt = D.nom + ' – ' + c.nom; $('fi-cn').textContent = c.nom; }
+    if (c) { if (c.photo) { $('fi-img').removeAttribute('srcset'); } if (c.photo) $('fi-img').src = '/' + c.photo.replace(/^\/+/, ''); $('fi-img').alt = D.nom + ' – ' + c.nom; $('fi-cn').textContent = c.nom; }
     [].forEach.call(document.querySelectorAll('#fi-sw button'), function (b, i) { b.classList.toggle('on', i === S.c); });
     [].forEach.call(document.querySelectorAll('#fi-vers button'), function (b, i) { b.classList.toggle('on', i === S.v); });
     var p = prix(); $('fi-price').textContent = p ? dh(p) : 'Prix sur demande';

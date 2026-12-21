@@ -252,7 +252,7 @@ function pageProduit(p) {
     ${(p.fiche || []).length ? `<h2>Caractéristiques</h2><table class="specs"><tbody>${p.fiche.map(l => { const i = String(l).indexOf('|'); return i > 0 ? `<tr><th>${esc(l.slice(0, i).trim())}</th><td>${esc(l.slice(i + 1).trim())}</td></tr>` : ''; }).join('')}</tbody></table>` : ''}
     ${/^REDMI Note 17\b/i.test(p.nom) ? '<p><a href="/redmi-note-17-kenitra.html"><b>Comparer toute la série Redmi Note 17 à Kénitra →</b></a></p>' : ''}
     ${GUIDES[r[0]] ? `<p><a href="/kenitra/${GUIDES[r[0]][0]}.html"><b>Voir tous nos ${esc(GUIDES[r[0]][2])} Xiaomi à Kénitra →</b></a></p>` : ''}
-    <div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div>
+    <div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert du lundi au samedi de 10h à 20h, le vendredi de 16h à 20h. Fermé le dimanche.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div>
   </section>
 
   ${proches.length ? `<section class="more"><h2>Vous aimerez aussi</h2><div class="grid">${proches.map(carte).join('')}</div><p class="all"><a class="pill" href="/produits/#${r[0]}">Tout le rayon ${esc(r[1])} →</a></p></section>` : ''}
@@ -291,7 +291,7 @@ function pageNote17() {
     ['Où acheter le Redmi Note 17 à Kénitra ?', 'Chez Mi Housse Tech (Store Xiaomi Kénitra), revendeur agréé Xiaomi, au centre commercial City Center, avenue Mohammed V. Vous pouvez aussi commander en ligne sur mihoussetech.com ou sur WhatsApp au 06 43 74 58 42.'],
     ['Quel est le prix du Redmi Note 17 au Maroc ?', `La série Redmi Note 17 commence à ${dh(min)} chez Mi Housse Tech. ` + s.map(p => `${p.nom} : dès ${dh(prixMin(p))}`).join(' · ') + '.'],
     ['Le Redmi Note 17 est-il original et garanti ?', 'Oui. Tous nos téléphones sont 100 % originaux et vendus avec la garantie officielle Xiaomi. Le service après-vente se fait dans notre boutique à Kénitra.'],
-    ['Quels sont les horaires de la boutique ?', 'Nous sommes ouverts tous les jours de 10h à 20h, et le vendredi de 16h30 à 20h.']
+    ['Quels sont les horaires de la boutique ?', 'Nous sommes ouverts du lundi au samedi de 10h à 20h, et le vendredi de 16h à 20h. La boutique est fermée le dimanche.']
   ];
   const ld = [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) },
@@ -325,7 +325,7 @@ function pageNote17() {
   <section><h2>Pourquoi l'acheter chez nous</h2>
     <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
   </section>
-  <section><div class="shop"><div><b>Venez l'essayer en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
+  <section><div class="shop"><div><b>Venez l'essayer en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert du lundi au samedi de 10h à 20h, le vendredi de 16h à 20h. Fermé le dimanche.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
   <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
 </main>
 ` + pied();
@@ -361,7 +361,7 @@ function pageGuide(k) {
     [`Où acheter des ${g[2]} Xiaomi à Kénitra ?`, 'Chez Mi Housse Tech (Store Xiaomi Kénitra), revendeur agréé Xiaomi, au centre commercial City Center, avenue Mohammed V. Vous pouvez aussi commander en ligne sur mihoussetech.com ou sur WhatsApp au 06 43 74 58 42.'],
     min ? [`Quels sont les prix ?`, `Nos ${g[2]} Xiaomi vont de ${dh(min)} à ${dh(max)}. Le prix de chaque version est indiqué dans le tableau de cette page et sur la page de chaque produit.`] : null,
     ['Les produits sont-ils originaux et garantis ?', 'Oui. Mi Housse Tech est revendeur agréé Xiaomi : tous les produits sont originaux et vendus avec la garantie officielle Xiaomi. Le service après-vente se fait dans notre boutique à Kénitra.'],
-    ['Quels sont les horaires de la boutique ?', 'Nous sommes ouverts tous les jours de 10h à 20h, et le vendredi de 16h30 à 20h.']
+    ['Quels sont les horaires de la boutique ?', 'Nous sommes ouverts du lundi au samedi de 10h à 20h, et le vendredi de 16h à 20h. La boutique est fermée le dimanche.']
   ].filter(Boolean);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) },
@@ -397,7 +397,7 @@ function pageGuide(k) {
   <section><h2>Pourquoi acheter chez nous</h2>
     <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
   </section>
-  <section><div class="shop"><div><b>Venez les voir en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
+  <section><div class="shop"><div><b>Venez les voir en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert du lundi au samedi de 10h à 20h, le vendredi de 16h à 20h. Fermé le dimanche.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
   <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
   <section><h2>Nos autres rayons à Kénitra</h2><div class="autres">${Object.keys(GUIDES).filter(x => x !== k && PAR[x] && PAR[x].length).map(x => `<a class="pill" href="/kenitra/${GUIDES[x][0]}.html">${esc(GUIDES[x][1])}</a>`).join('')}</div></section>
 </main>
@@ -513,7 +513,7 @@ function pagePrix(g) {
   ${comp}
   <section><h2>Lequel choisir ?</h2><ul class="choix">${choix.map(c => { const p = s.find(x => x.nom === c[1]); return `<li><b>${esc(c[0])}</b><a href="/produits/${p._s}.html">${esc(c[1])}</a> (dès ${dh(prixMin(p))}) : ${esc(c[2])}</li>`; }).join('')}</ul></section>
   <section><h2>Les modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
-  <section><div class="shop"><div><b>Venez les essayer en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, je suis intéressé par les ' + g.nom)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></section>
+  <section><div class="shop"><div><b>Venez les essayer en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert du lundi au samedi de 10h à 20h, le vendredi de 16h à 20h. Fermé le dimanche.</span></div><a class="btn btn-ink" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, je suis intéressé par les ' + g.nom)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></section>
   <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
   <section><h2>Autres comparatifs de prix</h2><div class="autres">${PRIX.filter(x => x !== g).map(x => `<a class="pill" href="/prix/${x.s}.html">Prix ${esc(x.titreCourt)} au Maroc</a>`).join('')}<a class="pill" href="/produits/">Tous nos produits</a></div></section>
 </main>

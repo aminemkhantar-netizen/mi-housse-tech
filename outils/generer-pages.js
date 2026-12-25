@@ -296,9 +296,34 @@ function pageListe() {
 // ---------- Page guide « Redmi Note 17 à Kénitra » ----------
 const SERIE17 = TOUS.filter(p => /^REDMI Note 17\b/i.test(p.nom));
 const URL17 = SITE + '/redmi-note-17-kenitra.html';
+// Tableau « 4 modèles côte à côte », rempli depuis les fiches produits : [ligne, champ de la fiche, valeur courte]
+const COMPARE17 = [
+  ['Réseau', 'Réseau', x => x],
+  ['Écran', 'Écran', x => (x.match(/[\d,]+″/) || [x])[0]],
+  ['Luminosité de l\'écran', 'Écran', x => (x.match(/\d+ nits/) || ['–'])[0]],
+  ['Définition', 'Résolution', x => x.replace(/\s*\(.*/, '')],
+  ['Batterie', 'Batterie', x => x.replace(/\s*\(.*/, '')],
+  ['Recharge', 'Recharge', x => (x.match(/\d+ W/) || [x])[0]],
+  ['Photo', 'Appareil photo arrière', x => x.replace(/\s*\+.*/, '').replace(/\s*\(OIS\)/, '')],
+  ['Ultra grand-angle', 'Appareil photo arrière', x => (x.match(/ultra grand-angle (\d+ MP)/) || [0, 'Non'])[1]],
+  ['Vidéo', 'Vidéo', x => x.split(' ')[0]],
+  ['Caméra avant', 'Caméra avant', x => x],
+  ['Résistance à l\'eau', 'Étanchéité', x => /IP68/.test(x) ? 'IP68' : x],
+  ['Processeur', 'Processeur', x => x.replace(/\s*\(.*/, '')],
+  ['Poids', 'Dimensions / Poids', x => (x.match(/[\d,]+ g/) || ['–'])[0]]
+];
+function comparatif17(s) {
+  const champ = (p, c) => ((p.fiche || []).find(l => l.split('|')[0] === c) || '|').split('|').slice(1).join('|').trim();
+  const insec = x => esc(x).replace(/(\d) (nits|mAh|W|MP|g)\b/g, '$1&nbsp;$2');
+  return `<section><h2>Les ${s.length} modèles côte à côte</h2><table class="cmp"><thead><tr>${s.map(p => `<th scope="col"><a href="/produits/${p._s}.html">${p.photo ? `<img src="${esc(rel(p.photo))}"${srcs(p.photo, '90px')} alt="" loading="lazy">` : ''}<b>${esc(p.nom.replace(/^REDMI /i, ''))}</b></a><small>dès ${dh(prixMin(p))}</small></th>`).join('')}</tr></thead>${COMPARE17.map(([nom, c, court]) => {
+    const v = s.map(p => { const x = champ(p, c); return x ? court(x) : '–'; });
+    return `<tbody><tr class="l"><th colspan="${s.length}" scope="rowgroup">${esc(nom)}</th></tr><tr>${v.map(x => `<td>${insec(x)}</td>`).join('')}</tr></tbody>`;
+  }).join('')}</table></section>`;
+}
 function pageNote17() {
   const s = SERIE17;
   const min = Math.min.apply(null, s.map(prixMin).filter(Boolean));
+  const choix = PRIX[0].choix.map(c => [c[0], s.find(p => p.nom === c[1] && p.statut !== 'epuise'), c[2]]).filter(c => c[1]);
   const lignes = [];
   s.forEach(p => {
     const v = (p.versions || []).filter(x => x.nom && num(x.prix));
@@ -329,13 +354,25 @@ function pageNote17() {
 .faq details{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0}
 .faq summary{cursor:pointer;font-weight:600}.faq p{margin:10px 0 0}
 .guide section{margin:38px 0}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;list-style:none}
+.choix li{background:#fff;border-radius:16px;padding:16px 18px}.choix b{display:block;margin-bottom:4px}.choix a{text-decoration:underline}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;margin-top:14px;text-align:center}
+.cmp thead th{position:sticky;top:58px;z-index:2;background:#fff;padding:12px 6px;border-bottom:1px solid #ddd;vertical-align:top;font-weight:400}
+.cmp thead th:first-child{border-top-left-radius:18px}.cmp thead th:last-child{border-top-right-radius:18px}
+.cmp img{display:block;width:100%;height:70px;object-fit:contain;background:#f5f5f7;border-radius:10px;margin-bottom:6px}
+.cmp b{display:block;font-size:15px;line-height:1.2;text-decoration:underline}.cmp small{display:block;margin-top:4px;font-size:13px}
+.cmp .l th{padding:12px 6px 2px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.cmp td{padding:2px 6px 12px;font-size:15px;font-weight:600;border-bottom:1px solid #eee;vertical-align:top}
+.cmp tbody:last-child td{border-bottom:0}
+@media(max-width:600px){.cmp img{height:48px}.cmp b{font-size:13px}.cmp small{font-size:12px}.cmp td{font-size:13px;padding:2px 4px 10px}.cmp thead th{padding:10px 4px}}
 @media(max-width:600px){.tab{font-size:13px}.tab th,.tab td{padding:9px}}
 </style>
 <main class="wrap guide">
   <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>Redmi Note 17 à Kénitra</span></nav>
   <h1>Redmi Note 17 <em>à Kénitra</em></h1>
   <p class="sub">Toute la série REDMI Note 17 est disponible chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra, à partir de <b>${dh(min)}</b>. Téléphones 100 % originaux, garantie officielle Xiaomi, disponibles en boutique au centre commercial City Center, avenue Mohammed V.</p>
-  <section><h2>Les 4 modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
+  ${comparatif17(s)}
+  ${choix.length > 1 ? `<section><h2>Lequel choisir ?</h2><ul class="choix">${choix.map(([b, p, y]) => `<li><b>${esc(b)}</b><a href="/produits/${p._s}.html">${esc(p.nom)}</a> <span style="white-space:nowrap">(dès ${dh(prixMin(p))})</span> : ${esc(y)}</li>`).join('')}</ul></section>` : ''}
   <section><h2>Prix de chaque version</h2>
     <table class="tab"><thead><tr><th>Modèle</th><th>Version</th><th>Prix</th><th>Stock</th></tr></thead><tbody>${lignes.join('')}</tbody></table>
     <p class="sub">Prix en dirhams, mis à jour avec notre catalogue.</p>

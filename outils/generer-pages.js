@@ -207,8 +207,8 @@ function pageProduit(p) {
   const coul = (p.couleurs || []).filter(c => c.nom);
   const vers = (p.versions || []).filter(v => v.nom);
   const photo0 = (coul[0] && coul[0].photo) || p.photo;
-  const resume = presentation(p)[0]; // texte court affiché au-dessus des caractéristiques, et repris tel quel pour Google
-  const sousTableau = ['televiseurs', 'mobilite'].includes(r[0]) && (p.fiche || []).length > 0; // téléviseurs et trottinettes : texte placé sous le tableau
+  const resume = presentation(p)[0]; // texte court affiché sous les caractéristiques, et repris tel quel pour Google
+  const sousTableau = (p.fiche || []).length > 0; // texte placé sous le tableau des caractéristiques
   const prixTxt = pmin ? (pmax > pmin ? 'dès ' + dh(pmin) : dh(pmin)) : '';
   const titre = pmin ? court(`${p.nom} – Prix au Maroc | Mi Housse Tech Kénitra`, `${p.nom} – Prix au Maroc | Mi Housse Tech`, `${p.nom} – Prix au Maroc | Kénitra`, `${p.nom} – Prix au Maroc`, `${p.nom} – Prix Maroc`, p.nom) : court(`${p.nom} | Mi Housse Tech Kénitra`, `${p.nom} | Mi Housse Tech`, p.nom);
   const desc = `${p.nom}${prixTxt ? ' ' + prixTxt : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra. Produit original, garantie officielle, SAV à Kénitra.`;

@@ -83,6 +83,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 
 .shop b { display: block; margin-bottom: 2px; }
 .shop span { color: var(--muted); font-size: 14px; }
 .shop .btn { padding: 11px 18px; font-size: 14px; }
+.shop-b { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Cartes */
 .more { padding: 40px 0 20px; }

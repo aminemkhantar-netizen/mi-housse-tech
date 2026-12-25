@@ -363,12 +363,32 @@ const GUIDES = {
   aspirateurs: ['aspirateurs-xiaomi-kenitra', 'Aspirateurs Xiaomi', 'aspirateurs'],
   mobilite: ['trottinettes-xiaomi-kenitra', 'Trottinettes électriques Xiaomi', 'trottinettes']
 };
+// Aide au choix propre à chaque rayon, d'après les fiches produits : [besoin, nom exact du produit, raison].
+// Un produit retiré du catalogue ou épuisé n'est plus proposé ; le prix vient toujours du catalogue.
+const AIDES = {
+  mobilite: {
+    choix: [
+      ['Petit budget', 'Xiaomi Electric Scooter 4 Lite (2e gén.)', 'pliable, avec un double freinage et l\'appli Xiaomi Home.'],
+      ['Petits trajets en ville', 'Xiaomi Electric Scooter 6 Lite', 'jusqu\'à 25 km d\'autonomie, pour environ 18 kg à porter.'],
+      ['Trajets de tous les jours', 'Xiaomi Electric Scooter 6', 'jusqu\'à 45 km, avec des suspensions avant et arrière.'],
+      ['Longs trajets et routes abîmées', 'Xiaomi Electric Scooter 6 Pro', 'jusqu\'à 70 km, des pneus tout-terrain de 12 pouces et des pentes jusqu\'à 22 %.'],
+      ['Le plus de puissance', 'Xiaomi Electric Scooter 6 Ultra', '1200 W en pointe et jusqu\'à 75 km. Elle pèse 33,7 kg : évitez les escaliers.']
+    ],
+    faq: [
+      ['Quelle est la vitesse maximale ?', '25 km/h sur les modèles 6 Lite, 6 Pro et 6 Ultra. Pour les autres modèles, demandez-nous la fiche sur WhatsApp.'],
+      ['Quel poids la trottinette peut-elle porter ?', 'Jusqu\'à 100 kg pour la 6 Lite, 120 kg pour la 6 et la 6 Pro, et 140 kg pour la 6 Ultra.'],
+      ['L\'autonomie annoncée est-elle réelle ?', 'C\'est un maximum. Votre poids, les pentes, le vent et la vitesse la réduisent. Choisissez un modèle qui dépasse nettement votre trajet aller-retour.']
+    ]
+  }
+};
 function urlGuide(k) { return `${SITE}/kenitra/${GUIDES[k][0]}.html`; }
 function pageGuide(k) {
   const g = GUIDES[k], r = RAYONS.find(x => x[0] === k), s = PAR[k], url = urlGuide(k);
   const dispos = s.filter(p => p.statut !== 'epuise'), base = dispos.length ? dispos : s;
   const prix = base.map(prixMin).filter(Boolean), min = prix.length ? Math.min.apply(null, prix) : 0, max = prix.length ? Math.max.apply(null, base.map(prixMax).filter(Boolean)) : 0;
   const dispo = s.filter(p => p.statut !== 'epuise').length;
+  const aide = AIDES[k] || { choix: [], faq: [] };
+  const choix = aide.choix.map(c => [c[0], dispos.find(p => p.nom === c[1]), c[2]]).filter(c => c[1]);
   const lignes = [];
   s.forEach(p => {
     const v = (p.versions || []).filter(x => x.nom && num(x.prix));
@@ -376,6 +396,7 @@ function pageGuide(k) {
     rows.forEach((x, i) => lignes.push(`<tr>${i === 0 ? `<th rowspan="${rows.length}"><a href="/produits/${p._s}.html">${esc(p.nom)}</a></th>` : ''}<td>${esc(x.nom)}</td><td class="n">${num(x.prix) ? dh(num(x.prix)) : 'Sur demande'}</td><td>${p.statut === 'epuise' ? 'Épuisé' : 'Disponible'}</td></tr>`));
   });
   const faq = [
+    ...aide.faq,
     [`Où acheter des ${g[2]} Xiaomi à Kénitra ?`, 'Chez Mi Housse Tech (Store Xiaomi Kénitra), revendeur agréé Xiaomi, au centre commercial City Center, avenue Mohammed V. Vous pouvez aussi commander en ligne sur mihoussetech.com ou sur WhatsApp au 06 43 74 58 42.'],
     min ? [`Quels sont les prix ?`, `Nos ${g[2]} Xiaomi vont de ${dh(min)} à ${dh(max)}. Le prix de chaque version est indiqué dans le tableau de cette page et sur la page de chaque produit.`] : null,
     ['Les produits sont-ils originaux et garantis ?', 'Oui. Mi Housse Tech est revendeur agréé Xiaomi : tous les produits sont originaux et vendus avec la garantie officielle Xiaomi. Le service après-vente se fait dans notre boutique à Kénitra.'],
@@ -400,6 +421,8 @@ function pageGuide(k) {
 .faq details{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0}
 .faq summary{cursor:pointer;font-weight:600}.faq p{margin:10px 0 0}
 .guide section{margin:38px 0}.autres{display:flex;flex-wrap:wrap;gap:8px}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;list-style:none}
+.choix li{background:#fff;border-radius:16px;padding:16px 18px}.choix b{display:block;margin-bottom:4px}.choix a{text-decoration:underline}
 @media(max-width:600px){.tab{font-size:13px}.tab th,.tab td{padding:9px}}
 </style>
 <main class="wrap guide">
@@ -408,6 +431,7 @@ function pageGuide(k) {
   <p class="sub">${s.length} modèles${dispo < s.length ? ` (${dispo} disponibles)` : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra${min ? `, à partir de <b>${dh(min)}</b>` : ''}. ${esc(r[2])} Produits 100 % originaux, garantie officielle Xiaomi, disponibles en boutique au centre commercial City Center, avenue Mohammed V.</p>
   ${PRIX.filter(g => g.liste.some(p => p._r[0] === k)).length ? `<p class="autres" style="display:flex;flex-wrap:wrap;gap:8px">${PRIX.filter(g => g.liste.some(p => p._r[0] === k)).map(g => `<a class="pill" href="/prix/${g.s}.html">Prix ${esc(g.titreCourt)} au Maroc →</a>`).join('')}</p>` : ''}
   <section><h2>Nos modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
+  ${choix.length > 1 ? `<section><h2>Comment choisir ?</h2><ul class="choix">${choix.map(c => `<li><b>${esc(c[0])}</b><a href="/produits/${c[1]._s}.html">${esc(c[1].nom)}</a>${prixMin(c[1]) ? ` <span style="white-space:nowrap">(${prixMax(c[1]) > prixMin(c[1]) ? 'dès ' : ''}${dh(prixMin(c[1]))})</span>` : ''} : ${esc(c[2])}</li>`).join('')}</ul></section>` : ''}
   <section><h2>Prix de chaque version</h2>
     <table class="tab"><thead><tr><th>Modèle</th><th>Version</th><th>Prix</th><th>Stock</th></tr></thead><tbody>${lignes.join('')}</tbody></table>
     <p class="sub">Prix en dirhams, mis à jour avec notre catalogue.</p>

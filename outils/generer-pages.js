@@ -76,16 +76,23 @@ RAYONS.forEach(r => {
 function conseil(p) {
   const r = p._r[0], n = p.nom;
   if (r === 'televiseurs') {
+    if (/box/i.test(p.type)) return 'Avant l’achat, vérifiez que votre téléviseur a une prise HDMI libre. Nous pouvons vous montrer la mise en route en boutique.';
+    if (/projecteur/i.test(p.type)) return 'Pour choisir un vidéoprojecteur, regardez la distance entre l’appareil et le mur, et la lumière de la pièce. Décrivez-nous votre salon, nous vous conseillons.';
     const m = n.match(/\b(32|43|50|55|65|75|85|98|100)\b/);
     if (m) {
-      const po = +m[1], d1 = (po * 2.54 * 1.2 / 100).toFixed(1).replace('.', ','), d2 = (po * 2.54 * 1.6 / 100).toFixed(1).replace('.', ',');
-      return `Quelle distance pour un écran de ${po} pouces ? Pour une image 4K confortable, placez-vous à environ ${d1} à ${d2} mètres de l'écran. Venez comparer les tailles en boutique avant de choisir : nos téléviseurs Xiaomi sont exposés au City Center.`;
+      // Distance selon la définition écrite dans la fiche : la 4K permet de s'asseoir plus près
+      const uhd = (p.fiche || []).some(l => /^Résolution\s*\|.*4K/i.test(l)), po = +m[1];
+      const d = k => (po * 2.54 * k / 100).toFixed(1).replace('.', ',');
+      return `Quelle distance pour un écran de ${po} pouces ? ${uhd ? 'Pour une image 4K confortable' : 'Pour une image confortable'}, placez-vous à environ ${uhd ? d(1.2) : d(1.6)} à ${uhd ? d(1.6) : d(2.5)} mètres de l'écran. Venez comparer les tailles en boutique avant de choisir : nos téléviseurs Xiaomi sont exposés au City Center.`;
     }
     return 'Venez comparer les tailles et la qualité d’image en boutique : nos téléviseurs Xiaomi sont exposés au City Center.';
   }
   if (r === 'smartphones') return `Avant d'acheter votre ${n}, venez le prendre en main en boutique : nous vous aidons à transférer vos contacts et vos photos depuis votre ancien téléphone, et à choisir la bonne capacité de stockage.`;
+  if (r === 'tablettes' && /stylet/i.test(p.type)) return 'Avant l’achat, donnez-nous le modèle exact de votre tablette : nous vérifions avec vous que le stylet est compatible.';
   if (r === 'tablettes') return `La ${n} se prête aussi bien aux cours en ligne qu'au travail et aux films. Demandez-nous conseil pour choisir la capacité et les accessoires (stylet, clavier, coque).`;
-  if (r === 'objets') return `Le ${n} se connecte à votre téléphone Android ou iPhone. Nous pouvons vous aider à le jumeler et à le configurer directement en boutique.`;
+  if (r === 'objets' && /batterie/i.test(p.type)) return 'Dites-nous quels appareils vous voulez recharger : nous vérifions avec vous la puissance et le câble adaptés.';
+  if (r === 'objets' && /traceur/i.test(p.type)) return 'Dites-nous quel téléphone vous utilisez : nous vérifions la compatibilité et vous montrons comment configurer le traceur en boutique.';
+  if (r === 'objets') return `${/montre/i.test(p.type) ? 'La' : /casque/i.test(p.type) ? 'Le casque' : 'Les'} ${n} se ${/couteurs/i.test(p.type) ? 'connectent' : 'connecte'} à votre téléphone Android ou iPhone. Nous pouvons vous aider à faire le jumelage et la configuration directement en boutique.`;
   if (r === 'ecrans') return `L'écran ${n} convient au bureau comme au jeu selon le modèle. Vérifiez avec nous les ports de votre ordinateur ou de votre console avant l'achat : nous vous indiquons le câble adapté.`;
   if (r === 'securite') return `La caméra ${n} se pilote depuis l'application Xiaomi Home : vous voyez votre maison ou votre commerce en direct sur votre téléphone. Nous vous aidons à l'installer et à la connecter au Wi-Fi.`;
   if (r === 'purificateurs') return `Pour bien choisir un purificateur d'air, comptez la surface de la pièce à traiter : dites-nous la taille de votre salon ou de votre chambre, nous vous orientons vers le bon modèle.`;

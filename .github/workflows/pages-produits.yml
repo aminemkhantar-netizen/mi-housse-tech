@@ -1,10 +1,12 @@
 # Recrée les pages produits (produits/*.html) et sitemap.xml
-# à chaque modification du catalogue depuis l'espace admin.
+# à chaque modification du catalogue depuis l'espace admin, et le 1er de chaque mois.
 name: Pages produits
 on:
   push:
     branches: [main]
     paths: ['data/**', 'outils/**', 'produits/produit.*']
+  schedule:
+    - cron: '17 3 1 * *' # le 1er de chaque mois : met à jour le mois dans les titres des pages prix
   workflow_dispatch:
 permissions:
   contents: write

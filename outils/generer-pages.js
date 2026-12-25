@@ -344,7 +344,7 @@ function pageNote17() {
     <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
   </section>
   <section><div class="shop"><div><b>Demandez la disponibilité avant de venir</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><div class="shop-b"><a class="btn btn-ink" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, je voudrais connaître la disponibilité pour ' + 'les Redmi Note 17' + '. Modèle : ')}" target="_blank" rel="noopener">Demander la disponibilité</a>${ITINERAIRE}</div></div></section>
-  <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
+  <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0]).replace(/ \?$/, '&nbsp;?')}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
 </main>
 ` + pied();
 }
@@ -426,6 +426,18 @@ const AIDES = {
   }
 };
 function urlGuide(k) { return `${SITE}/kenitra/${GUIDES[k][0]}.html`; }
+// Vignettes des autres rayons : photo, nom court et premier prix (un produit disponible de préférence)
+const NOMS_COURTS = { objets: 'Montres et écouteurs', securite: 'Caméras' };
+// Produits à ne pas compter dans le « Dès … » : un accessoire ne doit pas fixer le prix d'une télé ou d'une montre
+const HORS_PRIX = { televiseurs: /TV Box|Projector/i, objets: /Power Bank|Tag\b/i };
+function autresRayons(k) {
+  const tuile = (href, nom, sous, photo) => `<a href="${href}"><span class="ph">${photo ? `<img src="${esc(rel(photo))}"${srcs(photo, '56px')} alt="" loading="lazy">` : '→'}</span><span><b>${esc(nom)}</b><small>${esc(sous)}</small></span></a>`;
+  return `<div class="rayons">${Object.keys(GUIDES).filter(x => x !== k && PAR[x] && PAR[x].length).map(x => {
+    const t = PAR[x].filter(p => !(HORS_PRIX[x] && HORS_PRIX[x].test(p.nom))), d = (t.length ? t : PAR[x]).filter(p => p.statut !== 'epuise'), l = d.length ? d : PAR[x], px = l.map(prixMin).filter(Boolean);
+    const p = l.find(p => /\.webp$/i.test(p.photo || '')) || l.find(p => p.photo) || {};
+    return tuile(`/kenitra/${GUIDES[x][0]}.html`, NOMS_COURTS[x] || RAYONS.find(r => r[0] === x)[1], px.length ? 'Dès ' + dh(Math.min.apply(null, px)) : 'Voir le rayon', p.photo);
+  }).join('')}${tuile('/produits/', 'Tous nos produits', 'Catalogue')}</div>`;
+}
 function pageGuide(k) {
   const g = GUIDES[k], r = RAYONS.find(x => x[0] === k), s = PAR[k], url = urlGuide(k);
   const dispos = s.filter(p => p.statut !== 'epuise'), base = dispos.length ? dispos : s;
@@ -484,8 +496,8 @@ function pageGuide(k) {
     <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
   </section>
   <section><div class="shop"><div><b>Demandez la disponibilité avant de venir</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><div class="shop-b"><a class="btn btn-ink" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, je voudrais connaître la disponibilité pour ' + 'les ' + GUIDES[k][2] + ' Xiaomi' + '. Modèle : ')}" target="_blank" rel="noopener">Demander la disponibilité</a>${ITINERAIRE}</div></div></section>
-  <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
-  <section><h2>Nos autres rayons à Kénitra</h2><div class="autres">${Object.keys(GUIDES).filter(x => x !== k && PAR[x] && PAR[x].length).map(x => `<a class="pill" href="/kenitra/${GUIDES[x][0]}.html">${esc(GUIDES[x][1])}</a>`).join('')}</div></section>
+  <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0]).replace(/ \?$/, '&nbsp;?')}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
+  <section><h2>Nos autres rayons à Kénitra</h2>${autresRayons(k)}</section>
 </main>
 ` + pied();
 }
@@ -600,7 +612,7 @@ function pagePrix(g) {
   <section><h2>Lequel choisir ?</h2><ul class="choix">${choix.map(c => { const p = s.find(x => x.nom === c[1]); return `<li><b>${esc(c[0])}</b><a href="/produits/${p._s}.html">${esc(c[1])}</a> (dès ${dh(prixMin(p))}) : ${esc(c[2])}</li>`; }).join('')}</ul></section>
   <section><h2>Les modèles</h2><div class="grid">${s.map(carte).join('')}</div></section>
   <section><div class="shop"><div><b>Demandez la disponibilité avant de venir</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><div class="shop-b"><a class="btn btn-ink" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, je voudrais connaître la disponibilité pour ' + 'les ' + g.nom + '. Modèle : ')}" target="_blank" rel="noopener">Demander la disponibilité</a>${ITINERAIRE}</div></div></section>
-  <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
+  <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0]).replace(/ \?$/, '&nbsp;?')}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
   <section><h2>Autres comparatifs de prix</h2><div class="autres">${PRIX.filter(x => x !== g).map(x => `<a class="pill" href="/prix/${x.s}.html">Prix ${esc(x.titreCourt)} au Maroc</a>`).join('')}<a class="pill" href="/produits/">Tous nos produits</a></div></section>
 </main>
 ` + pied();

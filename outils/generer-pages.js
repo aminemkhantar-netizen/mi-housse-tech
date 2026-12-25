@@ -366,6 +366,50 @@ const GUIDES = {
 // Aide au choix propre à chaque rayon, d'après les fiches produits : [besoin, nom exact du produit, raison].
 // Un produit retiré du catalogue ou épuisé n'est plus proposé ; le prix vient toujours du catalogue.
 const AIDES = {
+  smartphones: {
+    choix: [
+      ['Petit budget', 'REDMI A7 Pro', 'écran de 6,9 pouces et batterie de 6000 mAh, pour les appels, WhatsApp et les vidéos.'],
+      ['Tous les jours', 'REDMI Note 15', 'écran AMOLED, photo 108 MP et batterie de 6000 mAh.'],
+      ['La 5G à prix doux', 'REDMI Note 17 5G', 'un grand écran AMOLED de 6,99 pouces et une batterie de 7700 mAh.'],
+      ['Les photos', 'REDMI Note 15 Pro', 'capteur de 200 MP stabilisé et ultra grand-angle. Il est en 4G.'],
+      ['La plus grosse batterie', 'REDMI Note 17 Pro Max 5G', '10 000 mAh, avec une recharge de 100 W.'],
+      ['Le zoom et la puissance', 'Xiaomi 17T', 'téléobjectif périscope de 50 MP, optique Leica et 12 Go de mémoire.']
+    ],
+    faq: [
+      ['4G ou 5G, que choisir ?', 'La 4G suffit pour WhatsApp, les réseaux sociaux et les vidéos. Prenez la 5G si vous téléchargez beaucoup et si vous comptez garder le téléphone plusieurs années. Vérifiez que votre opérateur et votre quartier sont couverts.'],
+      ['128, 256 ou 512 Go de stockage ?', '128 Go suffisent pour un usage simple. Avec beaucoup de photos, de vidéos et de jeux, prenez 256 Go. 512 Go servent surtout si vous filmez souvent.'],
+      ['Mes données peuvent-elles être transférées ?', 'Oui. Apportez votre ancien téléphone en boutique : nous vous aidons à transférer vos contacts, vos photos et vos applications.']
+    ]
+  },
+  televiseurs: {
+    choix: [
+      ['Chambre ou cuisine', 'Xiaomi TV A PRO 32 2026', '32 pouces, avec Google TV et Google Cast.'],
+      ['Petit salon', 'Xiaomi TV A 43 4K 2026', '43 pouces en 4K, avec Dolby Audio.'],
+      ['Salon familial', 'Xiaomi TV A 55 2026', '55 pouces en 4K, compatible Google Cast et AirPlay.'],
+      ['Des couleurs plus riches', 'Xiaomi TV A Pro 55 2026', 'écran QLED, qui couvre 94 % des couleurs du cinéma (DCI-P3).'],
+      ['Pièce lumineuse et jeux', 'Xiaomi TV S Mini LED 55 2026', 'jusqu\'à 1200 nits et un mode jeu à 120 Hz.'],
+      ['Comme au cinéma', 'Xiaomi TV Max 85 2025', '85 pouces, 144 Hz, Dolby Vision et Dolby Atmos.']
+    ],
+    faq: [
+      ['Quelle taille pour mon salon ?', 'En 4K, comptez entre 1,3 et 1,7 mètre de recul pour un 43 pouces, 1,7 et 2,2 mètres pour un 55 pouces, 2 et 2,6 mètres pour un 65 pouces, et 2,3 et 3 mètres pour un 75 pouces.'],
+      ['LED, QLED ou Mini LED, quelle différence ?', 'Le LED est le plus abordable. Le QLED affiche des couleurs plus riches. Le Mini LED est plus lumineux et donne des noirs plus profonds : il convient aux pièces claires, aux films et aux jeux.'],
+      ['Faut-il acheter un boîtier en plus ?', 'Non. Nos téléviseurs Xiaomi ont Google TV intégré : une connexion internet suffit pour les applications. Un boîtier TV Box sert à moderniser un ancien téléviseur avec une prise HDMI.']
+    ]
+  },
+  aspirateurs: {
+    choix: [
+      ['Petit budget', 'Xiaomi Robot Vacuum E5', 'il aspire et lave, et se commande depuis l\'appli Xiaomi Home.'],
+      ['Tous les jours', 'Xiaomi Robot Vacuum S40C', 'navigation laser et aspiration de 5000 Pa.'],
+      ['Le moins d\'entretien', 'Xiaomi Robot Vacuum X20+', 'sa station vide la poussière, lave et sèche les serpillières.'],
+      ['Les coins et le plus de puissance', 'Xiaomi Robot Vacuum H50 Pro', '15 000 Pa et deux bras extensibles pour les bords.'],
+      ['Nettoyer soi-même, même les liquides', 'Xiaomi Truclean W20 Wet Dry Vacuum', 'il aspire et lave en un passage, puis se nettoie sur sa base.']
+    ],
+    faq: [
+      ['À quoi sert la station ?', 'Elle vide la poussière du robot, puis lave et sèche ses serpillières. Sur les X20+ et H50 Pro, le sac à poussière dure jusqu\'à 75 jours. Sans station, vous videz le bac vous-même.'],
+      ['Que veut dire la puissance en Pa ?', 'C\'est la force d\'aspiration : plus le chiffre est élevé, plus le robot aspire fort. Nos robots vont de 2000 Pa pour le E5 à 15 000 Pa pour le H50 Pro.'],
+      ['Un robot suffit-il pour toute la maison ?', 'Il entretient les sols au quotidien, sur un seul étage à la fois. Pour les escaliers, les canapés et les gros nettoyages, gardez un aspirateur à main.']
+    ]
+  },
   mobilite: {
     choix: [
       ['Petit budget', 'Xiaomi Electric Scooter 4 Lite (2e gén.)', 'pliable, avec un double freinage et l\'appli Xiaomi Home.'],

@@ -657,23 +657,6 @@ function pagePrix(g) {
 ` + pied();
 }
 
-// ---------- Dates du plan du site ----------
-// La date d'une page ne change que si son contenu change : on compare la page écrite à celle d'avant,
-// sans tenir compte du numéro de version du style ni des dates affichées.
-const fichierDe = u => path.join(RACINE, u.slice(SITE.length + 1).replace(/\/$/, '/index.html'));
-const lire = f => { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return ''; } };
-const contenu = h => h.replace(/produit\.css\?v=\w+/g, '').replace(/\d{4}-\d{2}-\d{2}/g, '').replace(new RegExp('(\\d{1,2}(er)? )?(' + MOIS.join('|') + ') 20\\d\\d', 'g'), '').replace(/© 20\d\d/g, '');
-const AVANT = {};
-(lire(path.join(RACINE, 'sitemap.xml')).match(/<url>.*?<\/url>/g) || []).forEach(l => {
-  const u = (l.match(/<loc>(.*?)<\/loc>/) || [])[1];
-  if (u && u.startsWith(SITE + '/')) AVANT[u] = { date: (l.match(/<lastmod>(.*?)<\/lastmod>/) || [])[1], page: contenu(lire(fichierDe(u))) };
-});
-function lastmod(u) {
-  if (u === SITE + '/' || !/\/(produits|kenitra|prix)\/|redmi-note-17/.test(u)) return ''; // pages écrites à la main : pas de date sûre
-  const a = AVANT[u];
-  return `<lastmod>${a && a.date && a.page === contenu(lire(fichierDe(u))) ? a.date : DATE_ISO}</lastmod>`;
-}
-
 // ---------- Écriture ----------
 const DOSSIER = path.join(RACINE, 'produits');
 fs.mkdirSync(DOSSIER, { recursive: true });
@@ -703,7 +686,7 @@ const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.
   .concat(TOUS.map(p => [`${SITE}/produits/${p._s}.html`, 'weekly', '0.8']))
   .concat([[SITE + '/fidelite.html', 'monthly', '0.5'], [SITE + '/confidentialite.html', 'yearly', '0.3']]);
 fs.writeFileSync(path.join(RACINE, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  urls.map(u => `  <url><loc>${u[0]}</loc>${lastmod(u[0])}<changefreq>${u[1]}</changefreq><priority>${u[2]}</priority></url>`).join('\n') + '\n</urlset>\n');
+  urls.map(u => `  <url><loc>${u[0]}</loc><changefreq>${u[1]}</changefreq><priority>${u[2]}</priority></url>`).join('\n') + '\n</urlset>\n');
 
 // ---------- Flux produits pour Google Merchant Center ----------
 // Google relit https://mihoussetech.com/produits/flux-google.xml chaque jour :

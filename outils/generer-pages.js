@@ -72,6 +72,9 @@ RAYONS.forEach(r => {
   });
 });
 
+// Rayons sans modèle exposé en boutique : ne pas inviter à venir voir le produit, mais à demander la disponibilité
+const SANS_EXPO = new Set(['televiseurs']);
+
 // ---------- Conseil d'achat selon le rayon (aucune caractéristique inventée) ----------
 function conseil(p) {
   const r = p._r[0], n = p.nom;
@@ -83,9 +86,9 @@ function conseil(p) {
       // Distance selon la définition écrite dans la fiche : la 4K permet de s'asseoir plus près
       const uhd = (p.fiche || []).some(l => /^Résolution\s*\|.*4K/i.test(l)), po = +m[1];
       const d = k => (po * 2.54 * k / 100).toFixed(1).replace('.', ',');
-      return `Quelle distance pour un écran de ${po} pouces ? ${uhd ? 'Pour une image 4K confortable' : 'Pour une image confortable'}, placez-vous à environ ${uhd ? d(1.2) : d(1.6)} à ${uhd ? d(1.6) : d(2.5)} mètres de l'écran. Venez comparer les tailles en boutique avant de choisir : nos téléviseurs Xiaomi sont exposés au City Center.`;
+      return `Quelle distance pour un écran de ${po} pouces ? ${uhd ? 'Pour une image 4K confortable' : 'Pour une image confortable'}, placez-vous à environ ${uhd ? d(1.2) : d(1.6)} à ${uhd ? d(1.6) : d(2.5)} mètres de l'écran. Donnez-nous les mesures de votre salon sur WhatsApp : nous vous aidons à choisir la bonne taille.`;
     }
-    return 'Venez comparer les tailles et la qualité d’image en boutique : nos téléviseurs Xiaomi sont exposés au City Center.';
+    return 'Donnez-nous les mesures de votre salon sur WhatsApp : nous vous aidons à choisir la bonne taille.';
   }
   if (r === 'smartphones') return `Avant d'acheter votre ${n}, venez le prendre en main en boutique : nous vous aidons à transférer vos contacts et vos photos depuis votre ancien téléphone, et à choisir la bonne capacité de stockage.`;
   if (r === 'tablettes' && /stylet/i.test(p.type)) return 'Avant l’achat, donnez-nous le modèle exact de votre tablette : nous vérifions avec vous que le stylet est compatible.';
@@ -265,7 +268,7 @@ function pageProduit(p) {
     ${(p.fiche || []).length ? `<h2>Caractéristiques</h2><table class="specs"><tbody>${p.fiche.map(l => { const i = String(l).indexOf('|'); return i > 0 ? `<tr><th>${esc(l.slice(0, i).trim())}</th><td>${esc(l.slice(i + 1).trim())}</td></tr>` : ''; }).join('')}</tbody></table>` : ''}
     ${/^REDMI Note 17\b/i.test(p.nom) ? '<p><a href="/redmi-note-17-kenitra.html"><b>Comparer toute la série Redmi Note 17 à Kénitra →</b></a></p>' : ''}
     ${GUIDES[r[0]] ? `<p><a href="/kenitra/${GUIDES[r[0]][0]}.html"><b>Voir tous nos ${esc(GUIDES[r[0]][2])} Xiaomi à Kénitra →</b></a></p>` : ''}
-    <div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div>
+    ${SANS_EXPO.has(r[0]) ? `<div class="shop"><div><b>Ce modèle vous intéresse ?</b><span>Demandez la disponibilité sur WhatsApp avant de vous déplacer. Boutique au City Center, avenue Mohammed V, Kénitra.</span></div><a class="btn btn-ghost" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, est-ce que ce modèle est disponible : ' + p.nom + ' ?')}" target="_blank" rel="noopener">Demander la disponibilité</a></div>` : `<div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div>`}
   </section>
 
   ${proches.length ? `<section class="more"><h2>Vous aimerez aussi</h2><div class="grid">${proches.map(carte).join('')}</div><p class="all"><a class="pill" href="/produits/#${r[0]}">Tout le rayon ${esc(r[1])} →</a></p></section>` : ''}
@@ -410,7 +413,7 @@ function pageGuide(k) {
   <section><h2>Pourquoi acheter chez nous</h2>
     <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
   </section>
-  <section><div class="shop"><div><b>Venez les voir en boutique</b><span>Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
+  <section><div class="shop"><div><b>${SANS_EXPO.has(k) ? 'Demandez la disponibilité avant de venir' : 'Venez les voir en boutique'}</b><span>${SANS_EXPO.has(k) ? 'Écrivez-nous sur WhatsApp au 06 43 74 58 42. ' : ''}Centre commercial City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div></section>
   <section class="faq"><h2>Questions fréquentes</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
   <section><h2>Nos autres rayons à Kénitra</h2><div class="autres">${Object.keys(GUIDES).filter(x => x !== k && PAR[x] && PAR[x].length).map(x => `<a class="pill" href="/kenitra/${GUIDES[x][0]}.html">${esc(GUIDES[x][1])}</a>`).join('')}</div></section>
 </main>

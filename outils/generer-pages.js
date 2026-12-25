@@ -204,14 +204,14 @@ function pageProduit(p) {
   const coul = (p.couleurs || []).filter(c => c.nom);
   const vers = (p.versions || []).filter(v => v.nom);
   const photo0 = (coul[0] && coul[0].photo) || p.photo;
-  const textes = presentation(p);
+  const resume = presentation(p)[0]; // texte court affiché au-dessus des caractéristiques, et repris tel quel pour Google
   const prixTxt = pmin ? (pmax > pmin ? 'dès ' + dh(pmin) : dh(pmin)) : '';
   const titre = pmin ? court(`${p.nom} – Prix au Maroc | Mi Housse Tech Kénitra`, `${p.nom} – Prix au Maroc | Mi Housse Tech`, `${p.nom} – Prix au Maroc | Kénitra`, `${p.nom} – Prix au Maroc`, `${p.nom} – Prix Maroc`, p.nom) : court(`${p.nom} | Mi Housse Tech Kénitra`, `${p.nom} | Mi Housse Tech`, p.nom);
   const desc = `${p.nom}${prixTxt ? ' ' + prixTxt : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra. Produit original, garantie officielle, SAV à Kénitra.`;
   const images = [p.photo].concat(coul.map(c => c.photo)).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).map(abs);
   const produitLD = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.nom, image: images,
-    description: textes.join(' '), category: r[1], brand: { '@type': 'Brand', name: 'Xiaomi' }, url
+    description: resume, category: r[1], brand: { '@type': 'Brand', name: 'Xiaomi' }, url
   };
   if (pmin) {
     const base = { priceCurrency: 'MAD', availability: out ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', url, seller: { '@type': 'Organization', name: 'Mi Housse Tech' } };
@@ -256,6 +256,7 @@ function pageProduit(p) {
   </div>
 
   <section class="about">
+    <p>${esc(resume)}</p>
     ${(p.fiche || []).length ? `<h2>Caractéristiques</h2><table class="specs"><tbody>${p.fiche.map(l => { const i = String(l).indexOf('|'); return i > 0 ? `<tr><th>${esc(l.slice(0, i).trim())}</th><td>${esc(l.slice(i + 1).trim())}</td></tr>` : ''; }).join('')}</tbody></table>` : ''}
     ${/^REDMI Note 17\b/i.test(p.nom) ? '<p><a href="/redmi-note-17-kenitra.html"><b>Comparer toute la série Redmi Note 17 à Kénitra →</b></a></p>' : ''}
     ${GUIDES[r[0]] ? `<p><a href="/kenitra/${GUIDES[r[0]][0]}.html"><b>Voir tous nos ${esc(GUIDES[r[0]][2])} Xiaomi à Kénitra →</b></a></p>` : ''}

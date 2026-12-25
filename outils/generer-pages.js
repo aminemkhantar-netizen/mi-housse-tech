@@ -208,6 +208,7 @@ function pageProduit(p) {
   const vers = (p.versions || []).filter(v => v.nom);
   const photo0 = (coul[0] && coul[0].photo) || p.photo;
   const resume = presentation(p)[0]; // texte court affiché au-dessus des caractéristiques, et repris tel quel pour Google
+  const sousTableau = r[0] === 'televiseurs' && (p.fiche || []).length > 0; // téléviseurs : texte placé sous le tableau
   const prixTxt = pmin ? (pmax > pmin ? 'dès ' + dh(pmin) : dh(pmin)) : '';
   const titre = pmin ? court(`${p.nom} – Prix au Maroc | Mi Housse Tech Kénitra`, `${p.nom} – Prix au Maroc | Mi Housse Tech`, `${p.nom} – Prix au Maroc | Kénitra`, `${p.nom} – Prix au Maroc`, `${p.nom} – Prix Maroc`, p.nom) : court(`${p.nom} | Mi Housse Tech Kénitra`, `${p.nom} | Mi Housse Tech`, p.nom);
   const desc = `${p.nom}${prixTxt ? ' ' + prixTxt : ''} chez Mi Housse Tech, revendeur agréé Xiaomi à Kénitra. Produit original, garantie officielle, SAV à Kénitra.`;
@@ -264,8 +265,9 @@ function pageProduit(p) {
   </div>
 
   <section class="about">
-    <p>${esc(resume)}</p>
+    ${sousTableau ? '' : `<p>${esc(resume)}</p>`}
     ${(p.fiche || []).length ? `<h2>Caractéristiques</h2><table class="specs"><tbody>${p.fiche.map(l => { const i = String(l).indexOf('|'); return i > 0 ? `<tr><th>${esc(l.slice(0, i).trim())}</th><td>${esc(l.slice(i + 1).trim())}</td></tr>` : ''; }).join('')}</tbody></table>` : ''}
+    ${sousTableau ? `<p>${esc(resume)}</p>` : ''}
     ${/^REDMI Note 17\b/i.test(p.nom) ? '<p><a href="/redmi-note-17-kenitra.html"><b>Comparer toute la série Redmi Note 17 à Kénitra →</b></a></p>' : ''}
     ${GUIDES[r[0]] ? `<p><a href="/kenitra/${GUIDES[r[0]][0]}.html"><b>Voir tous nos ${esc(GUIDES[r[0]][2])} Xiaomi à Kénitra →</b></a></p>` : ''}
     ${SANS_EXPO.has(r[0]) ? `<div class="shop"><div><b>Ce modèle vous intéresse ?</b><span>Demandez la disponibilité sur WhatsApp avant de vous déplacer. Boutique au City Center, avenue Mohammed V, Kénitra.</span></div><a class="btn btn-ghost" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, est-ce que ce modèle est disponible : ' + p.nom + ' ?')}" target="_blank" rel="noopener">Demander la disponibilité</a></div>` : `<div class="shop"><div><b>Envie de le voir en vrai ?</b><span>Passez au City Center, avenue Mohammed V, Kénitra. Ouvert tous les jours de 10h à 20h, le vendredi de 16h30 à 20h.</span></div><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Store+Xiaomi+Kenitra&amp;query_place_id=ChIJzZYwMQBZpw0RlBE6AiBSOdk" target="_blank" rel="noopener">Voir l'itinéraire</a></div>`}

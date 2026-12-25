@@ -54,6 +54,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fi-price { font-family: var(--serif); font-size: 40px; }
 .fi-pts { margin-top: -10px; font-size: 14px; color: #4a463f; background: #fff3e8; border: 1px solid #ffd9bb; border-radius: 12px; padding: 9px 12px; }
 .fi-pts a { text-decoration: underline; color: var(--ink); }
+.fi-alt { font-size: 15px; background: #fff3e8; border: 1px solid #ffd9bb; border-radius: 12px; padding: 10px 14px; }
+.fi-alt a { text-decoration: underline; color: var(--ink); }
 .lbl { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
 .lbl span { font-weight: 400; color: var(--muted); }
 .sw { display: flex; gap: 10px; flex-wrap: wrap; }

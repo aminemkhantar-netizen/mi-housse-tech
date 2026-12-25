@@ -228,6 +228,10 @@ function pageProduit(p) {
   const voisins = PAR[r[0]].filter(x => x !== p);
   const proches = voisins.filter(x => x.type === p.type).concat(voisins.filter(x => x.type !== p.type)).slice(0, 4);
 
+  // Smartphone épuisé : proposer le modèle disponible du même type au prix le plus proche (25 % d'écart au plus)
+  const ecart = x => Math.abs(prixMin(x) - pmin);
+  const rempl = out && pmin && r[0] === 'smartphones' ? voisins.filter(x => x.type === p.type && x.statut !== 'epuise' && prixMin(x) && ecart(x) <= pmin * 0.25).sort((a, b) => ecart(a) - ecart(b))[0] : null;
+
   const donnees = { nom: p.nom, photo: p.photo, prix: num(p.prix), statut: p.statut || '', url,
     couleurs: coul.map(c => ({ nom: c.nom, hex: c.hex || '', photo: c.photo || '' })),
     versions: vers.map(v => ({ nom: v.nom, prix: num(v.prix) })) };
@@ -250,7 +254,8 @@ function pageProduit(p) {
         ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, le produit ' + p.nom + ' est épuisé sur le site. Pouvez-vous me prévenir quand il revient ?')}">${ICO_WA} Me prévenir quand il revient</a>`
         : !pmin ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, je voudrais le prix et la disponibilité : ' + p.nom + '.')}">${ICO_WA} Demander le prix sur WhatsApp</a>`
         : `<button class="btn btn-ink" type="button" id="b-add">Ajouter au panier</button><button class="btn btn-ghost" type="button" id="b-cmd">Commander maintenant</button><a class="btn btn-wa" id="b-wa" target="_blank" rel="noopener" href="https://wa.me/${TEL}">${ICO_WA} Commander sur WhatsApp</a>`}
-      </div>
+      </div>${rempl ? `
+      <p class="fi-alt">Disponible maintenant : <a href="/produits/${rempl._s}.html"><b>${esc(rempl.nom)}</b>, ${prixMax(rempl) > prixMin(rempl) ? 'dès ' : ''}${dh(prixMin(rempl))} →</a></p>` : ''}
       <ul class="reassure"><li><b>Original</b>Revendeur agréé Xiaomi</li><li><b>Garantie</b>Officielle, SAV à Kénitra</li><li><b>Boutique</b>City Center, Kénitra</li></ul>
     </div>
   </div>

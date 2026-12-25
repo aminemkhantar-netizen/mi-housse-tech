@@ -329,7 +329,7 @@
       "nom": "REDMI Note 15 Pro 5G",
       "type": "Série REDMI Note 15",
       "photo": "img/redmi-note-15-pro-5g.webp",
-      "statut": "disponible",
+      "statut": "epuise",
       "prix": "3 399 DH",
       "bref": [
         "5G|Connexion",
@@ -378,7 +378,7 @@
       "type": "Série REDMI Note 15",
       "photo": "img/redmi-note-15-pro.webp",
       "statut": "disponible",
-      "prix": "2 999 DH",
+      "prix": "3 399 DH",
       "bref": [
         "6500 mAh|Batterie",
         "200 MP|Photo stabilisée",
@@ -404,7 +404,7 @@
         "Dimensions / Poids|163,2 × 76,3 × 7,96 mm / 195 g",
         "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ],
-      "description": "Le REDMI Note 15 Pro (4G) est un téléphone solide et endurant : batterie silicium-carbone de 6500 mAh (jusqu'à deux jours), recharge 45 W et recharge inversée jusqu'à 18 W pour dépanner vos autres appareils.\n\nIl prend des photos détaillées grâce à son capteur principal de 200 MP stabilisé (OIS). Il a un écran AMOLED de 6,77 pouces à 120 Hz, jusqu'à 3200 nits, sous Corning Gorilla Glass Victus 2, avec une résistance IP65. Il est animé par le processeur MediaTek Helio G200-Ultra.\n\nVersions disponibles : 8 Go + 256 Go à 2 999 DH et 12 Go + 512 Go à 3 599 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra.",
+      "description": "Le REDMI Note 15 Pro (4G) est un téléphone solide et endurant : batterie silicium-carbone de 6500 mAh (jusqu'à deux jours), recharge 45 W et recharge inversée jusqu'à 18 W pour dépanner vos autres appareils.\n\nIl prend des photos détaillées grâce à son capteur principal de 200 MP stabilisé (OIS). Il a un écran AMOLED de 6,77 pouces à 120 Hz, jusqu'à 3200 nits, sous Corning Gorilla Glass Victus 2, avec une résistance IP65. Il est animé par le processeur MediaTek Helio G200-Ultra.\n\nVersions disponibles : 8 Go + 256 Go à 3 399 DH et 12 Go + 512 Go à 3 599 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra.",
       "couleurs": [
         {
           "nom": "Titane",
@@ -425,7 +425,7 @@
       "versions": [
         {
           "nom": "8 Go + 256 Go",
-          "prix": "2 999 DH"
+          "prix": "3 399 DH"
         },
         {
           "nom": "12 Go + 512 Go",
@@ -441,7 +441,7 @@
       "type": "Série REDMI Note 15",
       "photo": "img/redmi-note-15.webp",
       "statut": "disponible",
-      "prix": "2 349 DH",
+      "prix": "2 350 DH",
       "bref": [
         "6,77″|AMOLED 120 Hz",
         "108 MP|Appareil photo",
@@ -467,7 +467,7 @@
         "Dimensions / Poids|164 × 75,4 × 7,94 mm / 184 g",
         "Garantie|Officielle Xiaomi, SAV à Kénitra"
       ],
-      "description": "Le REDMI Note 15 offre un grand écran AMOLED de 6,77 pouces à 120 Hz, très lumineux (jusqu'à 3200 nits), et un appareil photo principal de 108 MP.\n\nIl est animé par le processeur MediaTek Helio G100-Ultra et sa batterie de 6000 mAh se recharge en 33 W.\n\nVersions disponibles : 6 Go + 128 Go à 2 189 DH et 8 Go + 256 Go à 2 529 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra.",
+      "description": "Le REDMI Note 15 offre un grand écran AMOLED de 6,77 pouces à 120 Hz, très lumineux (jusqu'à 3200 nits), et un appareil photo principal de 108 MP.\n\nIl est animé par le processeur MediaTek Helio G100-Ultra et sa batterie de 6000 mAh se recharge en 33 W.\n\nVersions disponibles : 6 Go + 128 Go à 2 350 DH et 8 Go + 256 Go à 2 529 DH.\n\nProduit 100 % original, vendu avec la garantie officielle Xiaomi et un suivi après-vente assuré par notre équipe. Venez le voir et l'essayer chez Mi Housse Tech, revendeur agréé Xiaomi au centre commercial City Center, avenue Mohammed V, à Kénitra.",
       "couleurs": [
         {
           "nom": "Noir",
@@ -493,7 +493,7 @@
       "versions": [
         {
           "nom": "6 Go + 128 Go",
-          "prix": "2 189 DH"
+          "prix": "2 350 DH"
         },
         {
           "nom": "8 Go + 256 Go",

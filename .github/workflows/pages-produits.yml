@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main } # toujours la dernière version, même si deux enregistrements se suivent
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node outils/generer-pages.js
@@ -22,8 +23,13 @@ jobs:
         run: |
           git config user.name "Mi Housse Tech (pages produits)"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A produits sitemap.xml redmi-note-17-kenitra.html kenitra
+          git add -A produits sitemap.xml redmi-note-17-kenitra.html kenitra prix index.html
           if git diff --cached --quiet; then echo "Rien a changer"; exit 0; fi
           git commit -m "Pages produits mises à jour automatiquement"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          publie=non
+          for i in 1 2 3; do
+            if git pull --rebase -q origin main && git push -q origin HEAD:main; then publie=oui; break; fi
+            sleep 5
+          done
+          if [ "$publie" != oui ]; then echo "::error::Les pages n'ont pas pu être publiées"; exit 1; fi
           curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true

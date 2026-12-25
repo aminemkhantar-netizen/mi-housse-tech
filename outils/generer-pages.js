@@ -657,20 +657,6 @@ function pagePrix(g) {
 ` + pied();
 }
 
-// ---------- Page 404 (adresse introuvable) : GitHub Pages l'affiche toute seule ----------
-function page404() {
-  const h = tete({ titre: 'Page introuvable | Mi Housse Tech', desc: 'Cette page n\'existe pas ou a changé d\'adresse.', url: SITE + '/', image: SITE + '/img/partage.jpg' })
-    .replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n').replace(/<meta (property="og:|name="twitter:)[^>]*>\n/g, '');
-  return h + `<style>.nf h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,8vw,60px);line-height:1.05;margin:34px 0 12px}.nf .sub{max-width:620px}.nf section{margin:38px 0}</style>
-<main class="wrap nf">
-  <h1>Cette page est <em>introuvable</em></h1>
-  <p class="sub">L'adresse a peut-être changé, ou le produit n'est plus au catalogue. Choisissez un rayon, ou demandez-nous le modèle sur WhatsApp.</p>
-  <p class="shop-b" style="margin-top:18px"><a class="btn btn-ink" href="/produits/">Voir tous nos produits</a><a class="btn btn-ghost" href="https://wa.me/${TEL}?text=${encodeURIComponent('Bonjour, je cherche un produit que je ne trouve pas sur le site : ')}" target="_blank" rel="noopener">Demander sur WhatsApp</a></p>
-  <section><h2>Nos rayons</h2>${autresRayons('')}</section>
-</main>
-` + pied();
-}
-
 // ---------- Dates du plan du site ----------
 // La date d'une page ne change que si son contenu change : on compare la page écrite à celle d'avant,
 // sans tenir compte du numéro de version du style ni des dates affichées.
@@ -712,8 +698,6 @@ KG.forEach(k => fs.writeFileSync(path.join(DG, GUIDES[k][0] + '.html'), pageGuid
 const DP = path.join(RACINE, 'prix'); fs.mkdirSync(DP, { recursive: true });
 fs.readdirSync(DP).forEach(f => fs.unlinkSync(path.join(DP, f)));
 PRIX.forEach(g => fs.writeFileSync(path.join(DP, g.s + '.html'), pagePrix(g)));
-
-fs.writeFileSync(path.join(RACINE, '404.html'), page404());
 
 const urls = [[SITE + '/', 'weekly', '1.0'], [SITE + '/produits/', 'weekly', '0.9']].concat(SERIE17.length ? [[URL17, 'weekly', '0.9']] : []).concat(KG.map(k => [urlGuide(k), 'weekly', '0.9'])).concat(PRIX.map(g => [URL_PRIX(g), 'weekly', '0.9']))
   .concat(TOUS.map(p => [`${SITE}/produits/${p._s}.html`, 'weekly', '0.8']))

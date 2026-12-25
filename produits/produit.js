@@ -33,14 +33,7 @@
     if ($('fi-q')) $('fi-q').textContent = S.q;
     var w = $('b-wa');
     if (w) w.href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent('Bonjour Mi Housse Tech, je voudrais commander : ' + D.nom + [c && c.nom, v && v.nom].filter(Boolean).map(function (x) { return ' · ' + x; }).join('') + (p ? ' (' + dh(p) + ')' : '') + (S.q > 1 ? ' × ' + S.q : '') + '.\n' + D.url);
-    // Barre du bas (téléphone) et bouton rond (ordinateur) : le message nomme le modèle, la couleur et la version choisis
-    var ep = D.statut === 'epuise', opt = [c && c.nom, v && v.nom].filter(Boolean);
-    var m = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent((ep ? 'Bonjour, ce produit est épuisé sur le site. Pouvez-vous me prévenir quand il revient : ' : 'Bonjour, est-ce que ce modèle est disponible : ') + [D.nom].concat(opt).join(' · ') + ' ?\n' + D.url);
-    if ($('ba-wa')) { $('ba-wa').href = m; if (p) $('ba-prix').textContent = dh(p); if (!ep && opt.length) $('ba-v').textContent = opt.join(' · '); }
-    if ($('wa-float')) $('wa-float').href = m;
   }
-  // La barre s'efface quand les boutons de commande sont déjà à l'écran
-  if ($('barre') && $('fi-acts') && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { $('barre').classList.toggle('off', es[es.length - 1].isIntersecting); }, { threshold: .5 }).observe($('fi-acts'));
   if ($('fi-sw')) $('fi-sw').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.c = +b.dataset.i; maj(); } });
   if ($('fi-vers')) $('fi-vers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.v = +b.dataset.i; maj(); } });
   if ($('fi-m')) $('fi-m').onclick = function () { if (S.q > 1) { S.q--; maj(); } };

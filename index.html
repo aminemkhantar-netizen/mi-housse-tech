@@ -705,6 +705,20 @@ html[lang="ar"] .top .hsearch .ico { left: auto; right: 4px; }
 
   if (API && $('lien-suivi')) { $('lien-suivi').hidden = false; $('lien-suivi').insertAdjacentText('afterend', ' · '); }
   $('wa-float').href = wa('Bonjour Mi Housse Tech, je voudrais un renseignement.');
+  // Le bouton WhatsApp remonte un peu quand il s'arrête sur un bouton « + »
+  (function () {
+    var f = $('wa-float'), t; f.style.transition = 'transform .2s';
+    function libre() {
+      var h = f.offsetHeight, l = f.offsetLeft, r = l + f.offsetWidth, b = innerHeight - 20, haut = b - h, y = 0;
+      [].forEach.call(document.querySelectorAll('.add'), function (a) {
+        var q = a.getBoundingClientRect();
+        if (q.width && q.right > l && q.left < r && q.bottom > haut - 6 && q.top < b + 6) y = Math.max(y, b - q.top + 8);
+      });
+      f.style.transform = y ? 'translateY(-' + Math.round(y) + 'px)' : '';
+    }
+    addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(libre, 140); }, { passive: true });
+    addEventListener('resize', libre);
+  })();
   $('wa-store').href = wa('Bonjour Mi Housse Tech, je voudrais un renseignement.');
 
   // Ouvert / fermé (heure de Casablanca)

@@ -275,6 +275,7 @@ function pageProduit(p) {
 
   ${proches.length ? `<section class="more"><h2>Vous aimerez aussi</h2><div class="grid">${proches.map(carte).join('')}</div><p class="all"><a class="pill" href="/produits/#${r[0]}">Tout le rayon ${esc(r[1])} →</a></p></section>` : ''}
 </main>
+<div class="barre" id="barre"><div><b id="ba-prix">${v0 ? dh(v0) : esc(p.nom)}</b><small id="ba-v">${out ? 'Épuisé' : vers[0] ? esc(vers[0].nom) : v0 ? 'Garantie officielle' : 'Prix sur demande'}</small></div><a class="btn btn-wa" id="ba-wa" target="_blank" rel="noopener" href="https://wa.me/${TEL}?text=${encodeURIComponent(out ? 'Bonjour, le produit ' + p.nom + ' est épuisé sur le site. Pouvez-vous me prévenir quand il revient ?' : 'Bonjour, est-ce que ce modèle est disponible : ' + p.nom + ' ?')}">${ICO_WA} ${out ? 'Me prévenir' : 'Est-il disponible ?'}</a></div>
 <script type="application/json" id="p-data">${json(donnees)}</script>
 ` + pied();
 }

@@ -441,7 +441,9 @@ function autresRayons(k) {
 function pageGuide(k) {
   const g = GUIDES[k], r = RAYONS.find(x => x[0] === k), s = PAR[k], url = urlGuide(k);
   const dispos = s.filter(p => p.statut !== 'epuise'), base = dispos.length ? dispos : s;
-  const prix = base.map(prixMin).filter(Boolean), min = prix.length ? Math.min.apply(null, prix) : 0, max = prix.length ? Math.max.apply(null, base.map(prixMax).filter(Boolean)) : 0;
+  // Le boîtier TV et le projecteur ne fixent pas le prix d'appel des téléviseurs (titre, introduction, question sur les prix)
+  const chiffres = k === 'televiseurs' ? base.filter(p => !HORS_PRIX[k].test(p.nom)) : base;
+  const prix = chiffres.map(prixMin).filter(Boolean), min = prix.length ? Math.min.apply(null, prix) : 0, max = prix.length ? Math.max.apply(null, chiffres.map(prixMax).filter(Boolean)) : 0;
   const dispo = s.filter(p => p.statut !== 'epuise').length;
   const aide = AIDES[k] || { choix: [], faq: [] };
   const choix = aide.choix.map(c => [c[0], dispos.find(p => p.nom === c[1]), c[2]]).filter(c => c[1]);

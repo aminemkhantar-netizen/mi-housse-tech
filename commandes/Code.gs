@@ -19,7 +19,7 @@ var CONFIG = {
   SITE_URL: 'https://mihoussetech.com',      // adresse du site (sans / à la fin)
   TELEPHONE: '06 43 74 58 42',
   ADRESSE: 'Avenue Mohammed V – Centre commercial City Center, Kénitra',
-  HORAIRES: 'Ouvert 7j/7 de 10h à 20h',
+  HORAIRES: 'Lun-sam 10h-20h, vendredi 16h-20h, fermé le dimanche',
   // Livraison : laissez FRAIS à null tant que les tarifs ne sont pas fixés
   // (l'e-mail dira « frais confirmés par e-mail »). Exemple : { 'kenitra': 0, 'defaut': 35 }
   FRAIS: null,

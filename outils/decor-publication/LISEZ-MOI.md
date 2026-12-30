@@ -20,3 +20,7 @@ Les produits se placent à l'intérieur de l'arche : ils ne cachent jamais sa lu
     node affiche.js                     # écrit affiche.png
 
 Ajouter `vide` à la fin de la commande `scene.py` donne le décor sans produit.
+
+## Version TikTok (9:16)
+
+Le dossier `tiktok/` contient la même scène en 2160 x 3840, avec les produits dans l'arche et les textes hors des zones que TikTok recouvre. Mêmes commandes, à lancer depuis ce dossier.

@@ -37,9 +37,11 @@ def curve(n,polys,ext,bev,fill='BOTH',cyc=True):
         s=c.splines.new('POLY');s.points.add(len(p)-1);s.use_cyclic_u=cyc
         for q,(x,z) in zip(s.points,p):q.co=(x,z,0,1)
     o=link(bpy.data.objects.new(n,c));o.rotation_euler=(math.pi/2,0,0);return o
+LARGE=1  # largeur de l'arche : 1 = petits produits, 1.26 = grands produits
 A=[(1.6,9.2,FL-.5,5.55)]
+def large(P): return [(5.4+(x-5.4)*LARGE,z) for x,z in P]
 DEP=2.2
-w=curve('wall',[[(-6,-2),(17,-2),(17,20),(-6,20)]]+[arch(*a) for a in A],DEP/2-.05,.05);w.location.y=DEP/2;w.data.materials.append(wall)
+w=curve('wall',[[(-6,-2),(17,-2),(17,20),(-6,20)]]+[large(arch(*a)) for a in A],DEP/2-.05,.05);w.location.y=DEP/2;w.data.materials.append(wall)
 def quad(n,vs,m):
     me=bpy.data.meshes.new(n);me.from_pydata(vs,[],[(0,1,2,3)]);uv=me.uv_layers.new()
     for l,q in zip(uv.data,((0,0),(1,0),(1,1),(0,1))):l.uv=q
@@ -48,7 +50,8 @@ quad('back',[(-6,DEP,-2),(17,DEP,-2),(17,DEP,20),(-6,DEP,20)],inner)
 def box(x0,x1,y0,y1,z0,z1,m,b=.03):
     bpy.ops.mesh.primitive_cube_add(size=1,location=((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));o=bpy.context.object;o.scale=(x1-x0,y1-y0,z1-z0);bpy.ops.object.transform_apply(scale=True)
     q=o.modifiers.new('b','BEVEL');q.width=b;q.segments=4;o.data.materials.append(m);return o
-box(-6,1.78,-.09,.2,FL,FL+.38,stone,.04);box(9.02,17,-.09,.2,FL,FL+.38,stone,.04)
+J=3.62*LARGE
+box(-6,5.4-J,-.09,.2,FL,FL+.38,stone,.04);box(5.4+J,17,-.09,.2,FL,FL+.38,stone,.04)
 # sol zellige
 f=bpy.data.materials.new('floor');f.use_nodes=True;t=f.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.13
 tc=t.nodes.new('ShaderNodeTexCoord');br=t.nodes.new('ShaderNodeTexBrick');br.offset=0;br.squash=1
@@ -99,9 +102,9 @@ area((-4,-12,16),(5.5,0,6),3,3,2300,(1,.88,.74))
 area((14,-14,9),(5.4,0,6),8,8,650,(1,.9,.82))
 em=bpy.data.materials.new('led');em.use_nodes=True;t=em.node_tree;t.nodes.clear();e=t.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(1,.62,.3,1);e.inputs[1].default_value=9;o=t.nodes.new('ShaderNodeOutputMaterial');t.links.new(e.outputs[0],o.inputs[0])
 for a in A:
-    p=arch(*a);c=((a[0]+a[1])/2);p=[(c+(x-c)*.965,z-(.05 if z>a[3] else 0)) for x,z in p]
+    p=arch(*a);c=((a[0]+a[1])/2);p=[(c+(x-c)*.965,z-(.05 if z>a[3] else 0)) for x,z in large(p)]
     k=curve('led',[p],0,.022,None,False);k.location.y=DEP-.1;k.data.materials.append(em)
-    area((c,.75,a[3]+.55*(a[1]-a[0])),(c,.75,0),2.5,1,110,(1,.78,.55))
+    area((c,.75,a[3]+.55*(a[1]-a[0])),(c,.75,0),2.5*LARGE,1,110*LARGE,(1,.78,.55))
 S.world=bpy.data.worlds.new('w');S.world.use_nodes=True;S.world.node_tree.nodes['Background'].inputs[0].default_value=(.9,.75,.62,1);S.world.node_tree.nodes['Background'].inputs[1].default_value=.22
 S.render.engine='CYCLES';cy=S.cycles;cy.device='CPU';cy.samples=spp;cy.use_denoising=True;cy.transparent_max_bounces=16;cy.max_bounces=6;cy.sample_clamp_indirect=4
 S.render.resolution_x=2160;S.render.resolution_y=2700;S.render.resolution_percentage=pct;S.view_settings.view_transform='Standard';S.view_settings.look='None';S.render.filepath=out;S.render.image_settings.file_format='PNG'

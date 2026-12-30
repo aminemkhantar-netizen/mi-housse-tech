@@ -8,6 +8,10 @@ Décor à reprendre pour les prochaines publications Instagram (4:5) : mur terre
 - `produits/` : photos détourées
 - `affiche.html` : logo et textes
 
+## Règle de composition
+
+Les produits se placent à l'intérieur de l'arche : ils ne cachent jamais sa lumière ni sa forme. Pour de grands produits (machines à laver, téléviseurs), mettre `LARGE=1.26` dans `scene.py` et reculer les produits dans la niche (`y` entre 0,3 et 1).
+
 ## Refaire une affiche
 
     pip install bpy==5.1.2        # Python 3.13
